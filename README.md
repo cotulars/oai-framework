@@ -4,14 +4,14 @@
 
 ## Подключение
 
-Версия 0.1.0 опубликована в Maven Central. Для подключения через Gradle достаточно одного репозитория. Последние выпуски и подписанные архивы доступны в [GitHub Releases](https://github.com/cotulars/oai-framework/releases).
+Версия 0.1.1 опубликована в Maven Central. Для подключения через Gradle достаточно одного репозитория. Последние выпуски и подписанные архивы доступны в [GitHub Releases](https://github.com/cotulars/oai-framework/releases).
 
 ```kotlin
 repositories { mavenCentral() }
 
 dependencies {
-    implementation("io.github.cotulars:openai-agents:0.1.0") // включает клиент
-    // Для одного клиента используйте implementation("io.github.cotulars:openai-client:0.1.0")
+    implementation("dev.sphere-ecosystems:openai-agents:0.1.1") // включает клиент
+    // Для одного клиента используйте implementation("dev.sphere-ecosystems:openai-client:0.1.1")
 }
 ```
 
@@ -20,7 +20,7 @@ dependencies {
 ```kotlin
 repositories {
     maven("https://cotulars.github.io/oai-framework/") {
-        content { includeGroup("io.github.cotulars") }
+        content { includeGroup("dev.sphere-ecosystems") }
     }
 }
 ```
@@ -106,7 +106,7 @@ python tools/check_agents.py --strict
 
 Команда `./gradlew sdkArchive` создаёт ZIP в `build/distributions`. В архив входят исходники, Gradle Wrapper, тесты, документация и локальный Maven-репозиторий с двумя пакетами. Локальные файлы `.env*` исключены.
 
-[Результаты локальных и реальных проверок версии 0.1.0](docs/verification.md)
+[Результаты локальных и реальных проверок версии 0.1.1](docs/verification.md)
 
 ## Выпуск версий
 
@@ -114,6 +114,6 @@ python tools/check_agents.py --strict
 
 Нижняя граница версии задаётся в `gradle.properties` через `sdkVersion`. Если она не выше последнего тега, CI повышает patch-номер. Для minor- или major-релиза укажите новую версию явно. При повторном запуске для того же тега или изменении только README и скриптов выпуска CI сохраняет тег и исходные архивы, повторно разворачивает Pages и сверяет артефакты Central. GitHub Pages восстанавливает предыдущие версии из GitHub Releases, поэтому удаление релизов может убрать пакеты из репозитория.
 
-Maven Central получает подписанный архив через Central Publisher Portal, когда в GitHub настроены `CENTRAL_USERNAME` и `CENTRAL_PASSWORD` для подтверждённого namespace `io.github.cotulars`. Если версия ещё не опубликована и токена нет, задание Central завершится ошибкой. Публикация на Pages выполняется независимо. После подключения токена перезапустите задание `central` нужного выпуска. Подпись выполняется отдельным ключом в окружении `maven-central`. Для проверки подписи используйте отпечаток `EC8AE4B61368AA2BD72DE5FE311960619F697571`.
+Maven Central получает подписанный архив через Central Publisher Portal, когда в GitHub настроены `CENTRAL_USERNAME` и `CENTRAL_PASSWORD` для подтверждённого namespace `dev.sphere-ecosystems`. Если версия ещё не опубликована и токена нет, задание Central завершится ошибкой. Публикация на Pages выполняется независимо. После подключения токена перезапустите задание `central` нужного выпуска. Подпись выполняется отдельным ключом в окружении `maven-central`. Для проверки подписи используйте отпечаток `EC8AE4B61368AA2BD72DE5FE311960619F697571`.
 
 [Лицензия MIT](LICENSE) · [Лицензия схемы OpenAI](spec/LICENSE-openapi)

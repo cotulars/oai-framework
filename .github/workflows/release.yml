@@ -95,7 +95,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "v$VERSION" --target "$GITHUB_SHA" --title "oai-framework $VERSION" \
-            --notes "Kotlin/JVM 17+ SDK. Maven modules io.github.cotulars:openai-client:$VERSION and io.github.cotulars:openai-agents:$VERSION." \
+            --notes "Kotlin/JVM 17+ SDK. Maven modules dev.sphere-ecosystems:openai-client:$VERSION and dev.sphere-ecosystems:openai-agents:$VERSION." \
             "oai-framework-$VERSION.zip" "maven-$VERSION.zip"
 
   pages:

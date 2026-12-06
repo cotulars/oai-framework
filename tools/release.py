@@ -15,7 +15,7 @@ from urllib.request import urlopen
 from uuid import UUID
 from zipfile import ZipFile, ZIP_DEFLATED
 
-GROUP = "io.github.cotulars"
+GROUP = "dev.sphere-ecosystems"
 PREFIX = GROUP.replace(".", "/")
 MODULES = ("openai-client", "openai-agents")
 HASHES = ("md5", "sha1", "sha256", "sha512")
@@ -66,11 +66,11 @@ def version_from_git():
     return select_version(base, tags, current)
 
 
-def artifacts(version):
+def artifacts(version, group=GROUP):
     numbers(version)
     for artifact in MODULES:
         for ext in (".jar", ".module", ".pom", "-sources.jar", "-javadoc.jar"):
-            yield f"{PREFIX}/{artifact}/{version}/{artifact}-{version}{ext}"
+            yield f"{group.replace(chr(46), chr(47))}/{artifact}/{version}/{artifact}-{version}{ext}"
 
 
 def checksums(data):
@@ -104,11 +104,14 @@ def pages(version):
     versions = sorted({tag[1:] for tag in releases if re.fullmatch("v" + SEMVER, tag)}, key=numbers)
     if version not in versions:
         raise RuntimeError("Current release is missing")
+    groups = {}
     for v in versions:
         name = f"maven-{v}.zip"
         capture("gh", "release", "download", "v" + v, "--pattern", name, "--clobber")
         with ZipFile(name) as z:
-            for path in artifacts(v):
+            group = "io.github.cotulars" if v == "0.1.0" else GROUP
+            groups.setdefault(group, []).append(v)
+            for path in artifacts(v, group):
                 file = root / path
                 file.parent.mkdir(exist_ok=True, parents=True)
                 data = z.read(path)
@@ -119,16 +122,18 @@ def pages(version):
                     (root / f"{path}.{ext}").write_bytes(z.read(f"{path}.{ext}"))
     latest = versions[-1]
     updated = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
-    entries = "".join(f"<version>{v}</version>" for v in versions)
-    for module in MODULES:
-        metadata = (f"<metadata><groupId>{GROUP}</groupId><artifactId>{module}</artifactId>"
-                    f"<versioning><latest>{latest}</latest><release>{latest}</release>"
-                    f"<versions>{entries}</versions><lastUpdated>{updated}</lastUpdated>"
-                    "</versioning></metadata>\n").encode()
-        file = root / PREFIX / module / "maven-metadata.xml"
-        file.write_bytes(metadata)
-        for alg, digest in checksums(metadata).items():
-            file.with_name(file.name + "." + alg).write_bytes(digest)
+    for group, group_versions in groups.items():
+        entries = "".join(f"<version>{v}</version>" for v in group_versions)
+        for module in MODULES:
+            newest = group_versions[-1]
+            metadata = (f"<metadata><groupId>{group}</groupId><artifactId>{module}</artifactId>"
+                        f"<versioning><latest>{newest}</latest><release>{newest}</release>"
+                        f"<versions>{entries}</versions><lastUpdated>{updated}</lastUpdated>"
+                        "</versioning></metadata>\n").encode()
+            file = root / group.replace(".", "/") / module / "maven-metadata.xml"
+            file.write_bytes(metadata)
+            for alg, digest in checksums(metadata).items():
+                file.with_name(file.name + "." + alg).write_bytes(digest)
     (root / "index.html").write_text(
         f'<!doctype html><title>oai-framework Maven</title><h1>oai-framework {latest}</h1>'
         '<a href="https://github.com/cotulars/oai-framework">Documentation</a>'

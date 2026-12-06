@@ -7,7 +7,7 @@ plugins {
 }
 
 subprojects {
-    group = "io.github.cotulars"
+    group = "dev.sphere-ecosystems"
     version = providers.gradleProperty("sdkVersion").get()
     apply(plugin = "org.jetbrains.kotlin.jvm")
     extensions.configure<KotlinJvmProjectExtension> {
@@ -90,7 +90,7 @@ tasks.register<Zip>("sdkArchive") {
         from("gradlew") { filePermissions { unix("rwxr-xr-x") } }
         from(layout.buildDirectory.dir("maven")) {
             into("build/maven")
-            include("io/github/cotulars/*/${project(":openai-client").version}/*")
+            include("dev/sphere-ecosystems/*/${project(":openai-client").version}/*")
         }
     }
 }
