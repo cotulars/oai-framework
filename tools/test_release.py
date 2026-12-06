@@ -15,3 +15,35 @@ class ReleaseTest(unittest.TestCase):
         for value in ["../hack", "0.1.0-beta", "01.2.3", "0.1.0\n"]:
             with self.assertRaises(ValueError):
                 list(artifacts(value))
+
+    def test_pages_preserves_previous_releases(self):
+        import contextlib
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+        from release import pages, checksums, PREFIX, MODULES
+
+        versions = ["0.1.9", "0.1.10"]
+        with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
+            for version in versions:
+                with ZipFile(f"maven-{version}.zip", "w") as archive:
+                    for path in artifacts(version):
+                        data = path.encode()
+                        archive.writestr(path, data)
+                        archive.writestr(path + ".asc", b"test")
+                        for name, digest in checksums(data).items():
+                            archive.writestr(path + "." + name, digest)
+            with patch("release.capture", return_value="v0.1.10\nv0.1.9"), patch.dict(
+                os.environ, GITHUB_REPOSITORY="cotulars/oai-framework"
+            ):
+                pages(versions[0])  # Even a rerun of an older commit preserves the latest.
+            for module in MODULES:
+                metadata = ElementTree.parse(Path("site") / PREFIX / module / "maven-metadata.xml")
+                self.assertEqual(metadata.findtext("versioning/latest"), versions[-1])
+                self.assertEqual([v.text for v in metadata.findall(".//version")], versions)
+            for version in versions:
+                for path in artifacts(version):
+                    self.assertEqual((Path("site") / path).read_bytes(), path.encode())
