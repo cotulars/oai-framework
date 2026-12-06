@@ -76,7 +76,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git rev-parse -q --verify "refs/tags/v$VERSION"; then
-            test "$(git rev-parse "v$VERSION^{commit}")" = "$GITHUB_SHA"
+            test "$(python3 tools/release.py version)" = "$VERSION"
+            if [[ "$(git rev-parse "v$VERSION^{commit}")" != "$GITHUB_SHA" ]]; then
+              # Infrastructure-only redeploys can only use an existing release.
+              gh release view "v$VERSION" >/dev/null
+            fi
             if gh release view "v$VERSION"; then echo 'exists=true' >> "$GITHUB_OUTPUT"; fi
           fi
       - name: Sign both Maven modules
@@ -139,10 +143,4 @@ jobs:
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
           CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
-        run: |
-          if [[ -z "$CENTRAL_USERNAME" || -z "$CENTRAL_PASSWORD" ]]; then
-            echo "::warning::Maven Central publication skipped. Configure a Sonatype User Token and rerun this job."
-            echo "Maven Central **not published**. Missing Sonatype User Token." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          python3 tools/release.py central "$VERSION"
+        run: python3 tools/release.py central "$VERSION"

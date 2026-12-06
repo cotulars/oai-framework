@@ -47,10 +47,23 @@ def select_version(base, tags, current):
     return f"{major}.{minor}.{patch+1}"
 
 
+def ci_only(tag):
+    """An infrastructure-only push can redeploy the existing signed release."""
+    if subprocess.call(["git", "merge-base", "--is-ancestor", tag, "HEAD"]) != 0:
+        return False
+    changed = capture("git", "diff", "--name-only", "--no-renames", tag, "HEAD").splitlines()
+    return set(changed) <= {"README.md", ".github/workflows/test.yml", "tools/release.py", "tools/test_release.py"}
+
+
 def version_from_git():
     base = re.search(r"^sdkVersion=(.+)$", Path("gradle.properties").read_text(), re.M)[1]
-    return select_version(base, capture("git", "tag").splitlines(),
-                          capture("git", "tag", "--points-at", "HEAD").splitlines())
+    tags = [t for t in capture("git", "tag").splitlines() if re.fullmatch("v" + SEMVER, t)]
+    current = capture("git", "tag", "--points-at", "HEAD").splitlines()
+    if tags and not set(current).intersection(tags):
+        latest = max(tags, key=lambda t: numbers(t[1:]))
+        if ci_only(latest):
+            return latest[1:]
+    return select_version(base, tags, current)
 
 
 def artifacts(version):
@@ -128,22 +141,22 @@ def central(version):
     found = []
     with ZipFile(archive) as z:
         for path in artifacts(version):
-            if not path.endswith(".pom"):
-                continue
             try:
                 with urlopen("https://repo.maven.apache.org/maven2/" + path, timeout=30) as response:
                     if response.read() != z.read(path):
-                        raise ValueError("Version already exists with different metadata")
+                        raise ValueError("Version already exists with different bytes")
                     found.append(path)
             except HTTPError as error:
                 if error.code != 404:
                     raise
     if found:
-        if len(found) != len(MODULES):
+        if len(found) != len(list(artifacts(version))):
             raise RuntimeError("Partial propagation. Check the portal before rerunning.")
         print("Version already on Maven Central")
         return
 
+    if not os.getenv("CENTRAL_USERNAME") or not os.getenv("CENTRAL_PASSWORD"):
+        raise RuntimeError("Not published. Configure the Sonatype User Token in maven-central.")
     token = os.environ.pop("CENTRAL_USERNAME") + ":" + os.environ.pop("CENTRAL_PASSWORD")
     auth = b"Authorization: Bearer " + base64.b64encode(token.encode())
     api = "https://central.sonatype.com/api/v1/publisher/"

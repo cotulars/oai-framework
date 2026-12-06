@@ -47,3 +47,15 @@ class ReleaseTest(unittest.TestCase):
             for version in versions:
                 for path in artifacts(version):
                     self.assertEqual((Path("site") / path).read_bytes(), path.encode())
+
+    def test_redeploy_only_when_sdk_unchanged(self):
+        from unittest.mock import patch
+        from release import ci_only
+
+        with patch("release.subprocess.call", return_value=0), patch("release.capture") as diff:
+            diff.return_value = "README.md\ntools/release.py"
+            self.assertTrue(ci_only("v0.1.0"))
+            diff.return_value += "\nopenai-client/src/main/kotlin/NewApi.kt"
+            self.assertFalse(ci_only("v0.1.0"))
+        with patch("release.subprocess.call", return_value=1):
+            self.assertFalse(ci_only("v0.1.0"))
