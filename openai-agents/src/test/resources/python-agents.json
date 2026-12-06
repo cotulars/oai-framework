@@ -1,0 +1,680 @@
+{
+  "version": "0.26.2",
+  "tracing": {
+    "trace": {
+      "object": "trace",
+      "id": "trace_00000000000000000000000000000000",
+      "workflow_name": "workflow",
+      "group_id": "group",
+      "metadata": {
+        "team": "qa"
+      }
+    },
+    "spans": [
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "agent",
+          "name": "test",
+          "handoffs": null,
+          "tools": null,
+          "output_type": null
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "function",
+          "name": "tool",
+          "input": null,
+          "output": null,
+          "mcp_data": null
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "generation",
+          "input": null,
+          "output": null,
+          "model": "mock",
+          "model_config": null,
+          "usage": null
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "response",
+          "response_id": null,
+          "usage": null
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "handoff",
+          "from_agent": "from",
+          "to_agent": "to"
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "guardrail",
+          "name": "check",
+          "triggered": false
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "custom",
+          "name": "extra",
+          "data": {
+            "tag": "test"
+          }
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "custom",
+          "name": "task",
+          "data": {
+            "sdk_span_type": "task",
+            "name": "task"
+          }
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "custom",
+          "name": "turn",
+          "data": {
+            "sdk_span_type": "turn",
+            "turn": 2,
+            "agent_name": "test"
+          }
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "mcp_tools",
+          "server": "demo",
+          "result": null
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "speech_group",
+          "input": null
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "transcription",
+          "input": {
+            "data": "",
+            "format": "pcm"
+          },
+          "output": null,
+          "model": "stt",
+          "model_config": null
+        },
+        "error": null
+      },
+      {
+        "object": "trace.span",
+        "trace_id": "trace_00000000000000000000000000000000",
+        "parent_id": null,
+        "span_data": {
+          "type": "speech",
+          "input": null,
+          "output": {
+            "data": "",
+            "format": "pcm"
+          },
+          "model": "tts",
+          "model_config": null,
+          "first_content_at": null
+        },
+        "error": null
+      }
+    ]
+  },
+  "workflow": {
+    "responses": [
+      {
+        "id": "resp_0",
+        "status": "completed",
+        "object": "response",
+        "model": "mock",
+        "output": [
+          {
+            "type": "function_call",
+            "name": "lookup",
+            "call_id": "lookup",
+            "arguments": "{}",
+            "status": "completed"
+          }
+        ],
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 3,
+          "total_tokens": 13,
+          "input_tokens_details": {
+            "cached_tokens": 2
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 1
+          }
+        }
+      },
+      {
+        "id": "resp_1",
+        "status": "completed",
+        "object": "response",
+        "model": "mock",
+        "output": [
+          {
+            "type": "function_call",
+            "name": "forward",
+            "call_id": "forward",
+            "arguments": "{}",
+            "status": "completed"
+          }
+        ],
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 3,
+          "total_tokens": 13,
+          "input_tokens_details": {
+            "cached_tokens": 2
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 1
+          }
+        }
+      },
+      {
+        "id": "resp_2",
+        "status": "completed",
+        "object": "response",
+        "model": "mock",
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_1",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "done",
+                "annotations": []
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 3,
+          "total_tokens": 13,
+          "input_tokens_details": {
+            "cached_tokens": 2
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 1
+          }
+        }
+      }
+    ],
+    "requests": [
+      {
+        "instructions": "route",
+        "model": "mock",
+        "tools": [
+          "forward",
+          "lookup"
+        ],
+        "input_types": [
+          "message"
+        ],
+        "lookup_results": []
+      },
+      {
+        "instructions": "route",
+        "model": "mock",
+        "tools": [
+          "forward",
+          "lookup"
+        ],
+        "input_types": [
+          "message",
+          "function_call",
+          "function_call_output"
+        ],
+        "lookup_results": [
+          "Paris"
+        ]
+      },
+      {
+        "instructions": "reply",
+        "model": "mock",
+        "tools": [],
+        "input_types": [
+          "message",
+          "function_call",
+          "function_call_output",
+          "function_call",
+          "function_call_output"
+        ],
+        "lookup_results": [
+          "Paris"
+        ]
+      }
+    ],
+    "calls": [
+      "lookup"
+    ],
+    "agent": "second",
+    "final": "done",
+    "total_tokens": 39
+  },
+  "session": {
+    "items": [
+      {
+        "role": "user",
+        "content": "one"
+      },
+      {
+        "role": "assistant",
+        "content": "two"
+      }
+    ],
+    "recent": [
+      {
+        "role": "assistant",
+        "content": "two"
+      }
+    ],
+    "pop": {
+      "role": "assistant",
+      "content": "two"
+    },
+    "remaining": [
+      {
+        "role": "user",
+        "content": "one"
+      }
+    ],
+    "empty": null
+  },
+  "chat": {
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "question"
+          },
+          {
+            "type": "input_image",
+            "image_url": "https://example.org/test",
+            "detail": "original"
+          },
+          {
+            "type": "input_file",
+            "file_id": "file_1"
+          },
+          {
+            "type": "input_audio",
+            "input_audio": {
+              "data": "Zm9v",
+              "format": "wav"
+            }
+          }
+        ]
+      },
+      {
+        "type": "reasoning",
+        "id": "reason",
+        "summary": []
+      },
+      {
+        "type": "file_search_call",
+        "id": "search",
+        "queries": [
+          "example"
+        ],
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "name": "lookup",
+        "call_id": "lookup",
+        "arguments": "{}",
+        "status": "completed"
+      },
+      {
+        "type": "message",
+        "id": "msg_1",
+        "role": "assistant",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "searching",
+            "annotations": []
+          }
+        ]
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "search",
+        "output": "ok"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "lookup",
+        "output": "Paris"
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "question"
+          },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "https://example.org/test",
+              "detail": "high"
+            }
+          },
+          {
+            "type": "file",
+            "file": {
+              "file_id": "file_1"
+            }
+          },
+          {
+            "type": "input_audio",
+            "input_audio": {
+              "data": "Zm9v",
+              "format": "wav"
+            }
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "searching",
+        "tool_calls": [
+          {
+            "id": "search",
+            "type": "function",
+            "function": {
+              "name": "file_search_call",
+              "arguments": "{\"queries\":[\"example\"],\"status\":\"completed\"}"
+            }
+          },
+          {
+            "id": "lookup",
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "search",
+        "content": "ok"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "lookup",
+        "content": "Paris"
+      }
+    ]
+  },
+  "guardrails": [
+    "input",
+    "generate",
+    "output",
+    "generate",
+    "args",
+    "generate",
+    "invoke",
+    "result"
+  ],
+  "hosted": {
+    "tools": [
+      {
+        "type": "file_search",
+        "vector_store_ids": [
+          "vs_1"
+        ]
+      },
+      {
+        "type": "web_search",
+        "filters": {
+          "allowed_domains": [
+            "example.org"
+          ]
+        },
+        "user_location": {
+          "type": "approximate",
+          "country": "US"
+        },
+        "search_context_size": "medium",
+        "search_content_types": [
+          "text",
+          "image"
+        ],
+        "image_settings": {
+          "caption": true
+        }
+      },
+      {
+        "type": "image_generation",
+        "quality": "high"
+      },
+      {
+        "type": "code_interpreter",
+        "container": {
+          "type": "auto"
+        }
+      },
+      {
+        "type": "mcp",
+        "server_label": "demo",
+        "server_url": "https://example.org/mcp",
+        "defer_loading": true,
+        "allowed_callers": [
+          "direct",
+          "programmatic"
+        ]
+      },
+      {
+        "type": "tool_search"
+      },
+      {
+        "type": "programmatic_tool_calling"
+      }
+    ],
+    "include": [
+      "file_search_call.results",
+      "web_search_call.results"
+    ]
+  },
+  "patches": [
+    {
+      "text": "ignored",
+      "diff": "+a\r\n+b\r\n+\r\n",
+      "mode": "create",
+      "result": "a\r\nb\r\n"
+    },
+    {
+      "text": "",
+      "diff": "+x\n*** End Patch",
+      "mode": "create",
+      "result": "x"
+    },
+    {
+      "text": "",
+      "diff": "no prefix",
+      "mode": "create",
+      "result": null
+    },
+    {
+      "text": "a\n",
+      "diff": "",
+      "mode": "default",
+      "result": "a\n"
+    },
+    {
+      "text": "abc",
+      "diff": "-abc\n+one\n+two",
+      "mode": "default",
+      "result": "one\ntwo"
+    },
+    {
+      "text": "a\r\nb\r\nc\r\n",
+      "diff": "@@\n a\n-b\n+B\n c\n",
+      "mode": "default",
+      "result": "a\r\nB\r\nc\r\n"
+    },
+    {
+      "text": "a\nb\nc",
+      "diff": "@@\n-a\n+A\n@@\n-c\n+C",
+      "mode": "default",
+      "result": "A\nb\nC"
+    },
+    {
+      "text": "x\nold\nx\nold\n",
+      "diff": "@@\n-old\n+new\n*** End of File",
+      "mode": "default",
+      "result": "x\nold\nx\nnew\n"
+    },
+    {
+      "text": "a\n",
+      "diff": "@@\n+b\n*** End of File",
+      "mode": "default",
+      "result": "a\nb\n"
+    },
+    {
+      "text": "a\nb",
+      "diff": "@@\n-a\n+A\n*** End of File",
+      "mode": "default",
+      "result": "A\nb"
+    },
+    {
+      "text": "a\nb",
+      "diff": "@@\n-a\n+A\n@@\n-a\n+B\n*** End of File",
+      "mode": "default",
+      "result": null
+    },
+    {
+      "text": " class A\nf\nok\n class B\nf\nok",
+      "diff": "@@ class B\n@@ f\n-ok\n+better",
+      "mode": "default",
+      "result": " class A\nf\nok\n class B\nf\nbetter"
+    },
+    {
+      "text": "a\nb",
+      "diff": "@@ omitted\n-b\n+c",
+      "mode": "default",
+      "result": "a\nc"
+    },
+    {
+      "text": "a\nb",
+      "diff": "@@ omitted\n@@ b\n+c",
+      "mode": "default",
+      "result": null
+    },
+    {
+      "text": "  keep\n  old \n",
+      "diff": "@@\n keep\n-old\n+new",
+      "mode": "default",
+      "result": "  keep\nnew\n"
+    },
+    {
+      "text": "old \nold",
+      "diff": "-old\n+new",
+      "mode": "default",
+      "result": "old \nnew"
+    },
+    {
+      "text": "a\n\nb",
+      "diff": "@@\n a\n\n-b\n+B",
+      "mode": "default",
+      "result": "a\n\nB"
+    },
+    {
+      "text": "abc",
+      "diff": "@@\n-xyz\n+one",
+      "mode": "default",
+      "result": null
+    },
+    {
+      "text": "abc",
+      "diff": "@@",
+      "mode": "default",
+      "result": null
+    },
+    {
+      "text": "abc",
+      "diff": "bad prefix",
+      "mode": "default",
+      "result": null
+    }
+  ]
+}

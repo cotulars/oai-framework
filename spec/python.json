@@ -1,0 +1,3364 @@
+{
+  "helpers": [
+    "beta.agents.environments.files.prepare",
+    "beta.agents.environments.files.prepare_directory",
+    "beta.agents.environments.files.upload",
+    "beta.agents.sessions.artifacts.for_result",
+    "beta.agents.sessions.stream",
+    "beta.chat.completions.parse",
+    "beta.chat.completions.stream",
+    "beta.realtime.connect",
+    "beta.responses.connect",
+    "beta.threads.create_and_run_poll",
+    "beta.threads.create_and_run_stream",
+    "beta.threads.runs.create_and_poll",
+    "beta.threads.runs.create_and_stream",
+    "beta.threads.runs.poll",
+    "beta.threads.runs.stream",
+    "beta.threads.runs.submit_tool_outputs_and_poll",
+    "beta.threads.runs.submit_tool_outputs_stream",
+    "chat.completions.parse",
+    "chat.completions.stream",
+    "files.wait_for_processing",
+    "live.connect",
+    "live.forks.connect",
+    "live.sideband.connect",
+    "realtime.connect",
+    "realtime.translations.connect",
+    "responses.connect",
+    "responses.parse",
+    "responses.stream",
+    "uploads.upload_file_chunked",
+    "vector_stores.file_batches.create_and_poll",
+    "vector_stores.file_batches.poll",
+    "vector_stores.file_batches.upload_and_poll",
+    "vector_stores.files.create_and_poll",
+    "vector_stores.files.poll",
+    "vector_stores.files.upload",
+    "vector_stores.files.upload_and_poll",
+    "videos.create_and_poll",
+    "videos.poll",
+    "webhooks.unwrap",
+    "webhooks.verify_signature"
+  ],
+  "operations": {
+    "admin.organization.admin_api_keys.create": {
+      "admin": true,
+      "body": {
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/admin_api_keys"
+    },
+    "admin.organization.admin_api_keys.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/admin_api_keys/{key_id}"
+    },
+    "admin.organization.admin_api_keys.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/organization/admin_api_keys"
+    },
+    "admin.organization.admin_api_keys.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/admin_api_keys/{key_id}"
+    },
+    "admin.organization.audit_logs.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/audit_logs"
+    },
+    "admin.organization.certificates.activate": {
+      "admin": true,
+      "body": {
+        "certificate_ids": []
+      },
+      "method": "POST",
+      "page": "SyncPage",
+      "path": "/organization/certificates/activate"
+    },
+    "admin.organization.certificates.create": {
+      "admin": true,
+      "body": {
+        "certificate": "sample_certificate"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/certificates"
+    },
+    "admin.organization.certificates.deactivate": {
+      "admin": true,
+      "body": {
+        "certificate_ids": []
+      },
+      "method": "POST",
+      "page": "SyncPage",
+      "path": "/organization/certificates/deactivate"
+    },
+    "admin.organization.certificates.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/certificates/{certificate_id}"
+    },
+    "admin.organization.certificates.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/certificates"
+    },
+    "admin.organization.certificates.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/certificates/{certificate_id}"
+    },
+    "admin.organization.certificates.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/certificates/{certificate_id}"
+    },
+    "admin.organization.data_retention.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/data_retention"
+    },
+    "admin.organization.data_retention.update": {
+      "admin": true,
+      "body": {
+        "retention_type": "zero_data_retention"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/data_retention"
+    },
+    "admin.organization.external_keys.create": {
+      "admin": true,
+      "body": {
+        "external_id": "sample_external_id",
+        "kms_arn": "sample_kms_arn",
+        "name": "sample_name",
+        "role_arn": "sample_role_arn",
+        "type": "aws"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/external_keys"
+    },
+    "admin.organization.external_keys.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/external_keys/{external_key_id}"
+    },
+    "admin.organization.external_keys.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/organization/external_keys"
+    },
+    "admin.organization.external_keys.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/external_keys/{external_key_id}"
+    },
+    "admin.organization.external_keys.validate": {
+      "admin": true,
+      "method": "POST",
+      "page": "",
+      "path": "/organization/external_keys/{external_key_id}/validate"
+    },
+    "admin.organization.external_storage.create": {
+      "admin": true,
+      "body": {
+        "project_id": "sample_project_id",
+        "provider": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/external_storage"
+    },
+    "admin.organization.external_storage.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/external_storage/{external_storage_id}"
+    },
+    "admin.organization.external_storage.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/organization/external_storage"
+    },
+    "admin.organization.external_storage.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/external_storage/{external_storage_id}"
+    },
+    "admin.organization.external_storage.validate": {
+      "admin": true,
+      "method": "POST",
+      "page": "",
+      "path": "/organization/external_storage/{external_storage_id}/validate"
+    },
+    "admin.organization.groups.create": {
+      "admin": true,
+      "body": {
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/groups"
+    },
+    "admin.organization.groups.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/groups/{group_id}"
+    },
+    "admin.organization.groups.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/organization/groups"
+    },
+    "admin.organization.groups.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/groups/{group_id}"
+    },
+    "admin.organization.groups.roles.create": {
+      "admin": true,
+      "body": {
+        "role_id": "sample_role_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/groups/{group_id}/roles"
+    },
+    "admin.organization.groups.roles.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/groups/{group_id}/roles/{role_id}"
+    },
+    "admin.organization.groups.roles.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/organization/groups/{group_id}/roles"
+    },
+    "admin.organization.groups.roles.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/groups/{group_id}/roles/{role_id}"
+    },
+    "admin.organization.groups.update": {
+      "admin": true,
+      "body": {
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/groups/{group_id}"
+    },
+    "admin.organization.groups.users.create": {
+      "admin": true,
+      "body": {
+        "user_id": "sample_user_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/groups/{group_id}/users"
+    },
+    "admin.organization.groups.users.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/groups/{group_id}/users/{user_id}"
+    },
+    "admin.organization.groups.users.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/organization/groups/{group_id}/users"
+    },
+    "admin.organization.groups.users.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/groups/{group_id}/users/{user_id}"
+    },
+    "admin.organization.health.alert_rules.create": {
+      "admin": true,
+      "body": {
+        "condition": {},
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/health/alert_rules"
+    },
+    "admin.organization.health.alert_rules.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/health/alert_rules/{alert_rule_id}",
+      "query": {
+        "expected_version": "123"
+      }
+    },
+    "admin.organization.health.alert_rules.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncTokenPage",
+      "path": "/organization/health/alert_rules"
+    },
+    "admin.organization.health.alert_rules.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/health/alert_rules/{alert_rule_id}"
+    },
+    "admin.organization.health.alert_rules.update": {
+      "admin": true,
+      "body": {
+        "expected_version": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/health/alert_rules/{alert_rule_id}"
+    },
+    "admin.organization.health.alerts.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/health/alerts/{alert_id}"
+    },
+    "admin.organization.invites.create": {
+      "admin": true,
+      "body": {
+        "email": "sample_email",
+        "role": "reader"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/invites"
+    },
+    "admin.organization.invites.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/invites/{invite_id}"
+    },
+    "admin.organization.invites.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/invites"
+    },
+    "admin.organization.invites.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/invites/{invite_id}"
+    },
+    "admin.organization.projects.api_keys.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/projects/{project_id}/api_keys/{api_key_id}"
+    },
+    "admin.organization.projects.api_keys.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/projects/{project_id}/api_keys"
+    },
+    "admin.organization.projects.api_keys.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/api_keys/{api_key_id}"
+    },
+    "admin.organization.projects.api_keys.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/api_keys/{api_key_id}"
+    },
+    "admin.organization.projects.archive": {
+      "admin": true,
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/archive"
+    },
+    "admin.organization.projects.certificates.activate": {
+      "admin": true,
+      "body": {
+        "certificate_ids": []
+      },
+      "method": "POST",
+      "page": "SyncPage",
+      "path": "/organization/projects/{project_id}/certificates/activate"
+    },
+    "admin.organization.projects.certificates.deactivate": {
+      "admin": true,
+      "body": {
+        "certificate_ids": []
+      },
+      "method": "POST",
+      "page": "SyncPage",
+      "path": "/organization/projects/{project_id}/certificates/deactivate"
+    },
+    "admin.organization.projects.certificates.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/projects/{project_id}/certificates"
+    },
+    "admin.organization.projects.create": {
+      "admin": true,
+      "body": {
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects"
+    },
+    "admin.organization.projects.data_retention.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/data_retention"
+    },
+    "admin.organization.projects.data_retention.update": {
+      "admin": true,
+      "body": {
+        "retention_type": "organization_default"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/data_retention"
+    },
+    "admin.organization.projects.groups.create": {
+      "admin": true,
+      "body": {
+        "group_id": "sample_group_id",
+        "role": "sample_role"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/groups"
+    },
+    "admin.organization.projects.groups.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/projects/{project_id}/groups/{group_id}"
+    },
+    "admin.organization.projects.groups.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/organization/projects/{project_id}/groups"
+    },
+    "admin.organization.projects.groups.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/groups/{group_id}"
+    },
+    "admin.organization.projects.groups.roles.create": {
+      "admin": true,
+      "body": {
+        "role_id": "sample_role_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/projects/{project_id}/groups/{group_id}/roles"
+    },
+    "admin.organization.projects.groups.roles.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/projects/{project_id}/groups/{group_id}/roles/{role_id}"
+    },
+    "admin.organization.projects.groups.roles.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/projects/{project_id}/groups/{group_id}/roles"
+    },
+    "admin.organization.projects.groups.roles.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/projects/{project_id}/groups/{group_id}/roles/{role_id}"
+    },
+    "admin.organization.projects.health.alert_rules.create": {
+      "admin": true,
+      "body": {
+        "condition": {},
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/health/alert_rules"
+    },
+    "admin.organization.projects.health.alert_rules.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}",
+      "query": {
+        "expected_version": "123"
+      }
+    },
+    "admin.organization.projects.health.alert_rules.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncTokenPage",
+      "path": "/organization/projects/{project_id}/health/alert_rules"
+    },
+    "admin.organization.projects.health.alert_rules.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}"
+    },
+    "admin.organization.projects.health.alert_rules.update": {
+      "admin": true,
+      "body": {
+        "expected_version": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}"
+    },
+    "admin.organization.projects.health.alerts.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/health/alerts/{alert_id}"
+    },
+    "admin.organization.projects.hosted_tool_permissions.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/hosted_tool_permissions"
+    },
+    "admin.organization.projects.hosted_tool_permissions.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/hosted_tool_permissions"
+    },
+    "admin.organization.projects.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/projects"
+    },
+    "admin.organization.projects.model_permissions.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/projects/{project_id}/model_permissions"
+    },
+    "admin.organization.projects.model_permissions.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/model_permissions"
+    },
+    "admin.organization.projects.model_permissions.update": {
+      "admin": true,
+      "body": {
+        "mode": "allow_list",
+        "model_ids": []
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/model_permissions"
+    },
+    "admin.organization.projects.rate_limits.list_rate_limits": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/projects/{project_id}/rate_limits"
+    },
+    "admin.organization.projects.rate_limits.update_rate_limit": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/rate_limits/{rate_limit_id}"
+    },
+    "admin.organization.projects.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}"
+    },
+    "admin.organization.projects.roles.create": {
+      "admin": true,
+      "body": {
+        "permissions": [],
+        "role_name": "sample_role_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/projects/{project_id}/roles"
+    },
+    "admin.organization.projects.roles.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/projects/{project_id}/roles/{role_id}"
+    },
+    "admin.organization.projects.roles.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/projects/{project_id}/roles"
+    },
+    "admin.organization.projects.roles.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/projects/{project_id}/roles/{role_id}"
+    },
+    "admin.organization.projects.roles.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/projects/{project_id}/roles/{role_id}"
+    },
+    "admin.organization.projects.service_accounts.api_keys.create": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/service_accounts/{service_account_id}/api_keys"
+    },
+    "admin.organization.projects.service_accounts.create": {
+      "admin": true,
+      "body": {
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/service_accounts"
+    },
+    "admin.organization.projects.service_accounts.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/projects/{project_id}/service_accounts/{service_account_id}"
+    },
+    "admin.organization.projects.service_accounts.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/projects/{project_id}/service_accounts"
+    },
+    "admin.organization.projects.service_accounts.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/service_accounts/{service_account_id}"
+    },
+    "admin.organization.projects.service_accounts.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/service_accounts/{service_account_id}"
+    },
+    "admin.organization.projects.service_tier_settings.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/service_tier_settings"
+    },
+    "admin.organization.projects.service_tier_settings.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/service_tier_settings"
+    },
+    "admin.organization.projects.spend_alerts.create": {
+      "admin": true,
+      "body": {
+        "currency": "USD",
+        "interval": "month",
+        "notification_channel": {},
+        "threshold_amount": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/spend_alerts"
+    },
+    "admin.organization.projects.spend_alerts.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/projects/{project_id}/spend_alerts/{alert_id}"
+    },
+    "admin.organization.projects.spend_alerts.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/projects/{project_id}/spend_alerts"
+    },
+    "admin.organization.projects.spend_alerts.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/spend_alerts/{alert_id}"
+    },
+    "admin.organization.projects.spend_alerts.update": {
+      "admin": true,
+      "body": {
+        "currency": "USD",
+        "interval": "month",
+        "notification_channel": {},
+        "threshold_amount": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/spend_alerts/{alert_id}"
+    },
+    "admin.organization.projects.spend_limit.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/projects/{project_id}/spend_limit"
+    },
+    "admin.organization.projects.spend_limit.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/spend_limit"
+    },
+    "admin.organization.projects.spend_limit.update": {
+      "admin": true,
+      "body": {
+        "currency": "USD",
+        "interval": "month",
+        "threshold_amount": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/spend_limit"
+    },
+    "admin.organization.projects.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}"
+    },
+    "admin.organization.projects.users.create": {
+      "admin": true,
+      "body": {
+        "role": "sample_role"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/users"
+    },
+    "admin.organization.projects.users.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/projects/{project_id}/users/{user_id}"
+    },
+    "admin.organization.projects.users.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/projects/{project_id}/users"
+    },
+    "admin.organization.projects.users.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/users/{user_id}"
+    },
+    "admin.organization.projects.users.roles.create": {
+      "admin": true,
+      "body": {
+        "role_id": "sample_role_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/projects/{project_id}/users/{user_id}/roles"
+    },
+    "admin.organization.projects.users.roles.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/projects/{project_id}/users/{user_id}/roles/{role_id}"
+    },
+    "admin.organization.projects.users.roles.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/projects/{project_id}/users/{user_id}/roles"
+    },
+    "admin.organization.projects.users.roles.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/projects/{project_id}/users/{user_id}/roles/{role_id}"
+    },
+    "admin.organization.projects.users.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/users/{user_id}"
+    },
+    "admin.organization.roles.create": {
+      "admin": true,
+      "body": {
+        "permissions": [],
+        "role_name": "sample_role_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/roles"
+    },
+    "admin.organization.roles.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/roles/{role_id}"
+    },
+    "admin.organization.roles.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/organization/roles"
+    },
+    "admin.organization.roles.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/roles/{role_id}"
+    },
+    "admin.organization.roles.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/roles/{role_id}"
+    },
+    "admin.organization.spend_alerts.create": {
+      "admin": true,
+      "body": {
+        "currency": "USD",
+        "interval": "month",
+        "notification_channel": {},
+        "threshold_amount": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/spend_alerts"
+    },
+    "admin.organization.spend_alerts.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/spend_alerts/{alert_id}"
+    },
+    "admin.organization.spend_alerts.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/spend_alerts"
+    },
+    "admin.organization.spend_alerts.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/spend_alerts/{alert_id}"
+    },
+    "admin.organization.spend_alerts.update": {
+      "admin": true,
+      "body": {
+        "currency": "USD",
+        "interval": "month",
+        "notification_channel": {},
+        "threshold_amount": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/spend_alerts/{alert_id}"
+    },
+    "admin.organization.spend_limit.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/spend_limit"
+    },
+    "admin.organization.spend_limit.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/spend_limit"
+    },
+    "admin.organization.spend_limit.update": {
+      "admin": true,
+      "body": {
+        "currency": "USD",
+        "interval": "month",
+        "threshold_amount": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/spend_limit"
+    },
+    "admin.organization.usage.audio_speeches": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/audio_speeches",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.audio_transcriptions": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/audio_transcriptions",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.code_interpreter_sessions": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/code_interpreter_sessions",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.completions": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/completions",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.costs": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/costs",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.decisions": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/decisions",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.embeddings": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/embeddings",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.file_search_calls": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/file_search_calls",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.images": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/images",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.moderations": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/moderations",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.vector_stores": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/vector_stores",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.usage.web_search_calls": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/usage/web_search_calls",
+      "query": {
+        "start_time": "123"
+      }
+    },
+    "admin.organization.users.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/users/{user_id}"
+    },
+    "admin.organization.users.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/organization/users"
+    },
+    "admin.organization.users.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/users/{user_id}"
+    },
+    "admin.organization.users.roles.create": {
+      "admin": true,
+      "body": {
+        "role_id": "sample_role_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/users/{user_id}/roles"
+    },
+    "admin.organization.users.roles.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/users/{user_id}/roles/{role_id}"
+    },
+    "admin.organization.users.roles.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncNextCursorPage",
+      "path": "/organization/users/{user_id}/roles"
+    },
+    "admin.organization.users.roles.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/users/{user_id}/roles/{role_id}"
+    },
+    "admin.organization.users.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/users/{user_id}"
+    },
+    "admin.organization.workload_identity_providers.create": {
+      "admin": true,
+      "body": {
+        "audience": "sample_audience",
+        "issuer": "sample_issuer",
+        "name": "sample_name",
+        "type": "oidc"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/workload_identity_providers"
+    },
+    "admin.organization.workload_identity_providers.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/workload_identity_providers/{workload_identity_provider_id}"
+    },
+    "admin.organization.workload_identity_providers.federation_rules.create": {
+      "admin": true,
+      "body": {
+        "attribute_matchers": {},
+        "project_id": "sample_project_id",
+        "service_account_id": "sample_service_account_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules"
+    },
+    "admin.organization.workload_identity_providers.federation_rules.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id}"
+    },
+    "admin.organization.workload_identity_providers.federation_rules.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules"
+    },
+    "admin.organization.workload_identity_providers.federation_rules.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id}"
+    },
+    "admin.organization.workload_identity_providers.federation_rules.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id}"
+    },
+    "admin.organization.workload_identity_providers.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/organization/workload_identity_providers"
+    },
+    "admin.organization.workload_identity_providers.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/workload_identity_providers/{workload_identity_provider_id}"
+    },
+    "admin.organization.workload_identity_providers.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/workload_identity_providers/{workload_identity_provider_id}"
+    },
+    "audio.speech.create": {
+      "accept": "application/octet-stream",
+      "admin": false,
+      "body": {
+        "input": "sample_input",
+        "model": "sample_model",
+        "voice": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/audio/speech"
+    },
+    "audio.transcriptions.create": {
+      "admin": false,
+      "body": {
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "file",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/audio/transcriptions"
+    },
+    "audio.translations.create": {
+      "admin": false,
+      "body": {
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "file",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/audio/translations"
+    },
+    "audio.voice_consents.create": {
+      "admin": false,
+      "body": {
+        "language": "sample_language",
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "recording",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/audio/voice_consents"
+    },
+    "audio.voice_consents.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/audio/voice_consents/{consent_id}"
+    },
+    "audio.voice_consents.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/audio/voice_consents"
+    },
+    "audio.voice_consents.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/audio/voice_consents/{consent_id}"
+    },
+    "audio.voice_consents.update": {
+      "admin": false,
+      "body": {
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/audio/voice_consents/{consent_id}"
+    },
+    "audio.voices.create": {
+      "admin": false,
+      "body": {
+        "name": "sample_name",
+        "prompt": "sample_prompt",
+        "type": "sample_type"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [],
+      "path": "/audio/voices"
+    },
+    "audio.voices.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/audio/voices/{voice_id}"
+    },
+    "batches.cancel": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/batches/{batch_id}/cancel"
+    },
+    "batches.create": {
+      "admin": false,
+      "body": {
+        "completion_window": "24h",
+        "endpoint": "/v1/responses",
+        "input_file_id": "sample_input_file_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/batches"
+    },
+    "batches.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/batches"
+    },
+    "batches.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/batches/{batch_id}"
+    },
+    "beta.agents.automations.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "name": "sample_name",
+        "run_at": "sample_run_at",
+        "target": "sample_target",
+        "type": "periodic"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/agents/automations"
+    },
+    "beta.agents.automations.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/agents/automations/{automation_id}"
+    },
+    "beta.agents.automations.invocations.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "POST",
+      "page": "",
+      "path": "/agents/automations/{automation_id}/invocations"
+    },
+    "beta.agents.automations.invocations.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/automations/{automation_id}/invocations"
+    },
+    "beta.agents.automations.invocations.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/automations/{automation_id}/invocations/{invocation_id}"
+    },
+    "beta.agents.automations.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/automations"
+    },
+    "beta.agents.automations.pause": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "POST",
+      "page": "",
+      "path": "/agents/automations/{automation_id}/pause"
+    },
+    "beta.agents.automations.resume": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "POST",
+      "page": "",
+      "path": "/agents/automations/{automation_id}/resume"
+    },
+    "beta.agents.automations.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/automations/{automation_id}"
+    },
+    "beta.agents.automations.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/automations/{automation_id}"
+    },
+    "beta.agents.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/agents"
+    },
+    "beta.agents.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/agents/{agent_id}"
+    },
+    "beta.agents.environments.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "environment": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/agents/environments"
+    },
+    "beta.agents.environments.files.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "file_id": "sample_file_id",
+        "path": "sample_path",
+        "type": "file_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/agents/environments/{environment_id}/files"
+    },
+    "beta.agents.environments.files.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncTokenPage",
+      "path": "/agents/environments/{environment_id}/files"
+    },
+    "beta.agents.environments.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/environments"
+    },
+    "beta.agents.environments.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/environments/{environment_id}"
+    },
+    "beta.agents.environments.templates.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/environments/templates"
+    },
+    "beta.agents.environments.templates.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/agents/environments/templates/{environment_template_id}"
+    },
+    "beta.agents.environments.templates.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/environments/templates"
+    },
+    "beta.agents.environments.templates.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/environments/templates/{environment_template_id}"
+    },
+    "beta.agents.environments.templates.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/environments/templates/{environment_template_id}"
+    },
+    "beta.agents.history_stores.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/history_stores"
+    },
+    "beta.agents.history_stores.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/agents/history_stores/{store_id}"
+    },
+    "beta.agents.history_stores.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncTokenPage",
+      "path": "/agents/history_stores"
+    },
+    "beta.agents.history_stores.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/history_stores/{store_id}"
+    },
+    "beta.agents.history_stores.sessions.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncTokenPage",
+      "path": "/agents/history_stores/{store_id}/sessions"
+    },
+    "beta.agents.history_stores.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/history_stores/{store_id}"
+    },
+    "beta.agents.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents"
+    },
+    "beta.agents.memory_stores.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/memory_stores"
+    },
+    "beta.agents.memory_stores.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncTokenPage",
+      "path": "/agents/memory_stores"
+    },
+    "beta.agents.memory_stores.notes.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "content": "sample_content",
+        "path": "sample_path"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/agents/memory_stores/{store_id}/notes"
+    },
+    "beta.agents.memory_stores.notes.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/agents/memory_stores/{store_id}/notes/{note_id}",
+      "query": {
+        "expected_revision": "123"
+      }
+    },
+    "beta.agents.memory_stores.notes.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/memory_stores/{store_id}/notes"
+    },
+    "beta.agents.memory_stores.notes.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/memory_stores/{store_id}/notes/{note_id}"
+    },
+    "beta.agents.memory_stores.notes.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "content": "sample_content",
+        "expected_revision": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/agents/memory_stores/{store_id}/notes/{note_id}"
+    },
+    "beta.agents.memory_stores.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/memory_stores/{store_id}"
+    },
+    "beta.agents.memory_stores.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/memory_stores/{store_id}"
+    },
+    "beta.agents.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/{agent_id}"
+    },
+    "beta.agents.sessions.artifacts.content": {
+      "accept": "application/octet-stream",
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/artifacts/{artifact_id}/content"
+    },
+    "beta.agents.sessions.artifacts.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/artifacts/{artifact_id}"
+    },
+    "beta.agents.sessions.artifacts.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/artifacts"
+    },
+    "beta.agents.sessions.artifacts.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/artifacts/{artifact_id}"
+    },
+    "beta.agents.sessions.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "environment": "sample_environment"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/agents/sessions"
+    },
+    "beta.agents.sessions.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/agents/sessions/{session_id}"
+    },
+    "beta.agents.sessions.events.create": {
+      "accept": "*/*",
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "events": []
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/events"
+    },
+    "beta.agents.sessions.events.stream": {
+      "accept": "text/event-stream",
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/events"
+    },
+    "beta.agents.sessions.items.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/items"
+    },
+    "beta.agents.sessions.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions"
+    },
+    "beta.agents.sessions.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/sessions/{session_id}"
+    },
+    "beta.agents.sessions.subagents.items.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/subagents/{subagent_id}/items"
+    },
+    "beta.agents.sessions.subagents.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/subagents"
+    },
+    "beta.agents.sessions.subagents.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/subagents/{subagent_id}"
+    },
+    "beta.agents.sessions.subagents.turns.items.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/subagents/{subagent_id}/turns/{turn_id}/items"
+    },
+    "beta.agents.sessions.subagents.turns.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/subagents/{subagent_id}/turns"
+    },
+    "beta.agents.sessions.subagents.turns.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/subagents/{subagent_id}/turns/{turn_id}"
+    },
+    "beta.agents.sessions.traces.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/traces"
+    },
+    "beta.agents.sessions.turns.items.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/agents/sessions/{session_id}/turns/{turn_id}/items"
+    },
+    "beta.agents.sessions.turns.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/turns"
+    },
+    "beta.agents.sessions.turns.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/turns/{turn_id}"
+    },
+    "beta.agents.sessions.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/sessions/{session_id}"
+    },
+    "beta.agents.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/agents/{agent_id}"
+    },
+    "beta.agents.vaults.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/vaults"
+    },
+    "beta.agents.vaults.credentials.create": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {
+        "auth": "sample_auth",
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/vaults/{vault_id}/credentials"
+    },
+    "beta.agents.vaults.credentials.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/vaults/{vault_id}/credentials/{credential_id}"
+    },
+    "beta.agents.vaults.credentials.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/vaults/{vault_id}/credentials"
+    },
+    "beta.agents.vaults.credentials.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/vaults/{vault_id}/credentials/{credential_id}"
+    },
+    "beta.agents.vaults.credentials.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/vaults/{vault_id}/credentials/{credential_id}"
+    },
+    "beta.agents.vaults.delete": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/vaults/{vault_id}"
+    },
+    "beta.agents.vaults.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/vaults"
+    },
+    "beta.agents.vaults.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/vaults/{vault_id}"
+    },
+    "beta.agents.vaults.update": {
+      "admin": false,
+      "beta": "agents=v1",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/vaults/{vault_id}"
+    },
+    "beta.assistants.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/assistants"
+    },
+    "beta.assistants.delete": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "DELETE",
+      "page": "",
+      "path": "/assistants/{assistant_id}"
+    },
+    "beta.assistants.list": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/assistants"
+    },
+    "beta.assistants.retrieve": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "",
+      "path": "/assistants/{assistant_id}"
+    },
+    "beta.assistants.update": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/assistants/{assistant_id}"
+    },
+    "beta.chat.completions.create": {
+      "admin": false,
+      "body": {
+        "messages": [],
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/chat/completions"
+    },
+    "beta.chat.completions.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/chat/completions/{completion_id}"
+    },
+    "beta.chat.completions.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/chat/completions"
+    },
+    "beta.chat.completions.messages.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/chat/completions/{completion_id}/messages"
+    },
+    "beta.chat.completions.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/chat/completions/{completion_id}"
+    },
+    "beta.chat.completions.update": {
+      "admin": false,
+      "body": {
+        "metadata": "sample_metadata"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/chat/completions/{completion_id}"
+    },
+    "beta.chatkit.sessions.cancel": {
+      "admin": false,
+      "beta": "chatkit_beta=v1",
+      "method": "POST",
+      "page": "",
+      "path": "/chatkit/sessions/{session_id}/cancel"
+    },
+    "beta.chatkit.sessions.create": {
+      "admin": false,
+      "beta": "chatkit_beta=v1",
+      "body": {
+        "user": "sample_user",
+        "workflow": "sample_workflow"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/chatkit/sessions"
+    },
+    "beta.chatkit.threads.delete": {
+      "admin": false,
+      "beta": "chatkit_beta=v1",
+      "method": "DELETE",
+      "page": "",
+      "path": "/chatkit/threads/{thread_id}"
+    },
+    "beta.chatkit.threads.list": {
+      "admin": false,
+      "beta": "chatkit_beta=v1",
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/chatkit/threads"
+    },
+    "beta.chatkit.threads.list_items": {
+      "admin": false,
+      "beta": "chatkit_beta=v1",
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/chatkit/threads/{thread_id}/items"
+    },
+    "beta.chatkit.threads.retrieve": {
+      "admin": false,
+      "beta": "chatkit_beta=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/chatkit/threads/{thread_id}"
+    },
+    "beta.realtime.sessions.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/sessions"
+    },
+    "beta.realtime.transcription_sessions.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/transcription_sessions"
+    },
+    "beta.responses.cancel": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/responses/{response_id}/cancel?beta=true",
+      "query": {
+        "beta": "true"
+      }
+    },
+    "beta.responses.compact": {
+      "admin": false,
+      "body": {
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/responses/compact?beta=true",
+      "query": {
+        "beta": "true"
+      }
+    },
+    "beta.responses.create": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/responses?beta=true",
+      "query": {
+        "beta": "true"
+      }
+    },
+    "beta.responses.delete": {
+      "accept": "*/*",
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/responses/{response_id}?beta=true",
+      "query": {
+        "beta": "true"
+      }
+    },
+    "beta.responses.input_items.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/responses/{response_id}/input_items?beta=true",
+      "query": {
+        "beta": "true"
+      }
+    },
+    "beta.responses.input_tokens.count": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/responses/input_tokens?beta=true",
+      "query": {
+        "beta": "true"
+      }
+    },
+    "beta.responses.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/responses/{response_id}?beta=true",
+      "query": {
+        "beta": "true"
+      }
+    },
+    "beta.threads.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/threads"
+    },
+    "beta.threads.create_and_run": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {
+        "assistant_id": "sample_assistant_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/threads/runs"
+    },
+    "beta.threads.delete": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "DELETE",
+      "page": "",
+      "path": "/threads/{thread_id}"
+    },
+    "beta.threads.messages.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {
+        "content": "sample_content",
+        "role": "user"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/threads/{thread_id}/messages"
+    },
+    "beta.threads.messages.delete": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "DELETE",
+      "page": "",
+      "path": "/threads/{thread_id}/messages/{message_id}"
+    },
+    "beta.threads.messages.list": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/threads/{thread_id}/messages"
+    },
+    "beta.threads.messages.retrieve": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "",
+      "path": "/threads/{thread_id}/messages/{message_id}"
+    },
+    "beta.threads.messages.update": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/threads/{thread_id}/messages/{message_id}"
+    },
+    "beta.threads.retrieve": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "",
+      "path": "/threads/{thread_id}"
+    },
+    "beta.threads.runs.cancel": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "POST",
+      "page": "",
+      "path": "/threads/{thread_id}/runs/{run_id}/cancel"
+    },
+    "beta.threads.runs.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {
+        "assistant_id": "sample_assistant_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/threads/{thread_id}/runs"
+    },
+    "beta.threads.runs.list": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/threads/{thread_id}/runs"
+    },
+    "beta.threads.runs.retrieve": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "",
+      "path": "/threads/{thread_id}/runs/{run_id}"
+    },
+    "beta.threads.runs.steps.list": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/threads/{thread_id}/runs/{run_id}/steps"
+    },
+    "beta.threads.runs.steps.retrieve": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "",
+      "path": "/threads/{thread_id}/runs/{run_id}/steps/{step_id}"
+    },
+    "beta.threads.runs.submit_tool_outputs": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {
+        "tool_outputs": []
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/threads/{thread_id}/runs/{run_id}/submit_tool_outputs"
+    },
+    "beta.threads.runs.update": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/threads/{thread_id}/runs/{run_id}"
+    },
+    "beta.threads.update": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/threads/{thread_id}"
+    },
+    "chat.completions.create": {
+      "admin": false,
+      "body": {
+        "messages": [],
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/chat/completions"
+    },
+    "chat.completions.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/chat/completions/{completion_id}"
+    },
+    "chat.completions.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/chat/completions"
+    },
+    "chat.completions.messages.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/chat/completions/{completion_id}/messages"
+    },
+    "chat.completions.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/chat/completions/{completion_id}"
+    },
+    "chat.completions.update": {
+      "admin": false,
+      "body": {
+        "metadata": "sample_metadata"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/chat/completions/{completion_id}"
+    },
+    "completions.create": {
+      "admin": false,
+      "body": {
+        "model": "sample_model",
+        "prompt": "sample_prompt"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/completions"
+    },
+    "containers.create": {
+      "admin": false,
+      "body": {
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/containers"
+    },
+    "containers.delete": {
+      "accept": "*/*",
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/containers/{container_id}"
+    },
+    "containers.files.content.retrieve": {
+      "accept": "application/binary",
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/containers/{container_id}/files/{file_id}/content"
+    },
+    "containers.files.create": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/containers/{container_id}/files"
+    },
+    "containers.files.delete": {
+      "accept": "*/*",
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/containers/{container_id}/files/{file_id}"
+    },
+    "containers.files.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/containers/{container_id}/files"
+    },
+    "containers.files.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/containers/{container_id}/files/{file_id}"
+    },
+    "containers.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/containers"
+    },
+    "containers.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/containers/{container_id}"
+    },
+    "content_provenance_checks.create": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "file",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/content_provenance_checks"
+    },
+    "conversations.create": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/conversations"
+    },
+    "conversations.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/conversations/{conversation_id}"
+    },
+    "conversations.items.create": {
+      "admin": false,
+      "body": {
+        "items": []
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/conversations/{conversation_id}/items"
+    },
+    "conversations.items.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/conversations/{conversation_id}/items/{item_id}"
+    },
+    "conversations.items.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/conversations/{conversation_id}/items"
+    },
+    "conversations.items.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/conversations/{conversation_id}/items/{item_id}"
+    },
+    "conversations.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/conversations/{conversation_id}"
+    },
+    "conversations.update": {
+      "admin": false,
+      "body": {
+        "metadata": "sample_metadata"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/conversations/{conversation_id}"
+    },
+    "decisions.create": {
+      "admin": false,
+      "body": {
+        "input": {},
+        "model": "sample_model",
+        "questions": []
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/decisions"
+    },
+    "embeddings.create": {
+      "admin": false,
+      "body": {
+        "encoding_format": "base64",
+        "input": "sample_input",
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/embeddings"
+    },
+    "evals.create": {
+      "admin": false,
+      "body": {
+        "data_source_config": {},
+        "testing_criteria": []
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/evals"
+    },
+    "evals.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/evals/{eval_id}"
+    },
+    "evals.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/evals"
+    },
+    "evals.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/evals/{eval_id}"
+    },
+    "evals.runs.cancel": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/evals/{eval_id}/runs/{run_id}/cancel"
+    },
+    "evals.runs.create": {
+      "admin": false,
+      "body": {
+        "data_source": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/evals/{eval_id}/runs"
+    },
+    "evals.runs.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/evals/{eval_id}/runs/{run_id}"
+    },
+    "evals.runs.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/evals/{eval_id}/runs"
+    },
+    "evals.runs.output_items.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/evals/{eval_id}/runs/{run_id}/output_items"
+    },
+    "evals.runs.output_items.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/evals/{eval_id}/runs/{run_id}/output_items/{output_item_id}"
+    },
+    "evals.runs.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/evals/{eval_id}/runs/{run_id}"
+    },
+    "evals.update": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/evals/{eval_id}"
+    },
+    "files.content": {
+      "accept": "application/binary",
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/files/{file_id}/content"
+    },
+    "files.create": {
+      "admin": false,
+      "body": {
+        "purpose": "sample_purpose"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "file",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/files"
+    },
+    "files.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/files/{file_id}"
+    },
+    "files.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/files"
+    },
+    "files.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/files/{file_id}"
+    },
+    "files.retrieve_content": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/files/{file_id}/content"
+    },
+    "fine_tuning.alpha.graders.run": {
+      "admin": false,
+      "body": {
+        "grader": {},
+        "model_sample": "sample_model_sample"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/fine_tuning/alpha/graders/run"
+    },
+    "fine_tuning.alpha.graders.validate": {
+      "admin": false,
+      "body": {
+        "grader": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/fine_tuning/alpha/graders/validate"
+    },
+    "fine_tuning.checkpoints.permissions.create": {
+      "admin": false,
+      "body": {
+        "project_ids": []
+      },
+      "method": "POST",
+      "page": "SyncPage",
+      "path": "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions"
+    },
+    "fine_tuning.checkpoints.permissions.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions/{permission_id}"
+    },
+    "fine_tuning.checkpoints.permissions.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions"
+    },
+    "fine_tuning.checkpoints.permissions.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions"
+    },
+    "fine_tuning.jobs.cancel": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/fine_tuning/jobs/{fine_tuning_job_id}/cancel"
+    },
+    "fine_tuning.jobs.checkpoints.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/fine_tuning/jobs/{fine_tuning_job_id}/checkpoints"
+    },
+    "fine_tuning.jobs.create": {
+      "admin": false,
+      "body": {
+        "model": "sample_model",
+        "training_file": "sample_training_file"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/fine_tuning/jobs"
+    },
+    "fine_tuning.jobs.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/fine_tuning/jobs"
+    },
+    "fine_tuning.jobs.list_events": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/fine_tuning/jobs/{fine_tuning_job_id}/events"
+    },
+    "fine_tuning.jobs.pause": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/fine_tuning/jobs/{fine_tuning_job_id}/pause"
+    },
+    "fine_tuning.jobs.resume": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/fine_tuning/jobs/{fine_tuning_job_id}/resume"
+    },
+    "fine_tuning.jobs.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/fine_tuning/jobs/{fine_tuning_job_id}"
+    },
+    "images.create_variation": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "image",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/images/variations"
+    },
+    "images.edit": {
+      "admin": false,
+      "body": {
+        "prompt": "sample_prompt"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "image",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/images/edits"
+    },
+    "images.generate": {
+      "admin": false,
+      "body": {
+        "prompt": "sample_prompt"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/images/generations"
+    },
+    "live.create": {
+      "admin": false,
+      "body": {
+        "session": "sample_session",
+        "transport": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/live/sessions"
+    },
+    "live.sessions.accept": {
+      "accept": "*/*",
+      "admin": false,
+      "body": {
+        "session": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/live/sessions/{session_id}/accept"
+    },
+    "live.sessions.download_recording": {
+      "accept": "application/binary",
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/live/sessions/{session_id}/content"
+    },
+    "live.sessions.fork": {
+      "admin": false,
+      "body": {
+        "transport": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/live/sessions/{session_id}/fork"
+    },
+    "live.sessions.hangup": {
+      "accept": "*/*",
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/live/sessions/{session_id}/hangup"
+    },
+    "live.sessions.refer": {
+      "accept": "*/*",
+      "admin": false,
+      "body": {
+        "target_uri": "sample_target_uri"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/live/sessions/{session_id}/refer"
+    },
+    "live.sessions.reject": {
+      "accept": "*/*",
+      "admin": false,
+      "body": {
+        "status_code": 123
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/live/sessions/{session_id}/reject"
+    },
+    "models.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/models/{model}"
+    },
+    "models.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncPage",
+      "path": "/models"
+    },
+    "models.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/models/{model}"
+    },
+    "moderations.create": {
+      "admin": false,
+      "body": {
+        "input": "sample_input"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/moderations"
+    },
+    "realtime.calls.accept": {
+      "accept": "*/*",
+      "admin": false,
+      "body": {
+        "type": "realtime"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/calls/{call_id}/accept"
+    },
+    "realtime.calls.create": {
+      "accept": "application/sdp",
+      "admin": false,
+      "body": "sample_sdp",
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/calls"
+    },
+    "realtime.calls.hangup": {
+      "accept": "*/*",
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/calls/{call_id}/hangup"
+    },
+    "realtime.calls.refer": {
+      "accept": "*/*",
+      "admin": false,
+      "body": {
+        "target_uri": "sample_target_uri"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/calls/{call_id}/refer"
+    },
+    "realtime.calls.reject": {
+      "accept": "*/*",
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/calls/{call_id}/reject"
+    },
+    "realtime.client_secrets.create": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/client_secrets"
+    },
+    "realtime.translations.client_secrets.create": {
+      "admin": false,
+      "body": {
+        "session": "sample_session"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/realtime/translations/client_secrets"
+    },
+    "responses.cancel": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/responses/{response_id}/cancel"
+    },
+    "responses.compact": {
+      "admin": false,
+      "body": {
+        "model": "sample_model"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/responses/compact"
+    },
+    "responses.create": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/responses"
+    },
+    "responses.delete": {
+      "accept": "*/*",
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/responses/{response_id}"
+    },
+    "responses.input_items.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/responses/{response_id}/input_items"
+    },
+    "responses.input_tokens.count": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/responses/input_tokens"
+    },
+    "responses.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/responses/{response_id}"
+    },
+    "safety.alerts.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/safety/alerts/{id}"
+    },
+    "safety.cases.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/safety/cases/{id}"
+    },
+    "skills.content.retrieve": {
+      "accept": "application/binary",
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/skills/{skill_id}/content"
+    },
+    "skills.create": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/skills"
+    },
+    "skills.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/skills/{skill_id}"
+    },
+    "skills.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/skills"
+    },
+    "skills.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/skills/{skill_id}"
+    },
+    "skills.update": {
+      "admin": false,
+      "body": {
+        "default_version": "sample_default_version"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/skills/{skill_id}"
+    },
+    "skills.versions.content.retrieve": {
+      "accept": "application/binary",
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/skills/{skill_id}/versions/{version}/content"
+    },
+    "skills.versions.create": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/skills/{skill_id}/versions"
+    },
+    "skills.versions.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/skills/{skill_id}/versions/{version}"
+    },
+    "skills.versions.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/skills/{skill_id}/versions"
+    },
+    "skills.versions.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/skills/{skill_id}/versions/{version}"
+    },
+    "uploads.cancel": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "path": "/uploads/{upload_id}/cancel"
+    },
+    "uploads.complete": {
+      "admin": false,
+      "body": {
+        "part_ids": []
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/uploads/{upload_id}/complete"
+    },
+    "uploads.create": {
+      "admin": false,
+      "body": {
+        "bytes": 123,
+        "filename": "sample_filename",
+        "mime_type": "sample_mime_type",
+        "purpose": "sample_purpose"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/uploads"
+    },
+    "uploads.parts.create": {
+      "admin": false,
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "data",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/uploads/{upload_id}/parts"
+    },
+    "vector_stores.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/vector_stores"
+    },
+    "vector_stores.delete": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "DELETE",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}"
+    },
+    "vector_stores.file_batches.cancel": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "POST",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}/file_batches/{batch_id}/cancel"
+    },
+    "vector_stores.file_batches.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}/file_batches"
+    },
+    "vector_stores.file_batches.list_files": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/vector_stores/{vector_store_id}/file_batches/{batch_id}/files"
+    },
+    "vector_stores.file_batches.retrieve": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}/file_batches/{batch_id}"
+    },
+    "vector_stores.files.content": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "SyncPage",
+      "path": "/vector_stores/{vector_store_id}/files/{file_id}/content"
+    },
+    "vector_stores.files.create": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {
+        "file_id": "sample_file_id"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}/files"
+    },
+    "vector_stores.files.delete": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "DELETE",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}/files/{file_id}"
+    },
+    "vector_stores.files.list": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/vector_stores/{vector_store_id}/files"
+    },
+    "vector_stores.files.retrieve": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}/files/{file_id}"
+    },
+    "vector_stores.files.update": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {
+        "attributes": {}
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}/files/{file_id}"
+    },
+    "vector_stores.list": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/vector_stores"
+    },
+    "vector_stores.retrieve": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "method": "GET",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}"
+    },
+    "vector_stores.search": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {
+        "query": "sample_query"
+      },
+      "method": "POST",
+      "page": "SyncPage",
+      "path": "/vector_stores/{vector_store_id}/search"
+    },
+    "vector_stores.update": {
+      "admin": false,
+      "beta": "assistants=v2",
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/vector_stores/{vector_store_id}"
+    },
+    "videos.create": {
+      "admin": false,
+      "body": {
+        "prompt": "sample_prompt"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [],
+      "path": "/videos"
+    },
+    "videos.create_character": {
+      "admin": false,
+      "body": {
+        "name": "sample_name"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "video",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/videos/characters"
+    },
+    "videos.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/videos/{video_id}"
+    },
+    "videos.download_content": {
+      "accept": "application/binary",
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/videos/{video_id}/content"
+    },
+    "videos.edit": {
+      "admin": false,
+      "body": {
+        "prompt": "sample_prompt"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "video",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/videos/edits"
+    },
+    "videos.extend": {
+      "admin": false,
+      "body": {
+        "prompt": "sample_prompt",
+        "seconds": "sample_seconds"
+      },
+      "method": "POST",
+      "page": "",
+      "parts": [
+        [
+          "video",
+          "test.bin",
+          "application/octet-stream",
+          "contents"
+        ]
+      ],
+      "path": "/videos/extensions"
+    },
+    "videos.get_character": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/videos/characters/{character_id}"
+    },
+    "videos.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncConversationCursorPage",
+      "path": "/videos"
+    },
+    "videos.remix": {
+      "admin": false,
+      "body": {
+        "prompt": "sample_prompt"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/videos/{video_id}/remix"
+    },
+    "videos.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/videos/{video_id}"
+    },
+    "webhooks.create": {
+      "admin": false,
+      "body": {
+        "event_types": [],
+        "name": "sample_name",
+        "url": "sample_url"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/webhook_endpoints"
+    },
+    "webhooks.delete": {
+      "admin": false,
+      "method": "DELETE",
+      "page": "",
+      "path": "/webhook_endpoints/{webhook_endpoint_id}"
+    },
+    "webhooks.event_types.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/webhook_event_types"
+    },
+    "webhooks.list": {
+      "admin": false,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/webhook_endpoints"
+    },
+    "webhooks.retrieve": {
+      "admin": false,
+      "method": "GET",
+      "page": "",
+      "path": "/webhook_endpoints/{webhook_endpoint_id}"
+    },
+    "webhooks.rotate_secret": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/webhook_endpoints/{webhook_endpoint_id}/rotate_secret"
+    },
+    "webhooks.test": {
+      "admin": false,
+      "body": {
+        "event_type": "health.alert.triggered"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/webhook_endpoints/{webhook_endpoint_id}/test"
+    },
+    "webhooks.update": {
+      "admin": false,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/webhook_endpoints/{webhook_endpoint_id}"
+    }
+  },
+  "responses": {
+    "code": "invalid_model",
+    "error": {
+      "error": {
+        "code": "invalid_model",
+        "message": "Bad model",
+        "param": "model",
+        "type": "invalid_request_error"
+      }
+    },
+    "ordered": [
+      {
+        "content_index": 0,
+        "delta": "\u041f\u0440\u0438\u0432\u0435\u0442, ",
+        "item_id": "item",
+        "logprobs": [],
+        "output_index": 0,
+        "sequence_number": 0,
+        "type": "response.output_text.delta"
+      },
+      {
+        "content_index": 0,
+        "delta": "\u043c\u0438\u0440",
+        "item_id": "item",
+        "logprobs": [],
+        "output_index": 0,
+        "sequence_number": 1,
+        "type": "response.output_text.delta"
+      },
+      {
+        "response": {
+          "custom": null,
+          "id": "resp_1",
+          "object": "response",
+          "output": [],
+          "status": "completed"
+        },
+        "sequence_number": 2,
+        "type": "response.completed"
+      }
+    ],
+    "parsed": {
+      "custom": null,
+      "id": "resp_1",
+      "object": "response",
+      "output": [],
+      "status": "completed"
+    },
+    "requestId": "req_bad",
+    "response": {
+      "custom": null,
+      "id": "resp_1",
+      "object": "response",
+      "output": [],
+      "status": "completed"
+    },
+    "status": 400,
+    "stream": "data: {\"type\": \"response.output_text.delta\", \"item_id\": \"item\", \"output_index\": 0, \"content_index\": 0, \"sequence_number\": 0, \"delta\": \"\\u041f\\u0440\\u0438\\u0432\\u0435\\u0442, \", \"logprobs\": []}\n\ndata: {\"type\": \"response.output_text.delta\", \"item_id\": \"item\", \"output_index\": 0, \"content_index\": 0, \"sequence_number\": 1, \"delta\": \"\\u043c\\u0438\\u0440\", \"logprobs\": []}\n\ndata: {\"type\": \"response.completed\", \"sequence_number\": 2, \"response\": {\"id\": \"resp_1\", \"object\": \"response\", \"status\": \"completed\", \"output\": [], \"custom\": null}}\n\ndata: [DONE]\n\n"
+  }
+}

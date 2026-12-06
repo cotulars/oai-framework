@@ -1,0 +1,14 @@
+.env*
+.gradle/
+.kotlin/
+.idea/
+build/
+*.iml
+.DS_Store
+__pycache__/
+.venv/
+*.asc
+*.gpg
+*.pem
+*.key
+local.properties

@@ -1,0 +1,1211 @@
+public final class dev/oai/agents/Agent {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/OutputType;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;ZLjava/util/List;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/OutputType;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;ZLjava/util/List;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun asTool (Ldev/oai/agents/Runner;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;)Ldev/oai/agents/FunctionTool;
+	public static synthetic fun asTool$default (Ldev/oai/agents/Agent;Ldev/oai/agents/Runner;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/oai/agents/FunctionTool;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()Ljava/util/List;
+	public final fun component13 ()Ljava/util/Set;
+	public final fun component14 ()Z
+	public final fun component15 ()Ljava/util/List;
+	public final fun component16 ()Lkotlin/jvm/functions/Function3;
+	public final fun component17 ()Lkotlin/jvm/functions/Function3;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ldev/oai/agents/OutputType;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lkotlin/jvm/functions/Function2;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/OutputType;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;ZLjava/util/List;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)Ldev/oai/agents/Agent;
+	public static synthetic fun copy$default (Ldev/oai/agents/Agent;Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/OutputType;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlinx/serialization/json/JsonObject;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;ZLjava/util/List;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)Ldev/oai/agents/Agent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCustomToolData ()Lkotlin/jvm/functions/Function3;
+	public final fun getDynamicInstructions ()Lkotlin/jvm/functions/Function2;
+	public final fun getHandoffs ()Ljava/util/List;
+	public final fun getHooks ()Ljava/util/List;
+	public final fun getHostedTools ()Ljava/util/List;
+	public final fun getInputGuardrails ()Ljava/util/List;
+	public final fun getInstructions ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNativeTools ()Ljava/util/List;
+	public final fun getOutputGuardrails ()Ljava/util/List;
+	public final fun getOutputType ()Ldev/oai/agents/OutputType;
+	public final fun getResetToolChoice ()Z
+	public final fun getSettings ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getStopOnTools ()Ljava/util/Set;
+	public final fun getTools ()Ljava/util/List;
+	public final fun getToolsToFinalOutput ()Lkotlin/jvm/functions/Function3;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/AgentBuilder {
+	public final fun getCustomToolData ()Lkotlin/jvm/functions/Function3;
+	public final fun getDynamicInstructions ()Lkotlin/jvm/functions/Function2;
+	public final fun getHandoffs ()Ljava/util/List;
+	public final fun getHooks ()Ljava/util/List;
+	public final fun getHostedTools ()Ljava/util/List;
+	public final fun getInputGuardrails ()Ljava/util/List;
+	public final fun getInstructions ()Ljava/lang/String;
+	public final fun getNativeTools ()Ljava/util/List;
+	public final fun getOutputGuardrails ()Ljava/util/List;
+	public final fun getResetToolChoice ()Z
+	public final fun getSettings ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getStopOnTools ()Ljava/util/Set;
+	public final fun getTools ()Ljava/util/List;
+	public final fun getToolsToFinalOutput ()Lkotlin/jvm/functions/Function3;
+	public final fun handoff (Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/Agent;)V
+	public final fun setCustomToolData (Lkotlin/jvm/functions/Function3;)V
+	public final fun setDynamicInstructions (Lkotlin/jvm/functions/Function2;)V
+	public final fun setInstructions (Ljava/lang/String;)V
+	public final fun setResetToolChoice (Z)V
+	public final fun setSettings (Lkotlinx/serialization/json/JsonObject;)V
+	public final fun setToolsToFinalOutput (Lkotlin/jvm/functions/Function3;)V
+	public final fun tool (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/KSerializer;ZLjava/lang/Long;Lkotlin/jvm/functions/Function3;)V
+	public final fun tool (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZZLjava/lang/Long;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun tool$default (Ldev/oai/agents/AgentBuilder;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/KSerializer;ZLjava/lang/Long;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+	public static synthetic fun tool$default (Ldev/oai/agents/AgentBuilder;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZZLjava/lang/Long;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+}
+
+public final class dev/oai/agents/AgentKt {
+	public static final fun agent (Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/OutputType;Lkotlin/jvm/functions/Function1;)Ldev/oai/agents/Agent;
+	public static final fun agent (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/oai/agents/Agent;
+	public static synthetic fun agent$default (Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/OutputType;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/oai/agents/Agent;
+	public static synthetic fun agent$default (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/oai/agents/Agent;
+}
+
+public final class dev/oai/agents/ApplyDiffKt {
+	public static final fun applyDiff (Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/ApplyDiffMode;)Ljava/lang/String;
+	public static synthetic fun applyDiff$default (Ljava/lang/String;Ljava/lang/String;Ldev/oai/agents/ApplyDiffMode;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class dev/oai/agents/ApplyDiffMode : java/lang/Enum {
+	public static final field CREATE Ldev/oai/agents/ApplyDiffMode;
+	public static final field UPDATE Ldev/oai/agents/ApplyDiffMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/oai/agents/ApplyDiffMode;
+	public static fun values ()[Ldev/oai/agents/ApplyDiffMode;
+}
+
+public final class dev/oai/agents/ApplyPatchResult {
+	public fun <init> (ZLjava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;)Ldev/oai/agents/ApplyPatchResult;
+	public static synthetic fun copy$default (Ldev/oai/agents/ApplyPatchResult;ZLjava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/ApplyPatchResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOutput ()Ljava/lang/String;
+	public final fun getSuccess ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/Approval {
+	public static final field Companion Ldev/oai/agents/Approval$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/util/List;ZLkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/util/List;ZLkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Z
+	public final fun component7 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/util/List;ZLkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Ldev/oai/agents/Approval;
+	public static synthetic fun copy$default (Ldev/oai/agents/Approval;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Ljava/util/List;ZLkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/Approval;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArguments ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getCaller ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNamespace ()Ljava/lang/String;
+	public final fun getNative ()Z
+	public final fun getServerLabel ()Ljava/lang/String;
+	public final fun getToolPath ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/oai/agents/Approval$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/oai/agents/Approval$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/oai/agents/Approval;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/oai/agents/Approval;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/oai/agents/Approval$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/oai/agents/AudioInput {
+	public fun <init> ([BLjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> ([BLjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBytes ()[B
+	public final fun getFilename ()Ljava/lang/String;
+	public final fun getMediaType ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/BatchTraceProcessor : dev/oai/agents/TraceProcessor {
+	public fun <init> (Ldev/oai/agents/TraceExporter;II)V
+	public synthetic fun <init> (Ldev/oai/agents/TraceExporter;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun flush (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getDroppedItems ()J
+	public fun onSpanEnd (Ldev/oai/agents/TraceSpan;)V
+	public fun onSpanStart (Ldev/oai/agents/TraceSpan;)V
+	public fun onTraceEnd (Ldev/oai/agents/TraceScope;)V
+	public fun onTraceStart (Ldev/oai/agents/TraceScope;)V
+}
+
+public final class dev/oai/agents/ChatCompletionsModel : dev/oai/agents/Model {
+	public fun <init> (Ldev/oai/client/OpenAIClient;ZZ)V
+	public synthetic fun <init> (Ldev/oai/client/OpenAIClient;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun generate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/CompactionMode : java/lang/Enum {
+	public static final field AUTO Ldev/oai/agents/CompactionMode;
+	public static final field INPUT Ldev/oai/agents/CompactionMode;
+	public static final field PREVIOUS_RESPONSE_ID Ldev/oai/agents/CompactionMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/oai/agents/CompactionMode;
+	public static fun values ()[Ldev/oai/agents/CompactionMode;
+}
+
+public abstract interface class dev/oai/agents/Computer : java/lang/AutoCloseable {
+	public abstract fun perform (Ldev/oai/client/models/ComputerAction;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun screenshot (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/ComputerKt {
+	public static final fun computer (Ldev/oai/agents/AgentBuilder;ZLjava/lang/Long;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun computer$default (Ldev/oai/agents/AgentBuilder;ZLjava/lang/Long;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class dev/oai/agents/ConversationsSession : dev/oai/agents/Session {
+	public static final field Companion Ldev/oai/agents/ConversationsSession$Companion;
+	public fun <init> (Ldev/oai/client/OpenAIClient;Ljava/lang/String;)V
+	public fun addItems (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearSession (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getItems (Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSessionId ()Ljava/lang/String;
+	public fun popItem (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/ConversationsSession$Companion {
+	public final fun create (Ldev/oai/client/OpenAIClient;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/FunctionTool {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZZLkotlin/jvm/functions/Function2;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ldev/oai/agents/ToolOrigin;Ldev/oai/agents/ToolNamespace;ZLjava/util/Set;Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZZLkotlin/jvm/functions/Function2;Ljava/util/List;Ljava/util/List;Ljava/lang/Long;Ldev/oai/agents/ToolOrigin;Ldev/oai/agents/ToolNamespace;ZLjava/util/Set;Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun definition ()Lkotlinx/serialization/json/JsonObject;
+	public final fun execute (Ljava/lang/Object;Lkotlinx/serialization/json/JsonObject;ZLdev/oai/agents/Tracing;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun execute$default (Ldev/oai/agents/FunctionTool;Ljava/lang/Object;Lkotlinx/serialization/json/JsonObject;ZLdev/oai/agents/Tracing;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getAllowedCallers ()Ljava/util/Set;
+	public final fun getDeferLoading ()Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEnabled ()Lkotlin/jvm/functions/Function2;
+	public final fun getInputGuardrails ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNamespace ()Ldev/oai/agents/ToolNamespace;
+	public final fun getNeedsApproval ()Z
+	public final fun getOrigin ()Ldev/oai/agents/ToolOrigin;
+	public final fun getOutputGuardrails ()Ljava/util/List;
+	public final fun getOutputSchema ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getParameters ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getStrict ()Z
+	public final fun getTimeoutMillis ()Ljava/lang/Long;
+}
+
+public final class dev/oai/agents/Guardrail {
+	public fun <init> (Ljava/lang/String;ZLkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Ljava/lang/String;ZLkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAllows ()Lkotlin/jvm/functions/Function3;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRunInParallel ()Z
+}
+
+public final class dev/oai/agents/GuardrailTriggered : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/Handoff {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getFilter ()Lkotlin/jvm/functions/Function1;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOnTransfer ()Lkotlin/jvm/functions/Function3;
+	public final fun getParameters ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getTarget ()Lkotlin/jvm/functions/Function0;
+}
+
+public final class dev/oai/agents/HistoryKt {
+	public static final fun getAddedItems (Ldev/oai/agents/RunResult;)Ljava/util/List;
+	public static final fun getHistoryItems (Ldev/oai/agents/RunResult;)Ljava/util/List;
+	public static final fun getModelResponses (Ldev/oai/agents/RunResult;)Ljava/util/List;
+	public static final fun run (Ldev/oai/agents/Runner;Ldev/oai/agents/Agent;Ljava/lang/Iterable;Ljava/lang/Object;Ldev/oai/agents/Session;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun run$default (Ldev/oai/agents/Runner;Ldev/oai/agents/Agent;Ljava/lang/Iterable;Ljava/lang/Object;Ldev/oai/agents/Session;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun stream (Ldev/oai/agents/Runner;Ldev/oai/agents/Agent;Ljava/lang/Iterable;Ljava/lang/Object;Ldev/oai/agents/Session;I)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/oai/agents/Runner;Ldev/oai/agents/Agent;Ljava/lang/Iterable;Ljava/lang/Object;Ldev/oai/agents/Session;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/HostedToolsKt {
+	public static final fun codeInterpreter (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/CodeInterpreterTool;)V
+	public static synthetic fun codeInterpreter$default (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/CodeInterpreterTool;ILjava/lang/Object;)V
+	public static final fun fileSearch (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/FileSearchTool;Z)V
+	public static synthetic fun fileSearch$default (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/FileSearchTool;ZILjava/lang/Object;)V
+	public static final fun hostedMcp (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/MCPTool;)V
+	public static final fun imageGeneration (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/ImageGenTool;)V
+	public static synthetic fun imageGeneration$default (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/ImageGenTool;ILjava/lang/Object;)V
+	public static final fun programmaticToolCalling (Ldev/oai/agents/AgentBuilder;)V
+	public static final fun toolSearch (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/ToolSearchToolParam;)V
+	public static synthetic fun toolSearch$default (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/ToolSearchToolParam;ILjava/lang/Object;)V
+	public static final fun webSearch (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/WebSearchTool;Ljava/util/List;Ldev/oai/agents/WebSearchImageSettings;)V
+	public static synthetic fun webSearch$default (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/WebSearchTool;Ljava/util/List;Ldev/oai/agents/WebSearchImageSettings;ILjava/lang/Object;)V
+}
+
+public final class dev/oai/agents/InMemorySession : dev/oai/agents/ReplaceableSession {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun addItems (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearSession (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getItems (Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSessionId ()Ljava/lang/String;
+	public fun popItem (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun replaceItems (Ljava/util/List;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/LiveRunnerKt {
+	public static final fun streamLive (Ldev/oai/agents/Runner;Ldev/oai/client/LiveSession;Ldev/oai/agents/Agent;Ljava/lang/Object;Ldev/oai/agents/Session;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun streamLive$default (Ldev/oai/agents/Runner;Ldev/oai/client/LiveSession;Ldev/oai/agents/Agent;Ljava/lang/Object;Ldev/oai/agents/Session;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/LiveTask {
+	public fun <init> (Ljava/lang/String;JLjava/util/List;)V
+	public final fun asInput ()Ljava/lang/String;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;JLjava/util/List;)Ldev/oai/agents/LiveTask;
+	public static synthetic fun copy$default (Ldev/oai/agents/LiveTask;Ljava/lang/String;JLjava/util/List;ILjava/lang/Object;)Ldev/oai/agents/LiveTask;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getOffsetMillis ()J
+	public final fun getTranscript ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/LocalToolsKt {
+	public static final fun applyPatch (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/ApplyPatchToolParam;ZLjava/lang/Long;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun applyPatch$default (Ldev/oai/agents/AgentBuilder;Ldev/oai/client/models/ApplyPatchToolParam;ZLjava/lang/Long;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+	public static final fun localShell (Ldev/oai/agents/AgentBuilder;ZLjava/lang/Long;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun localShell$default (Ldev/oai/agents/AgentBuilder;ZLjava/lang/Long;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+}
+
+public final class dev/oai/agents/MaxTurnsExceeded : java/lang/RuntimeException {
+	public fun <init> (I)V
+	public final fun getLimit ()I
+}
+
+public final class dev/oai/agents/McpServer {
+	public static final field Companion Ldev/oai/agents/McpServer$Companion;
+	public synthetic fun <init> (Lio/modelcontextprotocol/kotlin/sdk/client/Client;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lio/modelcontextprotocol/kotlin/sdk/client/Client;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getClient ()Lio/modelcontextprotocol/kotlin/sdk/client/Client;
+	public final fun invalidateToolsCache (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun listTools (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun listTools$default (Ldev/oai/agents/McpServer;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun tools (ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun tools$default (Ldev/oai/agents/McpServer;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/McpServer$Companion {
+	public final fun withHttp-gwCluXo (Ljava/lang/String;Ljava/util/Map;ZJLkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun withHttp-gwCluXo$default (Ldev/oai/agents/McpServer$Companion;Ljava/lang/String;Ljava/util/Map;ZJLkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun withStdio-gwCluXo (Ljava/util/List;Ljava/util/Map;Ljava/io/File;JLkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun withStdio-gwCluXo$default (Ldev/oai/agents/McpServer$Companion;Ljava/util/List;Ljava/util/Map;Ljava/io/File;JLkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/oai/agents/Model {
+	public abstract fun generate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/ModelBehaviorException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class dev/oai/agents/ModelRefusal : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getRefusal ()Ljava/lang/String;
+}
+
+public abstract interface class dev/oai/agents/ModelRetryPolicy {
+	public static final field Companion Ldev/oai/agents/ModelRetryPolicy$Companion;
+	public abstract fun delayMillis (ILkotlinx/serialization/json/JsonObject;Ljava/lang/Exception;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/ModelRetryPolicy$Companion {
+	public final fun getTransient ()Ldev/oai/agents/ModelRetryPolicy;
+}
+
+public final class dev/oai/agents/ModelTimeout : java/lang/RuntimeException {
+	public fun <init> (J)V
+	public final fun getTimeoutMillis ()J
+}
+
+public final class dev/oai/agents/NativeTool {
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;ZLjava/lang/Long;Lkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonObject;ZLjava/lang/Long;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDefinition ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNeedsApproval ()Z
+	public final fun getTimeoutMillis ()Ljava/lang/Long;
+	public final fun getType ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/NativeToolRejected : java/lang/RuntimeException {
+	public fun <init> (Ldev/oai/agents/Approval;)V
+	public final fun getCall ()Ldev/oai/agents/Approval;
+}
+
+public final class dev/oai/agents/NestedHistory : kotlin/jvm/functions/Function1 {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getEnd ()Ljava/lang/String;
+	public final fun getStart ()Ljava/lang/String;
+	public synthetic fun invoke (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun invoke (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class dev/oai/agents/OpenAIAgentRegistration {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/oai/agents/OpenAIAgentRegistration;
+	public static synthetic fun copy$default (Ldev/oai/agents/OpenAIAgentRegistration;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/OpenAIAgentRegistration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHarnessId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun resolve (Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun resolve$default (Ldev/oai/agents/OpenAIAgentRegistration;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/OpenAISpeechSynthesizer : dev/oai/agents/SpeechSynthesizer {
+	public fun <init> (Ldev/oai/client/OpenAIClient;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/oai/client/OpenAIClient;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun speak (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/OpenAITraceExporter : dev/oai/agents/TraceExporter {
+	public fun <init> (Ldev/oai/client/OpenAIClient;)V
+	public fun export (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/OpenAITranscriber : dev/oai/agents/Transcriber {
+	public fun <init> (Ldev/oai/client/OpenAIClient;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ldev/oai/client/OpenAIClient;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun transcribe (Ldev/oai/agents/AudioInput;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/OutputType {
+	public static final field Companion Ldev/oai/agents/OutputType$Companion;
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFormat ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getParse ()Lkotlin/jvm/functions/Function1;
+}
+
+public final class dev/oai/agents/OutputType$Companion {
+	public final fun getText ()Ldev/oai/agents/OutputType;
+	public final fun structured (Ljava/lang/String;Lkotlinx/serialization/KSerializer;)Ldev/oai/agents/OutputType;
+	public final fun structured (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/KSerializer;)Ldev/oai/agents/OutputType;
+}
+
+public final class dev/oai/agents/RealtimeAgent {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDynamicInstructions ()Lkotlin/jvm/functions/Function2;
+	public final fun getHandoffs ()Ljava/util/List;
+	public final fun getInstructions ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOutputGuardrails ()Ljava/util/List;
+	public final fun getTools ()Ljava/util/List;
+}
+
+public abstract interface class dev/oai/agents/RealtimeAgentEvent {
+}
+
+public final class dev/oai/agents/RealtimeAgentEvent$Active : dev/oai/agents/RealtimeAgentEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/oai/agents/RealtimeAgentEvent$Active;
+	public static synthetic fun copy$default (Ldev/oai/agents/RealtimeAgentEvent$Active;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/RealtimeAgentEvent$Active;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAgentName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RealtimeAgentEvent$ApprovalRequired : dev/oai/agents/RealtimeAgentEvent {
+	public final fun approve ()Z
+	public final fun getCall ()Ldev/oai/agents/Approval;
+	public final fun reject ()Z
+}
+
+public final class dev/oai/agents/RealtimeAgentEvent$AudioInterrupted : dev/oai/agents/RealtimeAgentEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/oai/agents/RealtimeAgentEvent$AudioInterrupted;
+	public static synthetic fun copy$default (Ldev/oai/agents/RealtimeAgentEvent$AudioInterrupted;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/RealtimeAgentEvent$AudioInterrupted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponseId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RealtimeAgentEvent$Blocked : dev/oai/agents/RealtimeAgentEvent {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/oai/agents/RealtimeAgentEvent$Blocked;
+	public static synthetic fun copy$default (Ldev/oai/agents/RealtimeAgentEvent$Blocked;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/RealtimeAgentEvent$Blocked;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGuardrail ()Ljava/lang/String;
+	public final fun getResponseId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RealtimeAgentEvent$Raw : dev/oai/agents/RealtimeAgentEvent {
+	public fun <init> (Ldev/oai/client/RealtimeEvent;)V
+	public final fun component1 ()Ldev/oai/client/RealtimeEvent;
+	public final fun copy (Ldev/oai/client/RealtimeEvent;)Ldev/oai/agents/RealtimeAgentEvent$Raw;
+	public static synthetic fun copy$default (Ldev/oai/agents/RealtimeAgentEvent$Raw;Ldev/oai/client/RealtimeEvent;ILjava/lang/Object;)Ldev/oai/agents/RealtimeAgentEvent$Raw;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvent ()Ldev/oai/client/RealtimeEvent;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RealtimeAgentEvent$ToolDenied : dev/oai/agents/RealtimeAgentEvent {
+	public fun <init> (Ldev/oai/agents/Approval;)V
+	public final fun component1 ()Ldev/oai/agents/Approval;
+	public final fun copy (Ldev/oai/agents/Approval;)Ldev/oai/agents/RealtimeAgentEvent$ToolDenied;
+	public static synthetic fun copy$default (Ldev/oai/agents/RealtimeAgentEvent$ToolDenied;Ldev/oai/agents/Approval;ILjava/lang/Object;)Ldev/oai/agents/RealtimeAgentEvent$ToolDenied;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCall ()Ldev/oai/agents/Approval;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RealtimeAgentEvent$ToolFinished : dev/oai/agents/RealtimeAgentEvent {
+	public fun <init> (Ldev/oai/agents/Approval;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/oai/agents/Approval;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ldev/oai/agents/Approval;Ljava/lang/String;)Ldev/oai/agents/RealtimeAgentEvent$ToolFinished;
+	public static synthetic fun copy$default (Ldev/oai/agents/RealtimeAgentEvent$ToolFinished;Ldev/oai/agents/Approval;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/RealtimeAgentEvent$ToolFinished;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCall ()Ldev/oai/agents/Approval;
+	public final fun getResult ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RealtimeAgentEvent$ToolStarted : dev/oai/agents/RealtimeAgentEvent {
+	public fun <init> (Ldev/oai/agents/Approval;)V
+	public final fun component1 ()Ldev/oai/agents/Approval;
+	public final fun copy (Ldev/oai/agents/Approval;)Ldev/oai/agents/RealtimeAgentEvent$ToolStarted;
+	public static synthetic fun copy$default (Ldev/oai/agents/RealtimeAgentEvent$ToolStarted;Ldev/oai/agents/Approval;ILjava/lang/Object;)Ldev/oai/agents/RealtimeAgentEvent$ToolStarted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCall ()Ldev/oai/agents/Approval;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RealtimeAgentKt {
+	public static final fun stream (Ldev/oai/agents/RealtimeAgent;Ldev/oai/client/RealtimeSession;Ljava/lang/Object;ILdev/oai/agents/RealtimePlaybackTracker;ZZILkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/oai/agents/RealtimeAgent;Ldev/oai/client/RealtimeSession;Ljava/lang/Object;ILdev/oai/agents/RealtimePlaybackTracker;ZZILkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/RealtimeHandoff {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZLkotlin/jvm/functions/Function2;Ljava/util/List;Lkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ZLkotlin/jvm/functions/Function2;Ljava/util/List;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEnabled ()Lkotlin/jvm/functions/Function2;
+	public final fun getInputGuardrails ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNeedsApproval ()Z
+	public final fun getParameters ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getTarget ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/oai/agents/RealtimePlaybackTracker {
+	public fun <init> ()V
+	public final fun finished (Ljava/lang/String;I)V
+	public static synthetic fun finished$default (Ldev/oai/agents/RealtimePlaybackTracker;Ljava/lang/String;IILjava/lang/Object;)V
+	public final fun played (Ljava/lang/String;II)Z
+	public static synthetic fun played$default (Ldev/oai/agents/RealtimePlaybackTracker;Ljava/lang/String;IIILjava/lang/Object;)Z
+	public final fun truncate (Ldev/oai/client/RealtimeSession;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/oai/agents/ReplaceableSession : dev/oai/agents/Session {
+	public abstract fun replaceItems (Ljava/util/List;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/ResponsesCompactionSession : dev/oai/agents/Session {
+	public static final field Companion Ldev/oai/agents/ResponsesCompactionSession$Companion;
+	public fun <init> (Ldev/oai/agents/ReplaceableSession;Ldev/oai/client/OpenAIClient;Ljava/lang/String;ILdev/oai/agents/CompactionMode;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ldev/oai/agents/ReplaceableSession;Ldev/oai/client/OpenAIClient;Ljava/lang/String;ILdev/oai/agents/CompactionMode;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun addItems (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearSession (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun compact (Ljava/lang/String;Ldev/oai/agents/CompactionMode;Ljava/lang/Boolean;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun compact$default (Ldev/oai/agents/ResponsesCompactionSession;Ljava/lang/String;Ldev/oai/agents/CompactionMode;Ljava/lang/Boolean;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public fun getItems (Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getLastAutomaticError ()Ljava/lang/Exception;
+	public final fun getLastUsage ()Lkotlinx/serialization/json/JsonObject;
+	public fun getSessionId ()Ljava/lang/String;
+	public fun popItem (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/ResponsesCompactionSession$Companion {
+	public final fun threshold (I)Lkotlin/jvm/functions/Function1;
+	public static synthetic fun threshold$default (Ldev/oai/agents/ResponsesCompactionSession$Companion;IILjava/lang/Object;)Lkotlin/jvm/functions/Function1;
+}
+
+public final class dev/oai/agents/ResponsesModel : dev/oai/agents/Model {
+	public fun <init> (Ldev/oai/client/OpenAIClient;)V
+	public fun generate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/ResponsesWebSocketModel : dev/oai/agents/Model {
+	public fun <init> (Ldev/oai/client/ResponsesSession;)V
+	public fun generate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/RetryingModel : dev/oai/agents/Model {
+	public fun <init> (Ldev/oai/agents/Model;ILjava/lang/Long;Ldev/oai/agents/ModelRetryPolicy;)V
+	public synthetic fun <init> (Ldev/oai/agents/Model;ILjava/lang/Long;Ldev/oai/agents/ModelRetryPolicy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun generate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/oai/agents/RunErrorHandler {
+	public abstract fun recover (Ldev/oai/agents/RunFailure;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/oai/agents/RunEvent {
+}
+
+public final class dev/oai/agents/RunEvent$AgentStarted : dev/oai/agents/RunEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/oai/agents/RunEvent$AgentStarted;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$AgentStarted;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$AgentStarted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunEvent$Finished : dev/oai/agents/RunEvent {
+	public fun <init> (Ldev/oai/agents/RunResult;)V
+	public final fun component1 ()Ldev/oai/agents/RunResult;
+	public final fun copy (Ldev/oai/agents/RunResult;)Ldev/oai/agents/RunEvent$Finished;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$Finished;Ldev/oai/agents/RunResult;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$Finished;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResult ()Ldev/oai/agents/RunResult;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunEvent$ModelFinished : dev/oai/agents/RunEvent {
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Lkotlinx/serialization/json/JsonObject;)Ldev/oai/agents/RunEvent$ModelFinished;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$ModelFinished;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$ModelFinished;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponse ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunEvent$ModelStarted : dev/oai/agents/RunEvent {
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Lkotlinx/serialization/json/JsonObject;)Ldev/oai/agents/RunEvent$ModelStarted;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$ModelStarted;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$ModelStarted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRequest ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunEvent$Nested : dev/oai/agents/RunEvent {
+	public fun <init> (Ldev/oai/agents/Approval;Ldev/oai/agents/RunEvent;)V
+	public final fun component1 ()Ldev/oai/agents/Approval;
+	public final fun component2 ()Ldev/oai/agents/RunEvent;
+	public final fun copy (Ldev/oai/agents/Approval;Ldev/oai/agents/RunEvent;)Ldev/oai/agents/RunEvent$Nested;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$Nested;Ldev/oai/agents/Approval;Ldev/oai/agents/RunEvent;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$Nested;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCall ()Ldev/oai/agents/Approval;
+	public final fun getEvent ()Ldev/oai/agents/RunEvent;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunEvent$Raw : dev/oai/agents/RunEvent {
+	public fun <init> (Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Lkotlinx/serialization/json/JsonObject;)Ldev/oai/agents/RunEvent$Raw;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$Raw;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$Raw;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEvent ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunEvent$ToolFinished : dev/oai/agents/RunEvent {
+	public fun <init> (Ldev/oai/agents/Approval;Ljava/lang/String;)V
+	public final fun component1 ()Ldev/oai/agents/Approval;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ldev/oai/agents/Approval;Ljava/lang/String;)Ldev/oai/agents/RunEvent$ToolFinished;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$ToolFinished;Ldev/oai/agents/Approval;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$ToolFinished;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCall ()Ldev/oai/agents/Approval;
+	public final fun getOutput ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunEvent$ToolStarted : dev/oai/agents/RunEvent {
+	public fun <init> (Ldev/oai/agents/Approval;)V
+	public final fun component1 ()Ldev/oai/agents/Approval;
+	public final fun copy (Ldev/oai/agents/Approval;)Ldev/oai/agents/RunEvent$ToolStarted;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$ToolStarted;Ldev/oai/agents/Approval;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$ToolStarted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCall ()Ldev/oai/agents/Approval;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunEvent$Transferred : dev/oai/agents/RunEvent {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/oai/agents/RunEvent$Transferred;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunEvent$Transferred;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/RunEvent$Transferred;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()Ljava/lang/String;
+	public final fun getTo ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/RunFailure {
+	public final fun getAgent ()Ldev/oai/agents/Agent;
+	public final fun getCause ()Ljava/lang/Exception;
+	public final fun getContext ()Ljava/lang/Object;
+	public final fun getHistory ()Ljava/util/List;
+	public final fun getInput ()Ljava/util/List;
+	public final fun getKind ()Ldev/oai/agents/RunFailure$Kind;
+	public final fun getNewItems ()Ljava/util/List;
+	public final fun getResponses ()Ljava/util/List;
+	public final fun getUsage ()Ldev/oai/agents/Usage;
+}
+
+public final class dev/oai/agents/RunFailure$Kind : java/lang/Enum {
+	public static final field INVALID_FINAL_OUTPUT Ldev/oai/agents/RunFailure$Kind;
+	public static final field MAX_TURNS Ldev/oai/agents/RunFailure$Kind;
+	public static final field MODEL_REFUSAL Ldev/oai/agents/RunFailure$Kind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/oai/agents/RunFailure$Kind;
+	public static fun values ()[Ldev/oai/agents/RunFailure$Kind;
+}
+
+public abstract interface class dev/oai/agents/RunHook {
+	public abstract fun onEvent (Ldev/oai/agents/RunEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/RunRecovery {
+	public fun <init> (Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/lang/String;Z)Ldev/oai/agents/RunRecovery;
+	public static synthetic fun copy$default (Ldev/oai/agents/RunRecovery;Ljava/lang/String;ZILjava/lang/Object;)Ldev/oai/agents/RunRecovery;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIncludeInHistory ()Z
+	public final fun getOutput ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class dev/oai/agents/RunResult {
+	public final fun getLastAgent ()Ldev/oai/agents/Agent;
+	public final fun getLastResponseId ()Ljava/lang/String;
+	public final fun getNewItems ()Ljava/util/List;
+	public final fun getResponses ()Ljava/util/List;
+	public final fun getToolResults ()Ljava/util/List;
+	public final fun getUsage ()Ldev/oai/agents/Usage;
+	public final fun toInputList ()Ljava/util/List;
+}
+
+public final class dev/oai/agents/RunResult$Completed : dev/oai/agents/RunResult {
+	public final fun getOutput ()Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/RunResult$Pending : dev/oai/agents/RunResult {
+	public final fun getApprovals ()Ljava/util/List;
+	public final fun snapshot ()Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class dev/oai/agents/Runner {
+	public fun <init> (Ldev/oai/agents/Model;Ldev/oai/agents/Tracing;Ljava/util/List;Ldev/oai/agents/RunErrorHandler;I)V
+	public synthetic fun <init> (Ldev/oai/agents/Model;Ldev/oai/agents/Tracing;Ljava/util/List;Ldev/oai/agents/RunErrorHandler;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ldev/oai/client/OpenAIClient;Ldev/oai/agents/Tracing;Ljava/util/List;Ldev/oai/agents/RunErrorHandler;I)V
+	public synthetic fun <init> (Ldev/oai/client/OpenAIClient;Ldev/oai/agents/Tracing;Ljava/util/List;Ldev/oai/agents/RunErrorHandler;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getTracing ()Ldev/oai/agents/Tracing;
+	public final fun restore (Lkotlinx/serialization/json/JsonObject;Ldev/oai/agents/Agent;Ljava/lang/Object;Ldev/oai/agents/Session;)Ldev/oai/agents/RunResult$Pending;
+	public static synthetic fun restore$default (Ldev/oai/agents/Runner;Lkotlinx/serialization/json/JsonObject;Ldev/oai/agents/Agent;Ljava/lang/Object;Ldev/oai/agents/Session;ILjava/lang/Object;)Ldev/oai/agents/RunResult$Pending;
+	public final fun resume (Ldev/oai/agents/RunResult$Pending;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun resumeStream (Ldev/oai/agents/RunResult$Pending;Ljava/util/Map;)Lkotlinx/coroutines/flow/Flow;
+	public final fun run (Ldev/oai/agents/Agent;Ljava/lang/String;Ljava/lang/Object;Ldev/oai/agents/Session;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun run (Ldev/oai/agents/Agent;Ljava/util/List;Ljava/lang/Object;Ldev/oai/agents/Session;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun run$default (Ldev/oai/agents/Runner;Ldev/oai/agents/Agent;Ljava/lang/String;Ljava/lang/Object;Ldev/oai/agents/Session;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun run$default (Ldev/oai/agents/Runner;Ldev/oai/agents/Agent;Ljava/util/List;Ljava/lang/Object;Ldev/oai/agents/Session;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun stream (Ldev/oai/agents/Agent;Ljava/lang/String;Ljava/lang/Object;Ldev/oai/agents/Session;I)Lkotlinx/coroutines/flow/Flow;
+	public final fun stream (Ldev/oai/agents/Agent;Ljava/util/List;Ljava/lang/Object;Ldev/oai/agents/Session;I)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/oai/agents/Runner;Ldev/oai/agents/Agent;Ljava/lang/String;Ljava/lang/Object;Ldev/oai/agents/Session;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/oai/agents/Runner;Ldev/oai/agents/Agent;Ljava/util/List;Ljava/lang/Object;Ldev/oai/agents/Session;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/SQLiteSession : dev/oai/agents/ReplaceableSession {
+	public fun <init> (Ljava/lang/String;Ljava/nio/file/Path;)V
+	public fun addItems (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun clearSession (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getItems (Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getSessionId ()Ljava/lang/String;
+	public fun popItem (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun replaceItems (Ljava/util/List;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/ServerVad {
+	public fun <init> ()V
+	public fun <init> (DII)V
+	public synthetic fun <init> (DIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (DII)Ldev/oai/agents/ServerVad;
+	public static synthetic fun copy$default (Ldev/oai/agents/ServerVad;DIIILjava/lang/Object;)Ldev/oai/agents/ServerVad;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrefixPaddingMillis ()I
+	public final fun getSilenceDurationMillis ()I
+	public final fun getThreshold ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/oai/agents/Session {
+	public abstract fun addItems (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun clearSession (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getItems (Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getItems$default (Ldev/oai/agents/Session;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getSessionId ()Ljava/lang/String;
+	public abstract fun popItem (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/Session$DefaultImpls {
+	public static synthetic fun getItems$default (Ldev/oai/agents/Session;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/SpanData {
+	public static final field Companion Ldev/oai/agents/SpanData$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAttributes ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getType ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/SpanData$Companion {
+	public final fun agent (Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun custom (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ldev/oai/agents/SpanData;
+	public static synthetic fun custom$default (Ldev/oai/agents/SpanData$Companion;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/oai/agents/SpanData;
+	public final fun function (Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun generation (Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun guardrail (Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun handoff (Ljava/lang/String;Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun mcpTools (Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun response (Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun speech (Ljava/lang/String;Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun speechGroup ()Ldev/oai/agents/SpanData;
+	public final fun task (Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun transcription (Ljava/lang/String;Ljava/lang/String;)Ldev/oai/agents/SpanData;
+	public final fun turn (ILjava/lang/String;)Ldev/oai/agents/SpanData;
+}
+
+public final class dev/oai/agents/SpanScope {
+	public final fun error (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public static synthetic fun error$default (Ldev/oai/agents/SpanScope;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)V
+	public final fun getId ()Ljava/lang/String;
+	public final fun getIncludeSensitiveData ()Z
+	public final fun getParentId ()Ljava/lang/String;
+	public final fun getTraceId ()Ljava/lang/String;
+	public final fun set (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
+	public final fun setSensitive (Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;)V
+}
+
+public abstract interface class dev/oai/agents/SpeechSynthesizer {
+	public abstract fun speak (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/StreamingTranscriber {
+	public fun <init> (Ldev/oai/client/OpenAIClient;Ljava/lang/String;J)V
+	public synthetic fun <init> (Ldev/oai/client/OpenAIClient;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun stream (Lkotlinx/coroutines/flow/Flow;)Lkotlinx/coroutines/flow/Flow;
+	public final fun streamVad (Lkotlinx/coroutines/flow/Flow;Ldev/oai/agents/ServerVad;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun streamVad$default (Ldev/oai/agents/StreamingTranscriber;Lkotlinx/coroutines/flow/Flow;Ldev/oai/agents/ServerVad;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/ToolNamespace {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/oai/agents/ToolNamespace;
+	public static synthetic fun copy$default (Ldev/oai/agents/ToolNamespace;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/ToolNamespace;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/ToolOrigin {
+	public static final field Companion Ldev/oai/agents/ToolOrigin$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/oai/agents/ToolOrigin;
+	public static synthetic fun copy$default (Ldev/oai/agents/ToolOrigin;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/ToolOrigin;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAgentName ()Ljava/lang/String;
+	public final fun getAgentToolName ()Ljava/lang/String;
+	public final fun getMcpServerName ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/oai/agents/ToolOrigin$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/oai/agents/ToolOrigin$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/oai/agents/ToolOrigin;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/oai/agents/ToolOrigin;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/oai/agents/ToolOrigin$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/oai/agents/ToolResult {
+	public static final field Companion Ldev/oai/agents/ToolResult$Companion;
+	public fun <init> (Ldev/oai/agents/Approval;Lkotlinx/serialization/json/JsonObject;Ldev/oai/agents/ToolOrigin;Lkotlinx/serialization/json/JsonElement;)V
+	public synthetic fun <init> (Ldev/oai/agents/Approval;Lkotlinx/serialization/json/JsonObject;Ldev/oai/agents/ToolOrigin;Lkotlinx/serialization/json/JsonElement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/oai/agents/Approval;
+	public final fun component2 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component3 ()Ldev/oai/agents/ToolOrigin;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun copy (Ldev/oai/agents/Approval;Lkotlinx/serialization/json/JsonObject;Ldev/oai/agents/ToolOrigin;Lkotlinx/serialization/json/JsonElement;)Ldev/oai/agents/ToolResult;
+	public static synthetic fun copy$default (Ldev/oai/agents/ToolResult;Ldev/oai/agents/Approval;Lkotlinx/serialization/json/JsonObject;Ldev/oai/agents/ToolOrigin;Lkotlinx/serialization/json/JsonElement;ILjava/lang/Object;)Ldev/oai/agents/ToolResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCall ()Ldev/oai/agents/Approval;
+	public final fun getCustomData ()Lkotlinx/serialization/json/JsonElement;
+	public final fun getItem ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getOrigin ()Ldev/oai/agents/ToolOrigin;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/oai/agents/ToolResult$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/oai/agents/ToolResult$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/oai/agents/ToolResult;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/oai/agents/ToolResult;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/oai/agents/ToolResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/oai/agents/ToolTimeout : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;J)V
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTimeoutMillis ()J
+}
+
+public abstract interface class dev/oai/agents/TraceExporter {
+	public abstract fun export (Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class dev/oai/agents/TraceItem {
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun toJson ()Lkotlinx/serialization/json/JsonObject;
+}
+
+public abstract interface class dev/oai/agents/TraceProcessor {
+	public fun flush (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun onSpanEnd (Ldev/oai/agents/TraceSpan;)V
+	public fun onSpanStart (Ldev/oai/agents/TraceSpan;)V
+	public fun onTraceEnd (Ldev/oai/agents/TraceScope;)V
+	public fun onTraceStart (Ldev/oai/agents/TraceScope;)V
+}
+
+public final class dev/oai/agents/TraceProcessor$DefaultImpls {
+	public static fun flush (Ldev/oai/agents/TraceProcessor;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun onSpanEnd (Ldev/oai/agents/TraceProcessor;Ldev/oai/agents/TraceSpan;)V
+	public static fun onSpanStart (Ldev/oai/agents/TraceProcessor;Ldev/oai/agents/TraceSpan;)V
+	public static fun onTraceEnd (Ldev/oai/agents/TraceProcessor;Ldev/oai/agents/TraceScope;)V
+	public static fun onTraceStart (Ldev/oai/agents/TraceProcessor;Ldev/oai/agents/TraceScope;)V
+}
+
+public final class dev/oai/agents/TraceScope : dev/oai/agents/TraceItem {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Ldev/oai/agents/TraceScope;
+	public static synthetic fun copy$default (Ldev/oai/agents/TraceScope;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/oai/agents/TraceScope;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGroupId ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toJson ()Lkotlinx/serialization/json/JsonObject;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/TraceSpan : dev/oai/agents/TraceItem {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;Ljava/time/Instant;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;Ljava/time/Instant;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/time/Instant;
+	public final fun component5 ()Ljava/time/Instant;
+	public final fun component6 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component7 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component8 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;Ljava/time/Instant;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;)Ldev/oai/agents/TraceSpan;
+	public static synthetic fun copy$default (Ldev/oai/agents/TraceSpan;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;Ljava/time/Instant;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Ldev/oai/agents/TraceSpan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getEndedAt ()Ljava/time/Instant;
+	public final fun getError ()Lkotlinx/serialization/json/JsonObject;
+	public fun getId ()Ljava/lang/String;
+	public final fun getMetadata ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getParentId ()Ljava/lang/String;
+	public final fun getStartedAt ()Ljava/time/Instant;
+	public final fun getTraceId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toJson ()Lkotlinx/serialization/json/JsonObject;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/Tracing {
+	public static final field Companion Ldev/oai/agents/Tracing$Companion;
+	public fun <init> ([Ldev/oai/agents/TraceProcessor;ZLjava/lang/String;)V
+	public synthetic fun <init> ([Ldev/oai/agents/TraceProcessor;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun currentSpan (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun currentTrace (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun flush (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun flushPeriodically (JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun flushPeriodically$default (Ldev/oai/agents/Tracing;JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getCallbackFailures ()J
+	public final fun getHarnessId ()Ljava/lang/String;
+	public final fun getIncludeSensitiveData ()Z
+	public final fun span (Ldev/oai/agents/SpanData;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun trace (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun trace$default (Ldev/oai/agents/Tracing;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/Tracing$Companion {
+	public final fun disabled ()Ldev/oai/agents/Tracing;
+	public final fun groupId ()Ljava/lang/String;
+	public final fun spanId ()Ljava/lang/String;
+	public final fun traceId ()Ljava/lang/String;
+}
+
+public abstract interface class dev/oai/agents/Transcriber {
+	public abstract fun transcribe (Ldev/oai/agents/AudioInput;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/oai/agents/TranscriptFragment {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;JJ)Ldev/oai/agents/TranscriptFragment;
+	public static synthetic fun copy$default (Ldev/oai/agents/TranscriptFragment;Ljava/lang/String;Ljava/lang/String;JJILjava/lang/Object;)Ldev/oai/agents/TranscriptFragment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEndMillis ()J
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getStartMillis ()J
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/oai/agents/TranscriptionInput {
+}
+
+public final class dev/oai/agents/TranscriptionInput$Audio : dev/oai/agents/TranscriptionInput {
+	public fun <init> ([B)V
+	public final fun getBytes ()[B
+}
+
+public final class dev/oai/agents/TranscriptionInput$Commit : dev/oai/agents/TranscriptionInput {
+	public static final field INSTANCE Ldev/oai/agents/TranscriptionInput$Commit;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/Usage {
+	public static final field Companion Ldev/oai/agents/Usage$Companion;
+	public fun <init> (IJJJJ)V
+	public final fun component1 ()I
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()J
+	public final fun copy (IJJJJ)Ldev/oai/agents/Usage;
+	public static synthetic fun copy$default (Ldev/oai/agents/Usage;IJJJJILjava/lang/Object;)Ldev/oai/agents/Usage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCachedTokens ()J
+	public final fun getInputTokens ()J
+	public final fun getOutputTokens ()J
+	public final fun getReasoningTokens ()J
+	public final fun getRequests ()I
+	public final fun getTotalTokens ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class dev/oai/agents/Usage$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/oai/agents/Usage$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/oai/agents/Usage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/oai/agents/Usage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class dev/oai/agents/Usage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class dev/oai/agents/VoiceEvent {
+}
+
+public final class dev/oai/agents/VoiceEvent$Audio : dev/oai/agents/VoiceEvent {
+	public fun <init> ([B)V
+	public final fun getBytes ()[B
+}
+
+public final class dev/oai/agents/VoiceEvent$Reply : dev/oai/agents/VoiceEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/oai/agents/VoiceEvent$Reply;
+	public static synthetic fun copy$default (Ldev/oai/agents/VoiceEvent$Reply;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/VoiceEvent$Reply;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/VoiceEvent$Transcribed : dev/oai/agents/VoiceEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/oai/agents/VoiceEvent$Transcribed;
+	public static synthetic fun copy$default (Ldev/oai/agents/VoiceEvent$Transcribed;Ljava/lang/String;ILjava/lang/Object;)Ldev/oai/agents/VoiceEvent$Transcribed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/VoiceEvent$TurnFinished : dev/oai/agents/VoiceEvent {
+	public static final field INSTANCE Ldev/oai/agents/VoiceEvent$TurnFinished;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/oai/agents/VoicePipeline {
+	public fun <init> (Ldev/oai/agents/Runner;Ldev/oai/agents/Transcriber;Ldev/oai/agents/SpeechSynthesizer;)V
+	public fun <init> (Ldev/oai/client/OpenAIClient;)V
+	public final fun stream (Ldev/oai/agents/Agent;Ldev/oai/agents/AudioInput;Ljava/lang/Object;Ldev/oai/agents/Session;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public final fun stream (Ldev/oai/agents/Agent;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Object;Ldev/oai/agents/Session;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/oai/agents/VoicePipeline;Ldev/oai/agents/Agent;Ldev/oai/agents/AudioInput;Ljava/lang/Object;Ldev/oai/agents/Session;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun stream$default (Ldev/oai/agents/VoicePipeline;Ldev/oai/agents/Agent;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Object;Ldev/oai/agents/Session;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun streamTranscripts (Ldev/oai/agents/Agent;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Object;Ldev/oai/agents/Session;Lkotlin/jvm/functions/Function2;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun streamTranscripts$default (Ldev/oai/agents/VoicePipeline;Ldev/oai/agents/Agent;Lkotlinx/coroutines/flow/Flow;Ljava/lang/Object;Ldev/oai/agents/Session;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/VoiceTools {
+	public fun <init> (Ljava/util/List;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun definitions (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun realtimeDefinitions (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun stream (Ldev/oai/client/LiveSession;)Lkotlinx/coroutines/flow/Flow;
+	public final fun stream (Ldev/oai/client/RealtimeSession;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class dev/oai/agents/WebSearchImageSettings {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/Integer;Ljava/lang/Boolean;)Ldev/oai/agents/WebSearchImageSettings;
+	public static synthetic fun copy$default (Ldev/oai/agents/WebSearchImageSettings;Ljava/lang/Integer;Ljava/lang/Boolean;ILjava/lang/Object;)Ldev/oai/agents/WebSearchImageSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCaption ()Ljava/lang/Boolean;
+	public final fun getMaxResults ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

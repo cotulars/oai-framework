@@ -1,0 +1,171 @@
+{
+  "live": [
+    {
+      "session": {
+        "model": "m"
+      },
+      "type": "session.start"
+    },
+    {
+      "session": {},
+      "type": "session.update"
+    },
+    {
+      "audio": "AQI=",
+      "type": "session.input_audio.append"
+    },
+    {
+      "type": "session.input_audio.mute"
+    },
+    {
+      "type": "session.input_audio.unmute"
+    },
+    {
+      "audio": "AQI=",
+      "type": "session.output_audio.fixture.play"
+    },
+    {
+      "content": "hello",
+      "delegation_id": null,
+      "event_id": "1",
+      "type": "session.instructions.append"
+    },
+    {
+      "content": "",
+      "delegation_id": "d",
+      "event_id": "2",
+      "type": "session.thinking.append"
+    },
+    {
+      "content": "done",
+      "delegation_id": "d",
+      "event_id": "3",
+      "type": "session.commentary.append"
+    },
+    {
+      "event_id": "4",
+      "type": "decision.create"
+    },
+    {
+      "item": {
+        "call_id": "call",
+        "output": "ok",
+        "type": "function_call_output"
+      },
+      "type": "decision.item.create"
+    },
+    {
+      "item_id": "id",
+      "type": "decision.item.delete"
+    },
+    {
+      "item": {
+        "call_id": "call",
+        "output": "ok",
+        "type": "function_call_output"
+      },
+      "type": "response.item.create"
+    },
+    {
+      "type": "response.create"
+    },
+    {
+      "type": "session.close"
+    }
+  ],
+  "realtime": [
+    {
+      "session": {
+        "type": "realtime"
+      },
+      "type": "session.update"
+    },
+    {
+      "audio": "AQI=",
+      "type": "input_audio_buffer.append"
+    },
+    {
+      "type": "input_audio_buffer.commit"
+    },
+    {
+      "type": "input_audio_buffer.clear"
+    },
+    {
+      "type": "output_audio_buffer.clear"
+    },
+    {
+      "response": {
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "type": "response.create"
+    },
+    {
+      "response_id": "r",
+      "type": "response.cancel"
+    },
+    {
+      "item": {
+        "call_id": "call",
+        "output": "ok",
+        "type": "function_call_output"
+      },
+      "previous_item_id": "previous",
+      "type": "conversation.item.create"
+    },
+    {
+      "item_id": "id",
+      "type": "conversation.item.retrieve"
+    },
+    {
+      "audio_end_ms": 700,
+      "content_index": 0,
+      "item_id": "id",
+      "type": "conversation.item.truncate"
+    },
+    {
+      "item_id": "id",
+      "type": "conversation.item.delete"
+    }
+  ],
+  "responses": [
+    {
+      "input": "q",
+      "model": "m",
+      "previous_response_id": "r",
+      "type": "response.create"
+    },
+    {
+      "input": "q2",
+      "previous_response_id": "r",
+      "type": "response.steer"
+    }
+  ],
+  "sideband": [
+    {
+      "event": "1",
+      "event_id": "dtmf",
+      "type": "transport.dtmf.send"
+    }
+  ],
+  "translation": [
+    {
+      "session": {
+        "audio": {
+          "output": {
+            "language": "fr"
+          }
+        }
+      },
+      "type": "session.update"
+    },
+    {
+      "audio": "AQI=",
+      "type": "session.input_audio_buffer.append"
+    },
+    {
+      "type": "session.close"
+    }
+  ]
+}
