@@ -4,7 +4,7 @@
 
 ## Подключение
 
-Публичный [Maven-репозиторий](https://cotulars.github.io/oai-framework/) доступен без авторизации. Номер последней стабильной версии указан в [GitHub Releases](https://github.com/cotulars/oai-framework/releases/latest). Для Kotlin 2.4.21 добавьте в Gradle-проект приложения следующую конфигурацию.
+Для версий в [Maven Central](https://central.sonatype.com/artifact/io.github.cotulars/openai-agents) достаточно `mavenCentral()`. Дополнительный [Maven-репозиторий на GitHub Pages](https://cotulars.github.io/oai-framework/) доступен без авторизации, в том числе пока Central проверяет новый выпуск. Номер последней стабильной версии указан в [GitHub Releases](https://github.com/cotulars/oai-framework/releases/latest). Для Kotlin 2.4.21 добавьте в Gradle-проект приложения следующую конфигурацию.
 
 ```kotlin
 repositories {
