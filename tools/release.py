@@ -52,7 +52,7 @@ def ci_only(tag):
     if subprocess.call(["git", "merge-base", "--is-ancestor", tag, "HEAD"]) != 0:
         return False
     changed = capture("git", "diff", "--name-only", "--no-renames", tag, "HEAD").splitlines()
-    return set(changed) <= {"README.md", ".github/workflows/test.yml", "tools/release.py", "tools/test_release.py"}
+    return set(changed) <= {"README.md", ".github/workflows/test.yml", ".github/workflows/release.yml", "tools/release.py", "tools/test_release.py"}
 
 
 def version_from_git():
