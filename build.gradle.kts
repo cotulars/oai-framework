@@ -80,7 +80,7 @@ tasks.register<Zip>("sdkArchive") {
     destinationDirectory.set(layout.buildDirectory.dir("distributions"))
     into("oai-framework") {
         from(rootDir) {
-            include(".gitignore", ".github/workflows/*.yml", "LICENSE", "README.md", "*.gradle.kts", "gradle.properties")
+            include(".gitattributes", ".gitignore", ".github/workflows/*.yml", "LICENSE", "README.md", "*.gradle.kts", "gradle.properties")
             include("gradlew.bat", "gradle/wrapper/*", "docs/*.md", "spec/*", "tools/*.py", "tools/requirements.txt")
             for (module in subprojects) {
                 include("${module.name}/build.gradle.kts", "${module.name}/api/*.api", "${module.name}/src/**")
