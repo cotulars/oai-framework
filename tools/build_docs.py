@@ -315,7 +315,10 @@ class Website:
 
     def build(self):
         self.output.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(SOURCE / "assets", self.output / "assets", dirs_exist_ok=True)
+        assets = self.output / "assets"
+        assets.mkdir(exist_ok=True)
+        for name in ("site.js", "site.css", "favicon.svg"):
+            shutil.copyfile(SOURCE / "assets" / name, assets / name)
         self.guides()
         self.operations()
         tests = {p.stem: p for p in ROOT.glob("openai-*/src/test/kotlin/**/*.kt")}

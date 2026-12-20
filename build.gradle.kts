@@ -6,6 +6,8 @@ plugins {
     kotlin("plugin.serialization") version "2.4.21" apply false
 }
 
+val excludedCredentials = listOf("**/.env*", "**/chatgpt.json", "**/chatgpt.lock", "**/.chatgpt-*.tmp")
+
 subprojects {
     group = "dev.sphere-ecosystems"
     version = providers.gradleProperty("sdkVersion").get()
@@ -28,6 +30,7 @@ subprojects {
             withJavadocJar()
         }
         tasks.withType<Jar>().configureEach {
+            exclude(excludedCredentials)
             from(rootProject.file("LICENSE")) { into("META-INF") }
         }
         tasks.named<Jar>("javadocJar") {
@@ -85,7 +88,8 @@ tasks.register<Zip>("sdkArchive") {
             for (module in subprojects) {
                 include("${module.name}/build.gradle.kts", "${module.name}/api/*.api", "${module.name}/src/**")
             }
-            exclude("**/.env*", "**/.DS_Store", "**/chatgpt.json", "**/chatgpt.lock", "**/.chatgpt-*.tmp")
+            exclude(excludedCredentials)
+            exclude("**/.DS_Store")
         }
         from("gradlew") { filePermissions { unix("rwxr-xr-x") } }
         from(layout.buildDirectory.dir("maven")) {
