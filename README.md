@@ -1,6 +1,6 @@
-# OpenAI SDK for Kotlin/JVM
+# oai-framework for Kotlin/JVM
 
-A coroutine-based SDK for the OpenAI API, application-managed agents, and Sign in with ChatGPT. Build server or desktop applications on Java 17 or later.
+**oai-framework is an unofficial, community-maintained SDK for the OpenAI API.** It uses Kotlin coroutines and supports streaming, live voice sessions, application-managed agents, and Sign in with ChatGPT on Java 17 or later.
 
 [Documentation](https://cotulars.github.io/oai-framework/) · [What's new in 0.2.0](https://cotulars.github.io/oai-framework/updates.html) · [Releases](https://github.com/cotulars/oai-framework/releases) · [MIT license](LICENSE)
 
@@ -93,4 +93,10 @@ The [documentation site](https://cotulars.github.io/oai-framework/) includes tut
 
 The test suite uses local servers and does not require credentials. See [the release and verification guide](docs/site/project.md) for the pinned specifications, Python parity fixtures, documentation preview, and release process. Use [GitHub Issues](https://github.com/cotulars/oai-framework/issues) to report an issue and include the SDK version and a redacted reproduction.
 
-This is an independent library distributed under the [MIT license](LICENSE). The bundled OpenAPI specification retains its [upstream license](spec/LICENSE-openapi).
+## Compatibility and maintenance
+
+For new integrations, start with the [Responses API](https://developers.openai.com/api/docs/guides/text). Version 0.2.0 retains some operations marked as deprecated in the [OpenAPI specification](spec/openapi.json) for compatibility with the Python SDK. Check [OpenAI's deprecation schedule](https://developers.openai.com/api/docs/deprecations) before using older endpoints.
+
+[Pull requests](https://github.com/cotulars/oai-framework/pulls) are welcome. A link to the relevant specification and a test that runs without credentials help reviewers verify API changes.
+
+The SDK is distributed under the [MIT license](LICENSE). The bundled OpenAPI specification retains its [upstream license](spec/LICENSE-openapi).
