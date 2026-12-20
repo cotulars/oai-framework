@@ -67,6 +67,8 @@ fun main(args: Array<String>) = runBlocking {
     val checks = mapOf<String, suspend (OpenAIClient) -> Unit>(
         "sse" to ::checkSse, "agent" to ::checkAgent, "responses" to ::checkResponsesSocket,
         "realtime" to ::checkRealtime, "live" to ::checkLive,
+        "decisions" to ::checkDecisions, "audio-input" to ::checkAudioInput,
+        "audio-buffer" to ::checkAudioBuffer,
     )
     if (args.firstOrNull() in setOf("live-agent", "stt", "vad")) {
         require(args.size == 2) { "Provide a synthetic PCM16LE 24 kHz mono file path" }

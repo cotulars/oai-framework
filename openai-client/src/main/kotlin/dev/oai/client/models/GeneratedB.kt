@@ -218,7 +218,7 @@ class BetaAdditionalTools(json: JsonObject) : ApiModel(json) {
         type: String = "additional_tools",
         id: String,
         role: String,
-        tools: List<BetaTool>,
+        tools: List<BetaReplayTool>,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "agent" to agent,
@@ -231,7 +231,7 @@ class BetaAdditionalTools(json: JsonObject) : ApiModel(json) {
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
-    val tools: List<BetaTool>? get() = value("tools")?.let { it.jsonArray.map { BetaTool(it.jsonObject) } }
+    val tools: List<BetaReplayTool>? get() = value("tools")?.let { it.jsonArray.map { BetaReplayTool(it.jsonObject) } }
 }
 
 class BetaAdditionalToolsItemParam(json: JsonObject) : ApiModel(json) {
@@ -240,7 +240,7 @@ class BetaAdditionalToolsItemParam(json: JsonObject) : ApiModel(json) {
         id: String? = null,
         type: String = "additional_tools",
         role: String = "developer",
-        tools: List<BetaTool>,
+        tools: List<BetaReplayTool>,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "agent" to agent,
@@ -253,7 +253,7 @@ class BetaAdditionalToolsItemParam(json: JsonObject) : ApiModel(json) {
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
-    val tools: List<BetaTool>? get() = value("tools")?.let { it.jsonArray.map { BetaTool(it.jsonObject) } }
+    val tools: List<BetaReplayTool>? get() = value("tools")?.let { it.jsonArray.map { BetaReplayTool(it.jsonObject) } }
 }
 
 class BetaAgentMessage(json: JsonObject) : ApiModel(json) {
@@ -741,6 +741,111 @@ class BetaClickParam(json: JsonObject) : ApiModel(json) {
     val keys: List<String>? get() = value("keys")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
 }
 
+class BetaClientVideoReferenceParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_video_reference",
+        execution: String = "client",
+        videoId: String,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "execution" to execution,
+        "video_id" to videoId,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointParam(it.jsonObject) }
+}
+
+class BetaClockCall(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "clock_call",
+        id: String,
+        callId: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+}
+
+class BetaClockCallItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "clock_call",
+        id: String,
+        callId: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+}
+
+class BetaClockCallOutput(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "clock_call_output",
+        id: String,
+        callId: String,
+        output: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "output" to output
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val output: String? get() = value("output")?.let { it.jsonPrimitive.content }
+}
+
+class BetaClockCallOutputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "clock_call_output",
+        id: String,
+        callId: String,
+        output: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "output" to output
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val output: String? get() = value("output")?.let { it.jsonPrimitive.content }
+}
+
+class BetaClockToolParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "clock",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
 class BetaCodeInterpreterOutputImage(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "image",
@@ -863,10 +968,12 @@ class BetaCompactResource(json: JsonObject) : ApiModel(json) {
 class BetaCompactResponseMethodPublicBody(json: JsonObject) : ApiModel(json) {
     constructor(
         model: String?,
-        input: BetaCompactResponseMethodPublicBodyInput? = null,
+        input: BetaInputParam? = null,
         previousResponseId: String? = null,
         instructions: String? = null,
         safetyIdentifier: String? = null,
+        tools: List<BetaTool>? = null,
+        reasoning: BetaReasoning? = null,
         image: BetaImageOptionsParam? = null,
         promptCacheKey: String? = null,
         promptCacheRetention: String? = null,
@@ -879,6 +986,8 @@ class BetaCompactResponseMethodPublicBody(json: JsonObject) : ApiModel(json) {
         "previous_response_id" to previousResponseId,
         "instructions" to instructions,
         "safety_identifier" to safetyIdentifier,
+        "tools" to tools,
+        "reasoning" to reasoning,
         "image" to image,
         "prompt_cache_key" to promptCacheKey,
         "prompt_cache_retention" to promptCacheRetention,
@@ -886,22 +995,17 @@ class BetaCompactResponseMethodPublicBody(json: JsonObject) : ApiModel(json) {
         "service_tier" to serviceTier
     ))
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
-    val input: BetaCompactResponseMethodPublicBodyInput? get() = value("input")?.let { BetaCompactResponseMethodPublicBodyInput(it) }
+    val input: BetaInputParam? get() = value("input")?.let { BetaInputParam(it) }
     val previousResponseId: String? get() = value("previous_response_id")?.let { it.jsonPrimitive.content }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
     val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
+    val tools: List<BetaTool>? get() = value("tools")?.let { it.jsonArray.map { BetaTool(it.jsonObject) } }
+    val reasoning: BetaReasoning? get() = value("reasoning")?.let { BetaReasoning(it.jsonObject) }
     val image: BetaImageOptionsParam? get() = value("image")?.let { BetaImageOptionsParam(it.jsonObject) }
     val promptCacheKey: String? get() = value("prompt_cache_key")?.let { it.jsonPrimitive.content }
     val promptCacheRetention: String? get() = value("prompt_cache_retention")?.let { it.jsonPrimitive.content }
     val promptCacheOptions: BetaPromptCacheOptionsParam? get() = value("prompt_cache_options")?.let { BetaPromptCacheOptionsParam(it.jsonObject) }
     val serviceTier: String? get() = value("service_tier")?.let { it.jsonPrimitive.content }
-}
-
-class BetaCompactResponseMethodPublicBodyInput(json: JsonElement) : UnionValue(json) {
-    constructor(value: String) : this(encodeValue(value))
-    fun asString(): String = json.jsonPrimitive.content
-    constructor(value: List<BetaInputItem>) : this(encodeValue(value))
-    fun asListOfBetaInputItem(): List<BetaInputItem> = json.jsonArray.map { BetaInputItem(it.jsonObject) }
 }
 
 class BetaCompactionBody(json: JsonObject) : ApiModel(json) {
@@ -1253,6 +1357,89 @@ class BetaComputerUsePreviewTool(json: JsonObject) : ApiModel(json) {
     val displayHeight: Long? get() = value("display_height")?.let { it.jsonPrimitive.long }
 }
 
+class BetaConfigurationToolDefinition(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaFunctionToolParam) : this(value.json)
+    constructor(value: BetaFileSearchTool) : this(value.json)
+    constructor(value: BetaComputerTool) : this(value.json)
+    constructor(value: BetaComputerUsePreviewTool) : this(value.json)
+    constructor(value: BetaWebSearchTool) : this(value.json)
+    constructor(value: BetaMCPTool) : this(value.json)
+    constructor(value: BetaCodeInterpreterTool) : this(value.json)
+    constructor(value: BetaClockToolParam) : this(value.json)
+    constructor(value: BetaProgrammaticToolCallingParam) : this(value.json)
+    constructor(value: BetaImageGenTool) : this(value.json)
+    constructor(value: BetaFunctionShellToolParam) : this(value.json)
+    constructor(value: BetaCustomToolParam) : this(value.json)
+    constructor(value: BetaNamespaceToolParam) : this(value.json)
+    constructor(value: BetaToolSearchToolParam) : this(value.json)
+    constructor(value: BetaWebSearchPreviewTool) : this(value.json)
+    constructor(value: BetaApplyPatchToolParam) : this(value.json)
+    constructor(value: BetaResponseVideoReadTool) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "function" -> BetaFunctionToolParam(json)
+        "file_search" -> BetaFileSearchTool(json)
+        "computer" -> BetaComputerTool(json)
+        "computer_use_preview" -> BetaComputerUsePreviewTool(json)
+        "web_search" -> BetaWebSearchTool(json)
+        "web_search_2025_08_26" -> BetaWebSearchTool(json)
+        "mcp" -> BetaMCPTool(json)
+        "code_interpreter" -> BetaCodeInterpreterTool(json)
+        "clock" -> BetaClockToolParam(json)
+        "programmatic_tool_calling" -> BetaProgrammaticToolCallingParam(json)
+        "image_generation" -> BetaImageGenTool(json)
+        "shell" -> BetaFunctionShellToolParam(json)
+        "custom" -> BetaCustomToolParam(json)
+        "namespace" -> BetaNamespaceToolParam(json)
+        "tool_search" -> BetaToolSearchToolParam(json)
+        "web_search_preview" -> BetaWebSearchPreviewTool(json)
+        "web_search_preview_2025_03_11" -> BetaWebSearchPreviewTool(json)
+        "apply_patch" -> BetaApplyPatchToolParam(json)
+        "video_read" -> BetaResponseVideoReadTool(json)
+        else -> null
+    }
+}
+
+class BetaConfigurationToolEntry(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaToolDefinitionEntryParam) : this(value.json)
+    constructor(value: BetaToolReferenceEntryParam) : this(value.json)
+}
+
+class BetaConfigurationToolRef(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaFunctionToolRefParam) : this(value.json)
+    constructor(value: BetaCustomToolRefParam) : this(value.json)
+    constructor(value: BetaNamespaceToolRefParam) : this(value.json)
+    constructor(value: BetaMcpToolRefParam) : this(value.json)
+    constructor(value: BetaHostedToolRefParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "function" -> BetaFunctionToolRefParam(json)
+        "custom" -> BetaCustomToolRefParam(json)
+        "namespace" -> BetaNamespaceToolRefParam(json)
+        "mcp" -> BetaMcpToolRefParam(json)
+        "code_interpreter" -> BetaHostedToolRefParam(json)
+        "programmatic_tool_calling" -> BetaHostedToolRefParam(json)
+        "clock" -> BetaHostedToolRefParam(json)
+        "tool_search" -> BetaHostedToolRefParam(json)
+        "file_search" -> BetaHostedToolRefParam(json)
+        "web_search" -> BetaHostedToolRefParam(json)
+        "web_search_preview" -> BetaHostedToolRefParam(json)
+        "web_search_preview_2025_03_11" -> BetaHostedToolRefParam(json)
+        "web_search_2025_08_26" -> BetaHostedToolRefParam(json)
+        "image_generation" -> BetaHostedToolRefParam(json)
+        "computer" -> BetaHostedToolRefParam(json)
+        "computer_use_preview" -> BetaHostedToolRefParam(json)
+        "shell" -> BetaHostedToolRefParam(json)
+        "apply_patch" -> BetaHostedToolRefParam(json)
+        else -> null
+    }
+}
+
+class BetaConfigurationToolUpdate(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaReplaceToolUpdateParam) : this(value.json)
+    constructor(value: BetaIncrementalToolUpdateParam) : this(value.json)
+}
+
 class BetaContainerAutoParam(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "container_auto",
@@ -1416,18 +1603,46 @@ class BetaContainerReferenceResource(json: JsonObject) : ApiModel(json) {
 }
 
 class BetaContent(json: JsonObject) : ApiModel(json) {
-    constructor(value: BetaInputContent) : this(value.json)
+    constructor(value: BetaReturnedInputContent) : this(value.json)
     constructor(value: BetaOutputContent) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "input_text" -> BetaInputTextContent(json)
         "input_image" -> BetaInputImageContent(json)
         "input_file" -> BetaInputFileContent(json)
+        "input_audio" -> BetaInputAudioContent(json)
+        "input_video_reference" -> BetaInputVideoReference(json)
         "output_text" -> BetaOutputTextContent(json)
         "refusal" -> BetaRefusalContent(json)
         "reasoning_text" -> BetaReasoningTextContent(json)
         else -> null
     }
+}
+
+class BetaContentPartBufferAudio(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_audio",
+        format: BetaInputAudioFormat,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "format" to format
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val format: BetaInputAudioFormat? get() = value("format")?.let { BetaInputAudioFormat(it.jsonObject) }
+}
+
+class BetaContentPartBufferReference(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "content_part_buffer_reference",
+        bufferId: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "buffer_id" to bufferId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
 }
 
 class BetaContextManagementParam(json: JsonObject) : ApiModel(json) {
@@ -1522,6 +1737,7 @@ class BetaCreateResponse(json: JsonObject) : ApiModel(json) {
         tools: List<BetaTool>? = null,
         toolChoice: BetaToolChoiceParam? = null,
         prompt: BetaPrompt? = null,
+        backgroundOptions: BetaBackgroundOptionsParam? = null,
         accessPrograms: BetaAccessProgramsParam? = null,
         storageRouting: BetaStorageRoutingParam? = null,
         image: BetaImageOptionsParam? = null,
@@ -1529,13 +1745,126 @@ class BetaCreateResponse(json: JsonObject) : ApiModel(json) {
         serviceTier: String? = null,
         truncation: String? = null,
         reasoning: BetaReasoning? = null,
-        input: BetaInputParam? = null,
         include: List<String>? = null,
         parallelToolCalls: Boolean? = null,
         store: Boolean? = null,
         instructions: String? = null,
         moderation: BetaModerationParam? = null,
+        stream: Boolean? = null,
+        streamOptions: BetaResponseStreamOptions? = null,
+        conversation: BetaConversationParam? = null,
+        contextManagement: List<BetaContextManagementParam>? = null,
+        maxOutputTokens: Long? = null,
+        multiAgent: BetaMultiAgentParam? = null,
+        input: BetaInputParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "metadata" to metadata,
+        "top_logprobs" to topLogprobs,
+        "temperature" to temperature,
+        "top_p" to topP,
+        "user" to user,
+        "safety_identifier" to safetyIdentifier,
+        "prompt_cache_key" to promptCacheKey,
+        "prompt_cache_retention" to promptCacheRetention,
+        "previous_response_id" to previousResponseId,
+        "model" to model,
+        "background" to background,
+        "max_tool_calls" to maxToolCalls,
+        "text" to text,
+        "tools" to tools,
+        "tool_choice" to toolChoice,
+        "prompt" to prompt,
+        "background_options" to backgroundOptions,
+        "access_programs" to accessPrograms,
+        "storage_routing" to storageRouting,
+        "image" to image,
+        "prompt_cache_options" to promptCacheOptions,
+        "service_tier" to serviceTier,
+        "truncation" to truncation,
+        "reasoning" to reasoning,
+        "include" to include,
+        "parallel_tool_calls" to parallelToolCalls,
+        "store" to store,
+        "instructions" to instructions,
+        "moderation" to moderation,
+        "stream" to stream,
+        "stream_options" to streamOptions,
+        "conversation" to conversation,
+        "context_management" to contextManagement,
+        "max_output_tokens" to maxOutputTokens,
+        "multi_agent" to multiAgent,
+        "input" to input
+    ))
+    val metadata: BetaMetadata? get() = value("metadata")?.let { BetaMetadata(it.jsonObject) }
+    val topLogprobs: Long? get() = value("top_logprobs")?.let { it.jsonPrimitive.long }
+    val temperature: Double? get() = value("temperature")?.let { it.jsonPrimitive.double }
+    val topP: Double? get() = value("top_p")?.let { it.jsonPrimitive.double }
+    val user: String? get() = value("user")?.let { it.jsonPrimitive.content }
+    val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
+    val promptCacheKey: String? get() = value("prompt_cache_key")?.let { it.jsonPrimitive.content }
+    val promptCacheRetention: String? get() = value("prompt_cache_retention")?.let { it.jsonPrimitive.content }
+    val previousResponseId: String? get() = value("previous_response_id")?.let { it.jsonPrimitive.content }
+    val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
+    val background: Boolean? get() = value("background")?.let { it.jsonPrimitive.boolean }
+    val maxToolCalls: Long? get() = value("max_tool_calls")?.let { it.jsonPrimitive.long }
+    val text: BetaResponseTextParam? get() = value("text")?.let { BetaResponseTextParam(it.jsonObject) }
+    val tools: List<BetaTool>? get() = value("tools")?.let { it.jsonArray.map { BetaTool(it.jsonObject) } }
+    val toolChoice: BetaToolChoiceParam? get() = value("tool_choice")?.let { BetaToolChoiceParam(it) }
+    val prompt: BetaPrompt? get() = value("prompt")?.let { BetaPrompt(it.jsonObject) }
+    val backgroundOptions: BetaBackgroundOptionsParam? get() = value("background_options")?.let { BetaBackgroundOptionsParam(it.jsonObject) }
+    val accessPrograms: BetaAccessProgramsParam? get() = value("access_programs")?.let { BetaAccessProgramsParam(it.jsonObject) }
+    val storageRouting: BetaStorageRoutingParam? get() = value("storage_routing")?.let { BetaStorageRoutingParam(it.jsonObject) }
+    val image: BetaImageOptionsParam? get() = value("image")?.let { BetaImageOptionsParam(it.jsonObject) }
+    val promptCacheOptions: BetaResponsePromptCacheOptionsParam? get() = value("prompt_cache_options")?.let { BetaResponsePromptCacheOptionsParam(it.jsonObject) }
+    val serviceTier: String? get() = value("service_tier")?.let { it.jsonPrimitive.content }
+    val truncation: String? get() = value("truncation")?.let { it.jsonPrimitive.content }
+    val reasoning: BetaReasoning? get() = value("reasoning")?.let { BetaReasoning(it.jsonObject) }
+    val include: List<String>? get() = value("include")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val parallelToolCalls: Boolean? get() = value("parallel_tool_calls")?.let { it.jsonPrimitive.boolean }
+    val store: Boolean? get() = value("store")?.let { it.jsonPrimitive.boolean }
+    val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
+    val moderation: BetaModerationParam? get() = value("moderation")?.let { BetaModerationParam(it.jsonObject) }
+    val stream: Boolean? get() = value("stream")?.let { it.jsonPrimitive.boolean }
+    val streamOptions: BetaResponseStreamOptions? get() = value("stream_options")?.let { BetaResponseStreamOptions(it.jsonObject) }
+    val conversation: BetaConversationParam? get() = value("conversation")?.let { BetaConversationParam(it) }
+    val contextManagement: List<BetaContextManagementParam>? get() = value("context_management")?.let { it.jsonArray.map { BetaContextManagementParam(it.jsonObject) } }
+    val maxOutputTokens: Long? get() = value("max_output_tokens")?.let { it.jsonPrimitive.long }
+    val multiAgent: BetaMultiAgentParam? get() = value("multi_agent")?.let { BetaMultiAgentParam(it.jsonObject) }
+    val input: BetaInputParam? get() = value("input")?.let { BetaInputParam(it) }
+}
+
+class BetaCreateResponseProperties(json: JsonObject) : ApiModel(json) {
+    constructor(
+        metadata: BetaMetadata? = null,
+        topLogprobs: Long? = null,
+        temperature: Double? = null,
+        topP: Double? = null,
+        user: String? = null,
+        safetyIdentifier: String? = null,
+        promptCacheKey: String? = null,
+        promptCacheRetention: String? = null,
+        previousResponseId: String? = null,
+        model: String? = null,
+        background: Boolean? = null,
+        maxToolCalls: Long? = null,
+        text: BetaResponseTextParam? = null,
+        tools: List<BetaTool>? = null,
+        toolChoice: BetaToolChoiceParam? = null,
+        prompt: BetaPrompt? = null,
         backgroundOptions: BetaBackgroundOptionsParam? = null,
+        accessPrograms: BetaAccessProgramsParam? = null,
+        storageRouting: BetaStorageRoutingParam? = null,
+        image: BetaImageOptionsParam? = null,
+        promptCacheOptions: BetaResponsePromptCacheOptionsParam? = null,
+        serviceTier: String? = null,
+        truncation: String? = null,
+        reasoning: BetaReasoning? = null,
+        include: List<String>? = null,
+        parallelToolCalls: Boolean? = null,
+        store: Boolean? = null,
+        instructions: String? = null,
+        moderation: BetaModerationParam? = null,
         stream: Boolean? = null,
         streamOptions: BetaResponseStreamOptions? = null,
         conversation: BetaConversationParam? = null,
@@ -1560,6 +1889,7 @@ class BetaCreateResponse(json: JsonObject) : ApiModel(json) {
         "tools" to tools,
         "tool_choice" to toolChoice,
         "prompt" to prompt,
+        "background_options" to backgroundOptions,
         "access_programs" to accessPrograms,
         "storage_routing" to storageRouting,
         "image" to image,
@@ -1567,13 +1897,11 @@ class BetaCreateResponse(json: JsonObject) : ApiModel(json) {
         "service_tier" to serviceTier,
         "truncation" to truncation,
         "reasoning" to reasoning,
-        "input" to input,
         "include" to include,
         "parallel_tool_calls" to parallelToolCalls,
         "store" to store,
         "instructions" to instructions,
         "moderation" to moderation,
-        "background_options" to backgroundOptions,
         "stream" to stream,
         "stream_options" to streamOptions,
         "conversation" to conversation,
@@ -1597,6 +1925,7 @@ class BetaCreateResponse(json: JsonObject) : ApiModel(json) {
     val tools: List<BetaTool>? get() = value("tools")?.let { it.jsonArray.map { BetaTool(it.jsonObject) } }
     val toolChoice: BetaToolChoiceParam? get() = value("tool_choice")?.let { BetaToolChoiceParam(it) }
     val prompt: BetaPrompt? get() = value("prompt")?.let { BetaPrompt(it.jsonObject) }
+    val backgroundOptions: BetaBackgroundOptionsParam? get() = value("background_options")?.let { BetaBackgroundOptionsParam(it.jsonObject) }
     val accessPrograms: BetaAccessProgramsParam? get() = value("access_programs")?.let { BetaAccessProgramsParam(it.jsonObject) }
     val storageRouting: BetaStorageRoutingParam? get() = value("storage_routing")?.let { BetaStorageRoutingParam(it.jsonObject) }
     val image: BetaImageOptionsParam? get() = value("image")?.let { BetaImageOptionsParam(it.jsonObject) }
@@ -1604,19 +1933,52 @@ class BetaCreateResponse(json: JsonObject) : ApiModel(json) {
     val serviceTier: String? get() = value("service_tier")?.let { it.jsonPrimitive.content }
     val truncation: String? get() = value("truncation")?.let { it.jsonPrimitive.content }
     val reasoning: BetaReasoning? get() = value("reasoning")?.let { BetaReasoning(it.jsonObject) }
-    val input: BetaInputParam? get() = value("input")?.let { BetaInputParam(it) }
     val include: List<String>? get() = value("include")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
     val parallelToolCalls: Boolean? get() = value("parallel_tool_calls")?.let { it.jsonPrimitive.boolean }
     val store: Boolean? get() = value("store")?.let { it.jsonPrimitive.boolean }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
     val moderation: BetaModerationParam? get() = value("moderation")?.let { BetaModerationParam(it.jsonObject) }
-    val backgroundOptions: BetaBackgroundOptionsParam? get() = value("background_options")?.let { BetaBackgroundOptionsParam(it.jsonObject) }
     val stream: Boolean? get() = value("stream")?.let { it.jsonPrimitive.boolean }
     val streamOptions: BetaResponseStreamOptions? get() = value("stream_options")?.let { BetaResponseStreamOptions(it.jsonObject) }
     val conversation: BetaConversationParam? get() = value("conversation")?.let { BetaConversationParam(it) }
     val contextManagement: List<BetaContextManagementParam>? get() = value("context_management")?.let { it.jsonArray.map { BetaContextManagementParam(it.jsonObject) } }
     val maxOutputTokens: Long? get() = value("max_output_tokens")?.let { it.jsonPrimitive.long }
     val multiAgent: BetaMultiAgentParam? get() = value("multi_agent")?.let { BetaMultiAgentParam(it.jsonObject) }
+}
+
+class BetaCurrentTimeReminder(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "current_time_reminder",
+        id: String,
+        currentTime: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "current_time" to currentTime
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val currentTime: String? get() = value("current_time")?.let { it.jsonPrimitive.content }
+}
+
+class BetaCurrentTimeReminderItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "current_time_reminder",
+        id: String,
+        currentTime: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "current_time" to currentTime
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val currentTime: String? get() = value("current_time")?.let { it.jsonPrimitive.content }
 }
 
 class BetaCustomGrammarFormatParam(json: JsonObject) : ApiModel(json) {
@@ -1828,6 +2190,22 @@ class BetaCustomToolParamFormat(json: JsonObject) : ApiModel(json) {
     }
 }
 
+class BetaCustomToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "custom",
+        name: String,
+        namespace: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "name" to name,
+        "namespace" to namespace
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val namespace: String? get() = value("namespace")?.let { it.jsonPrimitive.content }
+}
+
 class BetaDeleteResponseResult(json: JsonObject) : ApiModel(json) {
     constructor(
         `object`: String = "response.deleted",
@@ -1929,6 +2307,16 @@ class BetaEmptyModelParam(json: JsonObject) : ApiModel(json) {
     constructor() : this(JsonObject(emptyMap()))
 }
 
+class BetaEncodedAudioFormatParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
 class BetaEncryptedContent(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "encrypted_content",
@@ -2010,6 +2398,26 @@ class BetaErrorResponse(json: JsonObject) : ApiModel(json) {
         "error" to error
     ))
     val error: BetaError? get() = value("error")?.let { BetaError(it.jsonObject) }
+}
+
+class BetaExperimentalReasoning(json: JsonObject) : ApiModel(json) {
+    constructor(
+        persistent: BetaPersistentReasoning,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "persistent" to persistent
+    ))
+    val persistent: BetaPersistentReasoning? get() = value("persistent")?.let { BetaPersistentReasoning(it.jsonObject) }
+}
+
+class BetaExperimentalReasoningParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        persistent: BetaPersistentReasoningParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "persistent" to persistent
+    ))
+    val persistent: BetaPersistentReasoningParam? get() = value("persistent")?.let { BetaPersistentReasoningParam(it.jsonObject) }
 }
 
 class BetaFileCitationBody(json: JsonObject) : ApiModel(json) {
@@ -2158,11 +2566,13 @@ class BetaFunctionAndCustomToolCallOutput(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaInputTextContent) : this(value.json)
     constructor(value: BetaInputImageContent) : this(value.json)
     constructor(value: BetaInputFileContent) : this(value.json)
+    constructor(value: BetaToolAudioContent) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "input_text" -> BetaInputTextContent(json)
         "input_image" -> BetaInputImageContent(json)
         "input_file" -> BetaInputFileContent(json)
+        "input_audio" -> BetaToolAudioContent(json)
         else -> null
     }
 }
@@ -2767,6 +3177,22 @@ class BetaFunctionToolParam(json: JsonObject) : ApiModel(json) {
     val allowedCallers: List<String>? get() = value("allowed_callers")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
 }
 
+class BetaFunctionToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "function",
+        name: String,
+        namespace: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "name" to name,
+        "namespace" to namespace
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val namespace: String? get() = value("namespace")?.let { it.jsonPrimitive.content }
+}
+
 class BetaGetResponseQuery(json: JsonObject) : ApiModel(json) {
     constructor(
         include: List<String>? = null,
@@ -2800,6 +3226,35 @@ class BetaHTTPError(json: JsonObject) : ApiModel(json) {
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val code: Long? get() = value("code")?.let { it.jsonPrimitive.long }
     val message: String? get() = value("message")?.let { it.jsonPrimitive.content }
+}
+
+class BetaHostedToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
+class BetaHostedVideoReferenceParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_video_reference",
+        execution: String = "server",
+        fileId: String,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "execution" to execution,
+        "file_id" to fileId,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointParam(it.jsonObject) }
 }
 
 class BetaHybridSearchOptions(json: JsonObject) : ApiModel(json) {
@@ -3028,6 +3483,19 @@ class BetaImageOptionsParam(json: JsonObject) : ApiModel(json) {
     val contextCompression: String? get() = value("context_compression")?.let { it.jsonPrimitive.content }
 }
 
+class BetaIncrementalToolUpdateParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        add: List<BetaConfigurationToolEntry>? = null,
+        remove: List<BetaConfigurationToolRef>? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "add" to add,
+        "remove" to remove
+    ))
+    val add: List<BetaConfigurationToolEntry>? get() = value("add")?.let { it.jsonArray.map { BetaConfigurationToolEntry(it.jsonObject) } }
+    val remove: List<BetaConfigurationToolRef>? get() = value("remove")?.let { it.jsonArray.map { BetaConfigurationToolRef(it.jsonObject) } }
+}
+
 class BetaInlineSkillParam(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "inline",
@@ -3076,6 +3544,62 @@ class BetaInputAudio(json: JsonObject) : ApiModel(json) {
     val inputAudio: BetaInputAudioInputAudio? get() = value("input_audio")?.let { BetaInputAudioInputAudio(it.jsonObject) }
 }
 
+class BetaInputAudioContent(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_audio",
+        audioUrl: String? = null,
+        fileId: String? = null,
+        format: BetaReturnedInputAudioFormat? = null,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "audio_url" to audioUrl,
+        "file_id" to fileId,
+        "format" to format,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val audioUrl: String? get() = value("audio_url")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val format: BetaReturnedInputAudioFormat? get() = value("format")?.let { BetaReturnedInputAudioFormat(it.jsonObject) }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointConfig(it.jsonObject) }
+}
+
+class BetaInputAudioFileParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_audio",
+        fileId: String,
+        format: BetaInputAudioFormat? = null,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "file_id" to fileId,
+        "format" to format,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val format: BetaInputAudioFormat? get() = value("format")?.let { BetaInputAudioFormat(it.jsonObject) }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointParam(it.jsonObject) }
+}
+
+class BetaInputAudioFormat(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaEncodedAudioFormatParam) : this(value.json)
+    constructor(value: BetaRawAudioFormatParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "audio/wav" -> BetaEncodedAudioFormatParam(json)
+        "audio/mpeg" -> BetaEncodedAudioFormatParam(json)
+        "audio/mp4" -> BetaEncodedAudioFormatParam(json)
+        "audio/webm" -> BetaEncodedAudioFormatParam(json)
+        "audio/ogg" -> BetaEncodedAudioFormatParam(json)
+        "audio/pcm" -> BetaRawAudioFormatParam(json)
+        else -> null
+    }
+}
+
 class BetaInputAudioInputAudio(json: JsonObject) : ApiModel(json) {
     constructor(
         data: String,
@@ -3087,6 +3611,39 @@ class BetaInputAudioInputAudio(json: JsonObject) : ApiModel(json) {
     ))
     val data: String? get() = value("data")?.let { it.jsonPrimitive.content }
     val format: String? get() = value("format")?.let { it.jsonPrimitive.content }
+}
+
+class BetaInputAudioParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaInputAudioUrlParam) : this(value.json)
+    constructor(value: BetaInputAudioFileParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "input_audio" -> when {
+            has("file_id") && !has("audio_url") -> BetaInputAudioFileParam(json)
+            !has("file_id") && has("audio_url") -> BetaInputAudioUrlParam(json)
+            else -> null
+        }
+        else -> null
+    }
+}
+
+class BetaInputAudioUrlParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_audio",
+        audioUrl: String,
+        format: BetaInputAudioFormat? = null,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "audio_url" to audioUrl,
+        "format" to format,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val audioUrl: String? get() = value("audio_url")?.let { it.jsonPrimitive.content }
+    val format: BetaInputAudioFormat? get() = value("format")?.let { BetaInputAudioFormat(it.jsonObject) }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointParam(it.jsonObject) }
 }
 
 class BetaInputContent(json: JsonObject) : ApiModel(json) {
@@ -3225,11 +3782,13 @@ class BetaInputItem(json: JsonObject) : ApiModel(json) {
         "additional_tools" -> BetaAdditionalToolsItemParam(json)
         "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
         "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
         "compaction" -> BetaCompactionSummaryItemParam(json)
         "image_generation_call" -> BetaImageGenToolCall(json)
         "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
-        "local_shell_call" -> BetaLocalShellToolCall(json)
-        "local_shell_call_output" -> BetaLocalShellToolCallOutput(json)
         "shell_call" -> BetaFunctionShellCallItemParam(json)
         "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
         "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
@@ -3238,7 +3797,7 @@ class BetaInputItem(json: JsonObject) : ApiModel(json) {
         "mcp_approval_request" -> BetaMCPApprovalRequest(json)
         "mcp_approval_response" -> BetaMCPApprovalResponse(json)
         "mcp_call" -> BetaMCPToolCall(json)
-        "custom_tool_call_output" -> BetaCustomToolCallOutput(json)
+        "custom_tool_call_output" -> BetaItemOption32(json)
         "custom_tool_call" -> BetaCustomToolCall(json)
         "compaction_trigger" -> BetaCompactionTriggerItemParam(json)
         "program" -> BetaProgramItemParam(json)
@@ -3271,27 +3830,27 @@ class BetaInputMessage(json: JsonObject) : ApiModel(json) {
 
 class BetaInputMessageResource(json: JsonObject) : ApiModel(json) {
     constructor(
+        id: String,
         agent: BetaAgentTag? = null,
         type: String = "message",
         role: String,
         status: String? = null,
-        content: List<BetaInputContent>,
-        id: String,
+        content: List<BetaReturnedInputContent>,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
+        "id" to id,
         "agent" to agent,
         "type" to type,
         "role" to role,
         "status" to status,
-        "content" to content,
-        "id" to id
+        "content" to content
     ))
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
     val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
-    val content: List<BetaInputContent>? get() = value("content")?.let { it.jsonArray.map { BetaInputContent(it.jsonObject) } }
-    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val content: List<BetaReturnedInputContent>? get() = value("content")?.let { it.jsonArray.map { BetaReturnedInputContent(it.jsonObject) } }
 }
 
 class BetaInputParam(json: JsonElement) : UnionValue(json) {
@@ -3299,6 +3858,11 @@ class BetaInputParam(json: JsonElement) : UnionValue(json) {
     fun asString(): String = json.jsonPrimitive.content
     constructor(value: List<BetaInputItem>) : this(encodeValue(value))
     fun asListOfBetaInputItem(): List<BetaInputItem> = json.jsonArray.map { BetaInputItem(it.jsonObject) }
+    fun asListOfBetaResponsesAudioInputItem(): List<BetaResponsesAudioInputItem> = json.jsonArray.map { BetaResponsesAudioInputItem(it.jsonObject) }
+    companion object {
+        fun fromListOfBetaInputItem(value: List<BetaInputItem>): BetaInputParam = BetaInputParam(encodeValue(value))
+        fun fromListOfBetaResponsesAudioInputItem(value: List<BetaResponsesAudioInputItem>): BetaInputParam = BetaInputParam(encodeValue(value))
+    }
 }
 
 class BetaInputTextContent(json: JsonObject) : ApiModel(json) {
@@ -3333,6 +3897,28 @@ class BetaInputTextContentParam(json: JsonObject) : ApiModel(json) {
     val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointParam(it.jsonObject) }
 }
 
+class BetaInputVideoReference(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_video_reference",
+        execution: String,
+        videoId: String? = null,
+        fileId: String? = null,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "execution" to execution,
+        "video_id" to videoId,
+        "file_id" to fileId,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointConfig(it.jsonObject) }
+}
+
 class BetaItem(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaInputMessage) : this(value.json)
     constructor(value: BetaOutputMessage) : this(value.json)
@@ -3350,11 +3936,13 @@ class BetaItem(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaAdditionalToolsItemParam) : this(value.json)
     constructor(value: BetaResponseConfigurationUpdateItemParam) : this(value.json)
     constructor(value: BetaReasoningItem) : this(value.json)
+    constructor(value: BetaReasoningDeadlineItemParam) : this(value.json)
+    constructor(value: BetaCurrentTimeReminderItemParam) : this(value.json)
+    constructor(value: BetaClockCallItemParam) : this(value.json)
+    constructor(value: BetaClockCallOutputItemParam) : this(value.json)
     constructor(value: BetaCompactionSummaryItemParam) : this(value.json)
     constructor(value: BetaImageGenToolCall) : this(value.json)
     constructor(value: BetaCodeInterpreterToolCall) : this(value.json)
-    constructor(value: BetaLocalShellToolCall) : this(value.json)
-    constructor(value: BetaLocalShellToolCallOutput) : this(value.json)
     constructor(value: BetaFunctionShellCallItemParam) : this(value.json)
     constructor(value: BetaFunctionShellCallOutputItemParam) : this(value.json)
     constructor(value: BetaApplyPatchToolCallItemParam) : this(value.json)
@@ -3363,10 +3951,15 @@ class BetaItem(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaMCPApprovalRequest) : this(value.json)
     constructor(value: BetaMCPApprovalResponse) : this(value.json)
     constructor(value: BetaMCPToolCall) : this(value.json)
-    constructor(value: BetaCustomToolCallOutput) : this(value.json)
+    constructor(value: BetaItemOption32) : this(value.json)
     constructor(value: BetaCustomToolCall) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
+        "message" -> when ((value("role") as? JsonPrimitive)?.content) {
+            "user", "system", "developer" -> BetaInputMessage(json)
+            "assistant" -> BetaOutputMessage(json)
+            else -> null
+        }
         "file_search_call" -> BetaFileSearchToolCall(json)
         "computer_call" -> BetaComputerToolCall(json)
         "computer_call_output" -> BetaComputerCallOutputItemParam(json)
@@ -3381,11 +3974,13 @@ class BetaItem(json: JsonObject) : ApiModel(json) {
         "additional_tools" -> BetaAdditionalToolsItemParam(json)
         "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
         "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
         "compaction" -> BetaCompactionSummaryItemParam(json)
         "image_generation_call" -> BetaImageGenToolCall(json)
         "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
-        "local_shell_call" -> BetaLocalShellToolCall(json)
-        "local_shell_call_output" -> BetaLocalShellToolCallOutput(json)
         "shell_call" -> BetaFunctionShellCallItemParam(json)
         "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
         "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
@@ -3394,7 +3989,7 @@ class BetaItem(json: JsonObject) : ApiModel(json) {
         "mcp_approval_request" -> BetaMCPApprovalRequest(json)
         "mcp_approval_response" -> BetaMCPApprovalResponse(json)
         "mcp_call" -> BetaMCPToolCall(json)
-        "custom_tool_call_output" -> BetaCustomToolCallOutput(json)
+        "custom_tool_call_output" -> BetaItemOption32(json)
         "custom_tool_call" -> BetaCustomToolCall(json)
         else -> null
     }
@@ -3420,8 +4015,6 @@ class BetaItemField(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaReasoningItem) : this(value.json)
     constructor(value: BetaCompactionBody) : this(value.json)
     constructor(value: BetaCodeInterpreterToolCall) : this(value.json)
-    constructor(value: BetaLocalShellToolCall) : this(value.json)
-    constructor(value: BetaLocalShellToolCallOutput) : this(value.json)
     constructor(value: BetaFunctionShellCall) : this(value.json)
     constructor(value: BetaFunctionShellCallOutput) : this(value.json)
     constructor(value: BetaApplyPatchToolCall) : this(value.json)
@@ -3432,6 +4025,7 @@ class BetaItemField(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaMCPToolCall) : this(value.json)
     constructor(value: BetaCustomToolCall) : this(value.json)
     constructor(value: BetaCustomToolCallOutput) : this(value.json)
+    constructor(value: BetaResponseConfigurationUpdate) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "message" -> BetaMessage(json)
@@ -3453,8 +4047,6 @@ class BetaItemField(json: JsonObject) : ApiModel(json) {
         "reasoning" -> BetaReasoningItem(json)
         "compaction" -> BetaCompactionBody(json)
         "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
-        "local_shell_call" -> BetaLocalShellToolCall(json)
-        "local_shell_call_output" -> BetaLocalShellToolCallOutput(json)
         "shell_call" -> BetaFunctionShellCall(json)
         "shell_call_output" -> BetaFunctionShellCallOutput(json)
         "apply_patch_call" -> BetaApplyPatchToolCall(json)
@@ -3465,8 +4057,41 @@ class BetaItemField(json: JsonObject) : ApiModel(json) {
         "mcp_call" -> BetaMCPToolCall(json)
         "custom_tool_call" -> BetaCustomToolCall(json)
         "custom_tool_call_output" -> BetaCustomToolCallOutput(json)
+        "configuration_update" -> BetaResponseConfigurationUpdate(json)
         else -> null
     }
+}
+
+class BetaItemOption32(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "custom_tool_call_output",
+        id: String? = null,
+        callId: String,
+        caller: BetaToolCallCallerParam? = null,
+        output: BetaItemOption32Output,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "caller" to caller,
+        "output" to output
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val caller: BetaToolCallCallerParam? get() = value("caller")?.let { BetaToolCallCallerParam(it.jsonObject) }
+    val output: BetaItemOption32Output? get() = value("output")?.let { BetaItemOption32Output(it) }
+}
+
+class BetaItemOption32Output(json: JsonElement) : UnionValue(json) {
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<BetaFunctionAndCustomToolCallOutput>) : this(encodeValue(value))
+    fun asListOfBetaFunctionAndCustomToolCallOutput(): List<BetaFunctionAndCustomToolCallOutput> = json.jsonArray.map { BetaFunctionAndCustomToolCallOutput(it.jsonObject) }
 }
 
 class BetaItemReferenceParam(json: JsonObject) : ApiModel(json) {
@@ -3502,13 +4127,15 @@ class BetaItemResource(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaAdditionalTools) : this(value.json)
     constructor(value: BetaResponseConfigurationUpdate) : this(value.json)
     constructor(value: BetaReasoningItem) : this(value.json)
+    constructor(value: BetaReasoningDeadline) : this(value.json)
+    constructor(value: BetaCurrentTimeReminder) : this(value.json)
+    constructor(value: BetaClockCall) : this(value.json)
+    constructor(value: BetaClockCallOutput) : this(value.json)
     constructor(value: BetaProgram) : this(value.json)
     constructor(value: BetaProgramOutput) : this(value.json)
     constructor(value: BetaCompactionBody) : this(value.json)
     constructor(value: BetaImageGenToolCall) : this(value.json)
     constructor(value: BetaCodeInterpreterToolCall) : this(value.json)
-    constructor(value: BetaLocalShellToolCall) : this(value.json)
-    constructor(value: BetaLocalShellToolCallOutput) : this(value.json)
     constructor(value: BetaFunctionShellCall) : this(value.json)
     constructor(value: BetaFunctionShellCallOutput) : this(value.json)
     constructor(value: BetaApplyPatchToolCall) : this(value.json)
@@ -3519,8 +4146,17 @@ class BetaItemResource(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaMCPToolCall) : this(value.json)
     constructor(value: BetaCustomToolCallResource) : this(value.json)
     constructor(value: BetaCustomToolCallOutputResource) : this(value.json)
+    constructor(value: BetaVideoMetadataCall) : this(value.json)
+    constructor(value: BetaVideoReadCall) : this(value.json)
+    constructor(value: BetaVideoMetadataCallOutput) : this(value.json)
+    constructor(value: BetaVideoReadCallOutput) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
+        "message" -> when ((value("role") as? JsonPrimitive)?.content) {
+            "user", "system", "developer" -> BetaInputMessageResource(json)
+            "assistant" -> BetaOutputMessage(json)
+            else -> null
+        }
         "file_search_call" -> BetaFileSearchToolCall(json)
         "computer_call" -> BetaComputerToolCall(json)
         "computer_call_output" -> BetaComputerToolCallOutputResource(json)
@@ -3535,13 +4171,15 @@ class BetaItemResource(json: JsonObject) : ApiModel(json) {
         "additional_tools" -> BetaAdditionalTools(json)
         "configuration_update" -> BetaResponseConfigurationUpdate(json)
         "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadline(json)
+        "current_time_reminder" -> BetaCurrentTimeReminder(json)
+        "clock_call" -> BetaClockCall(json)
+        "clock_call_output" -> BetaClockCallOutput(json)
         "program" -> BetaProgram(json)
         "program_output" -> BetaProgramOutput(json)
         "compaction" -> BetaCompactionBody(json)
         "image_generation_call" -> BetaImageGenToolCall(json)
         "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
-        "local_shell_call" -> BetaLocalShellToolCall(json)
-        "local_shell_call_output" -> BetaLocalShellToolCallOutput(json)
         "shell_call" -> BetaFunctionShellCall(json)
         "shell_call_output" -> BetaFunctionShellCallOutput(json)
         "apply_patch_call" -> BetaApplyPatchToolCall(json)
@@ -3552,6 +4190,10 @@ class BetaItemResource(json: JsonObject) : ApiModel(json) {
         "mcp_call" -> BetaMCPToolCall(json)
         "custom_tool_call" -> BetaCustomToolCallResource(json)
         "custom_tool_call_output" -> BetaCustomToolCallOutputResource(json)
+        "video_metadata_call" -> BetaVideoMetadataCall(json)
+        "video_read_call" -> BetaVideoReadCall(json)
+        "video_metadata_call_output" -> BetaVideoMetadataCallOutput(json)
+        "video_read_call_output" -> BetaVideoReadCallOutput(json)
         else -> null
     }
 }
@@ -4009,6 +4651,22 @@ class BetaMCPToolRequireApprovalOption1(json: JsonObject) : ApiModel(json) {
     val never: BetaMCPToolFilter? get() = value("never")?.let { BetaMCPToolFilter(it.jsonObject) }
 }
 
+class BetaMcpToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "mcp",
+        serverLabel: String,
+        name: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "server_label" to serverLabel,
+        "name" to name
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val serverLabel: String? get() = value("server_label")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+}
+
 class BetaMessage(json: JsonObject) : ApiModel(json) {
     constructor(
         agent: BetaAgentTag? = null,
@@ -4402,6 +5060,19 @@ class BetaNamespaceToolParamToolsItem(json: JsonObject) : ApiModel(json) {
     }
 }
 
+class BetaNamespaceToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "namespace",
+        name: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "name" to name
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+}
+
 class BetaOutputAudio(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "output_audio",
@@ -4443,6 +5114,10 @@ class BetaOutputItem(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaComputerToolCall) : this(value.json)
     constructor(value: BetaComputerToolCallOutputResource) : this(value.json)
     constructor(value: BetaReasoningItem) : this(value.json)
+    constructor(value: BetaReasoningDeadline) : this(value.json)
+    constructor(value: BetaCurrentTimeReminder) : this(value.json)
+    constructor(value: BetaClockCall) : this(value.json)
+    constructor(value: BetaClockCallOutput) : this(value.json)
     constructor(value: BetaProgram) : this(value.json)
     constructor(value: BetaProgramOutput) : this(value.json)
     constructor(value: BetaToolSearchCall) : this(value.json)
@@ -4451,8 +5126,6 @@ class BetaOutputItem(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaCompactionBody) : this(value.json)
     constructor(value: BetaImageGenToolCall) : this(value.json)
     constructor(value: BetaCodeInterpreterToolCall) : this(value.json)
-    constructor(value: BetaLocalShellToolCall) : this(value.json)
-    constructor(value: BetaLocalShellToolCallOutput) : this(value.json)
     constructor(value: BetaFunctionShellCall) : this(value.json)
     constructor(value: BetaFunctionShellCallOutput) : this(value.json)
     constructor(value: BetaApplyPatchToolCall) : this(value.json)
@@ -4463,6 +5136,11 @@ class BetaOutputItem(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaMCPApprovalResponseResource) : this(value.json)
     constructor(value: BetaCustomToolCall) : this(value.json)
     constructor(value: BetaCustomToolCallOutputResource) : this(value.json)
+    constructor(value: BetaVideoMetadataCall) : this(value.json)
+    constructor(value: BetaVideoMetadataCallOutput) : this(value.json)
+    constructor(value: BetaVideoReadCall) : this(value.json)
+    constructor(value: BetaVideoReadCallOutput) : this(value.json)
+    constructor(value: BetaResponseConfigurationUpdate) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "message" -> BetaOutputMessage(json)
@@ -4476,6 +5154,10 @@ class BetaOutputItem(json: JsonObject) : ApiModel(json) {
         "computer_call" -> BetaComputerToolCall(json)
         "computer_call_output" -> BetaComputerToolCallOutputResource(json)
         "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadline(json)
+        "current_time_reminder" -> BetaCurrentTimeReminder(json)
+        "clock_call" -> BetaClockCall(json)
+        "clock_call_output" -> BetaClockCallOutput(json)
         "program" -> BetaProgram(json)
         "program_output" -> BetaProgramOutput(json)
         "tool_search_call" -> BetaToolSearchCall(json)
@@ -4484,8 +5166,6 @@ class BetaOutputItem(json: JsonObject) : ApiModel(json) {
         "compaction" -> BetaCompactionBody(json)
         "image_generation_call" -> BetaImageGenToolCall(json)
         "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
-        "local_shell_call" -> BetaLocalShellToolCall(json)
-        "local_shell_call_output" -> BetaLocalShellToolCallOutput(json)
         "shell_call" -> BetaFunctionShellCall(json)
         "shell_call_output" -> BetaFunctionShellCallOutput(json)
         "apply_patch_call" -> BetaApplyPatchToolCall(json)
@@ -4496,6 +5176,11 @@ class BetaOutputItem(json: JsonObject) : ApiModel(json) {
         "mcp_approval_response" -> BetaMCPApprovalResponseResource(json)
         "custom_tool_call" -> BetaCustomToolCall(json)
         "custom_tool_call_output" -> BetaCustomToolCallOutputResource(json)
+        "video_metadata_call" -> BetaVideoMetadataCall(json)
+        "video_metadata_call_output" -> BetaVideoMetadataCallOutput(json)
+        "video_read_call" -> BetaVideoReadCall(json)
+        "video_read_call_output" -> BetaVideoReadCallOutput(json)
+        "configuration_update" -> BetaResponseConfigurationUpdate(json)
         else -> null
     }
 }
@@ -4585,6 +5270,26 @@ class BetaOutputTextContentParamAnnotationsItem(json: JsonObject) : ApiModel(jso
         "container_file_citation" -> BetaContainerFileCitationParam(json)
         else -> null
     }
+}
+
+class BetaPersistentReasoning(json: JsonObject) : ApiModel(json) {
+    constructor(
+        deadline: String = "24h",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "deadline" to deadline
+    ))
+    val deadline: String? get() = value("deadline")?.let { it.jsonPrimitive.content }
+}
+
+class BetaPersistentReasoningParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        deadline: String = "24h",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "deadline" to deadline
+    ))
+    val deadline: String? get() = value("deadline")?.let { it.jsonPrimitive.content }
 }
 
 class BetaProgram(json: JsonObject) : ApiModel(json) {
@@ -4874,10 +5579,24 @@ class BetaRankingOptions(json: JsonObject) : ApiModel(json) {
     val hybridSearch: BetaHybridSearchOptions? get() = value("hybrid_search")?.let { BetaHybridSearchOptions(it.jsonObject) }
 }
 
+class BetaRawAudioFormatParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "audio/pcm",
+        sampleRate: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "sample_rate" to sampleRate
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val sampleRate: Long? get() = value("sample_rate")?.let { it.jsonPrimitive.long }
+}
+
 class BetaReasoning(json: JsonObject) : ApiModel(json) {
     constructor(
         mode: String? = null,
         effort: String? = null,
+        experimental: BetaExperimentalReasoningParam? = null,
         summary: String? = null,
         context: String? = null,
         generateSummary: String? = null,
@@ -4885,15 +5604,58 @@ class BetaReasoning(json: JsonObject) : ApiModel(json) {
     ) : this(fields(additionalFields,
         "mode" to mode,
         "effort" to effort,
+        "experimental" to experimental,
         "summary" to summary,
         "context" to context,
         "generate_summary" to generateSummary
     ))
     val mode: String? get() = value("mode")?.let { it.jsonPrimitive.content }
     val effort: String? get() = value("effort")?.let { it.jsonPrimitive.content }
+    val experimental: BetaExperimentalReasoningParam? get() = value("experimental")?.let { BetaExperimentalReasoningParam(it.jsonObject) }
     val summary: String? get() = value("summary")?.let { it.jsonPrimitive.content }
     val context: String? get() = value("context")?.let { it.jsonPrimitive.content }
     val generateSummary: String? get() = value("generate_summary")?.let { it.jsonPrimitive.content }
+}
+
+class BetaReasoningDeadline(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "reasoning_deadline",
+        id: String,
+        deadline: String,
+        reason: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "deadline" to deadline,
+        "reason" to reason
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val deadline: String? get() = value("deadline")?.let { it.jsonPrimitive.content }
+    val reason: String? get() = value("reason")?.let { it.jsonPrimitive.content }
+}
+
+class BetaReasoningDeadlineItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "reasoning_deadline",
+        id: String,
+        deadline: String,
+        reason: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "deadline" to deadline,
+        "reason" to reason
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val deadline: String? get() = value("deadline")?.let { it.jsonPrimitive.content }
+    val reason: String? get() = value("reason")?.let { it.jsonPrimitive.content }
 }
 
 class BetaReasoningInputTransformation(json: JsonObject) : ApiModel(json) {
@@ -4969,6 +5731,55 @@ class BetaRefusalContent(json: JsonObject) : ApiModel(json) {
     val refusal: String? get() = value("refusal")?.let { it.jsonPrimitive.content }
 }
 
+class BetaReplaceToolUpdateParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        replace: List<BetaConfigurationToolEntry>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "replace" to replace
+    ))
+    val replace: List<BetaConfigurationToolEntry>? get() = value("replace")?.let { it.jsonArray.map { BetaConfigurationToolEntry(it.jsonObject) } }
+}
+
+class BetaReplayTool(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaFunctionTool) : this(value.json)
+    constructor(value: BetaFileSearchTool) : this(value.json)
+    constructor(value: BetaComputerTool) : this(value.json)
+    constructor(value: BetaComputerUsePreviewTool) : this(value.json)
+    constructor(value: BetaWebSearchTool) : this(value.json)
+    constructor(value: BetaMCPTool) : this(value.json)
+    constructor(value: BetaCodeInterpreterTool) : this(value.json)
+    constructor(value: BetaProgrammaticToolCallingParam) : this(value.json)
+    constructor(value: BetaImageGenTool) : this(value.json)
+    constructor(value: BetaFunctionShellToolParam) : this(value.json)
+    constructor(value: BetaCustomToolParam) : this(value.json)
+    constructor(value: BetaNamespaceToolParam) : this(value.json)
+    constructor(value: BetaToolSearchToolParam) : this(value.json)
+    constructor(value: BetaWebSearchPreviewTool) : this(value.json)
+    constructor(value: BetaApplyPatchToolParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "function" -> BetaFunctionTool(json)
+        "file_search" -> BetaFileSearchTool(json)
+        "computer" -> BetaComputerTool(json)
+        "computer_use_preview" -> BetaComputerUsePreviewTool(json)
+        "web_search" -> BetaWebSearchTool(json)
+        "web_search_2025_08_26" -> BetaWebSearchTool(json)
+        "mcp" -> BetaMCPTool(json)
+        "code_interpreter" -> BetaCodeInterpreterTool(json)
+        "programmatic_tool_calling" -> BetaProgrammaticToolCallingParam(json)
+        "image_generation" -> BetaImageGenTool(json)
+        "shell" -> BetaFunctionShellToolParam(json)
+        "custom" -> BetaCustomToolParam(json)
+        "namespace" -> BetaNamespaceToolParam(json)
+        "tool_search" -> BetaToolSearchToolParam(json)
+        "web_search_preview" -> BetaWebSearchPreviewTool(json)
+        "web_search_preview_2025_03_11" -> BetaWebSearchPreviewTool(json)
+        "apply_patch" -> BetaApplyPatchToolParam(json)
+        else -> null
+    }
+}
+
 class BetaResolvedImageOptions(json: JsonObject) : ApiModel(json) {
     constructor(
         contextCompression: String,
@@ -4977,6 +5788,31 @@ class BetaResolvedImageOptions(json: JsonObject) : ApiModel(json) {
         "context_compression" to contextCompression
     ))
     val contextCompression: String? get() = value("context_compression")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResolvedReasoning(json: JsonObject) : ApiModel(json) {
+    constructor(
+        mode: String? = null,
+        effort: String? = null,
+        summary: String? = null,
+        context: String? = null,
+        generateSummary: String? = null,
+        experimental: BetaExperimentalReasoning? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "mode" to mode,
+        "effort" to effort,
+        "summary" to summary,
+        "context" to context,
+        "generate_summary" to generateSummary,
+        "experimental" to experimental
+    ))
+    val mode: String? get() = value("mode")?.let { it.jsonPrimitive.content }
+    val effort: String? get() = value("effort")?.let { it.jsonPrimitive.content }
+    val summary: String? get() = value("summary")?.let { it.jsonPrimitive.content }
+    val context: String? get() = value("context")?.let { it.jsonPrimitive.content }
+    val generateSummary: String? get() = value("generate_summary")?.let { it.jsonPrimitive.content }
+    val experimental: BetaExperimentalReasoning? get() = value("experimental")?.let { BetaExperimentalReasoning(it.jsonObject) }
 }
 
 class BetaResponse(json: JsonObject) : ApiModel(json) {
@@ -5010,7 +5846,7 @@ class BetaResponse(json: JsonObject) : ApiModel(json) {
         incompleteDetails: BetaResponseIncompleteDetails?,
         inputTransformations: List<BetaReasoningInputTransformation>? = null,
         output: List<BetaOutputItem>,
-        reasoning: BetaReasoning? = null,
+        reasoning: BetaResolvedReasoning? = null,
         instructions: BetaResponseInstructions?,
         outputText: String? = null,
         usage: BetaResponseUsage? = null,
@@ -5093,7 +5929,7 @@ class BetaResponse(json: JsonObject) : ApiModel(json) {
     val incompleteDetails: BetaResponseIncompleteDetails? get() = value("incomplete_details")?.let { BetaResponseIncompleteDetails(it.jsonObject) }
     val inputTransformations: List<BetaReasoningInputTransformation>? get() = value("input_transformations")?.let { it.jsonArray.map { BetaReasoningInputTransformation(it.jsonObject) } }
     val output: List<BetaOutputItem>? get() = value("output")?.let { it.jsonArray.map { BetaOutputItem(it.jsonObject) } }
-    val reasoning: BetaReasoning? get() = value("reasoning")?.let { BetaReasoning(it.jsonObject) }
+    val reasoning: BetaResolvedReasoning? get() = value("reasoning")?.let { BetaResolvedReasoning(it.jsonObject) }
     val instructions: BetaResponseInstructions? get() = value("instructions")?.let { BetaResponseInstructions(it) }
     val outputText: String get() = value("output_text")?.let { it.jsonPrimitive.content } ?: dev.oai.client.collectText(Response(json))
     val usage: BetaResponseUsage? get() = value("usage")?.let { BetaResponseUsage(it.jsonObject) }
@@ -5340,19 +6176,22 @@ class BetaResponseConfigurationUpdate(json: JsonObject) : ApiModel(json) {
         type: String = "configuration_update",
         reasoning: BetaResponseConfigurationUpdateReasoning? = null,
         text: BetaResponseConfigurationUpdateText? = null,
+        tools: BetaConfigurationToolUpdate? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "agent" to agent,
         "id" to id,
         "type" to type,
         "reasoning" to reasoning,
-        "text" to text
+        "text" to text,
+        "tools" to tools
     ))
     val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val reasoning: BetaResponseConfigurationUpdateReasoning? get() = value("reasoning")?.let { BetaResponseConfigurationUpdateReasoning(it.jsonObject) }
     val text: BetaResponseConfigurationUpdateText? get() = value("text")?.let { BetaResponseConfigurationUpdateText(it.jsonObject) }
+    val tools: BetaConfigurationToolUpdate? get() = value("tools")?.let { BetaConfigurationToolUpdate(it.jsonObject) }
 }
 
 class BetaResponseConfigurationUpdateItemParam(json: JsonObject) : ApiModel(json) {
@@ -5362,28 +6201,34 @@ class BetaResponseConfigurationUpdateItemParam(json: JsonObject) : ApiModel(json
         type: String = "configuration_update",
         reasoning: BetaResponseConfigurationUpdateItemParamReasoning? = null,
         text: BetaResponseConfigurationUpdateItemParamText? = null,
+        tools: BetaConfigurationToolUpdate? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "agent" to agent,
         "id" to id,
         "type" to type,
         "reasoning" to reasoning,
-        "text" to text
+        "text" to text,
+        "tools" to tools
     ))
     val agent: BetaAgentTagParam? get() = value("agent")?.let { BetaAgentTagParam(it.jsonObject) }
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val reasoning: BetaResponseConfigurationUpdateItemParamReasoning? get() = value("reasoning")?.let { BetaResponseConfigurationUpdateItemParamReasoning(it.jsonObject) }
     val text: BetaResponseConfigurationUpdateItemParamText? get() = value("text")?.let { BetaResponseConfigurationUpdateItemParamText(it.jsonObject) }
+    val tools: BetaConfigurationToolUpdate? get() = value("tools")?.let { BetaConfigurationToolUpdate(it.jsonObject) }
 }
 
 class BetaResponseConfigurationUpdateItemParamReasoning(json: JsonObject) : ApiModel(json) {
     constructor(
+        experimental: BetaExperimentalReasoningParam? = null,
         effort: String? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
+        "experimental" to experimental,
         "effort" to effort
     ))
+    val experimental: BetaExperimentalReasoningParam? get() = value("experimental")?.let { BetaExperimentalReasoningParam(it.jsonObject) }
     val effort: String? get() = value("effort")?.let { it.jsonPrimitive.content }
 }
 
@@ -5410,11 +6255,14 @@ class BetaResponseConfigurationUpdateItemParamTextFormat(json: JsonObject) : Api
 
 class BetaResponseConfigurationUpdateReasoning(json: JsonObject) : ApiModel(json) {
     constructor(
+        experimental: BetaExperimentalReasoning? = null,
         effort: String? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
+        "experimental" to experimental,
         "effort" to effort
     ))
+    val experimental: BetaExperimentalReasoning? get() = value("experimental")?.let { BetaExperimentalReasoning(it.jsonObject) }
     val effort: String? get() = value("effort")?.let { it.jsonPrimitive.content }
 }
 
@@ -5467,6 +6315,117 @@ class BetaResponseContentPartAddedEvent(json: JsonObject) : ApiModel(json) {
     val sequenceNumber: Long? get() = value("sequence_number")?.let { it.jsonPrimitive.long }
 }
 
+class BetaResponseContentPartBufferAppendEvent(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "content_part_buffer.append",
+        bufferId: String,
+        streamId: String? = null,
+        data: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "buffer_id" to bufferId,
+        "stream_id" to streamId,
+        "data" to data
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
+    val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
+    val data: String? get() = value("data")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponseContentPartBufferAppendedEvent(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "content_part_buffer.appended",
+        bufferId: String,
+        streamId: String? = null,
+        expiresAt: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "buffer_id" to bufferId,
+        "stream_id" to streamId,
+        "expires_at" to expiresAt
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
+    val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
+    val expiresAt: Long? get() = value("expires_at")?.let { it.jsonPrimitive.long }
+}
+
+class BetaResponseContentPartBufferCreateEvent(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "content_part_buffer.create",
+        bufferId: String,
+        streamId: String? = null,
+        content: BetaContentPartBufferAudio,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "buffer_id" to bufferId,
+        "stream_id" to streamId,
+        "content" to content
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
+    val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
+    val content: BetaContentPartBufferAudio? get() = value("content")?.let { BetaContentPartBufferAudio(it.jsonObject) }
+}
+
+class BetaResponseContentPartBufferCreatedEvent(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "content_part_buffer.created",
+        bufferId: String,
+        streamId: String? = null,
+        content: BetaContentPartBufferAudio,
+        expiresAt: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "buffer_id" to bufferId,
+        "stream_id" to streamId,
+        "content" to content,
+        "expires_at" to expiresAt
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
+    val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
+    val content: BetaContentPartBufferAudio? get() = value("content")?.let { BetaContentPartBufferAudio(it.jsonObject) }
+    val expiresAt: Long? get() = value("expires_at")?.let { it.jsonPrimitive.long }
+}
+
+class BetaResponseContentPartBufferDeleteEvent(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "content_part_buffer.delete",
+        bufferId: String,
+        streamId: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "buffer_id" to bufferId,
+        "stream_id" to streamId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
+    val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponseContentPartBufferDeletedEvent(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "content_part_buffer.deleted",
+        bufferId: String,
+        streamId: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "buffer_id" to bufferId,
+        "stream_id" to streamId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
+    val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
+}
+
 class BetaResponseContentPartDoneEvent(json: JsonObject) : ApiModel(json) {
     constructor(
         agent: BetaAgentTag? = null,
@@ -5493,6 +6452,47 @@ class BetaResponseContentPartDoneEvent(json: JsonObject) : ApiModel(json) {
     val contentIndex: Long? get() = value("content_index")?.let { it.jsonPrimitive.long }
     val sequenceNumber: Long? get() = value("sequence_number")?.let { it.jsonPrimitive.long }
     val part: BetaOutputContent? get() = value("part")?.let { BetaOutputContent(it.jsonObject) }
+}
+
+class BetaResponseContextTool(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaFunctionTool) : this(value.json)
+    constructor(value: BetaFileSearchTool) : this(value.json)
+    constructor(value: BetaComputerTool) : this(value.json)
+    constructor(value: BetaComputerUsePreviewTool) : this(value.json)
+    constructor(value: BetaWebSearchTool) : this(value.json)
+    constructor(value: BetaMCPTool) : this(value.json)
+    constructor(value: BetaCodeInterpreterTool) : this(value.json)
+    constructor(value: BetaClockToolParam) : this(value.json)
+    constructor(value: BetaProgrammaticToolCallingParam) : this(value.json)
+    constructor(value: BetaImageGenTool) : this(value.json)
+    constructor(value: BetaFunctionShellToolParam) : this(value.json)
+    constructor(value: BetaCustomToolParam) : this(value.json)
+    constructor(value: BetaNamespaceToolParam) : this(value.json)
+    constructor(value: BetaToolSearchToolParam) : this(value.json)
+    constructor(value: BetaWebSearchPreviewTool) : this(value.json)
+    constructor(value: BetaApplyPatchToolParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "function" -> BetaFunctionTool(json)
+        "file_search" -> BetaFileSearchTool(json)
+        "computer" -> BetaComputerTool(json)
+        "computer_use_preview" -> BetaComputerUsePreviewTool(json)
+        "web_search" -> BetaWebSearchTool(json)
+        "web_search_2025_08_26" -> BetaWebSearchTool(json)
+        "mcp" -> BetaMCPTool(json)
+        "code_interpreter" -> BetaCodeInterpreterTool(json)
+        "clock" -> BetaClockToolParam(json)
+        "programmatic_tool_calling" -> BetaProgrammaticToolCallingParam(json)
+        "image_generation" -> BetaImageGenTool(json)
+        "shell" -> BetaFunctionShellToolParam(json)
+        "custom" -> BetaCustomToolParam(json)
+        "namespace" -> BetaNamespaceToolParam(json)
+        "tool_search" -> BetaToolSearchToolParam(json)
+        "web_search_preview" -> BetaWebSearchPreviewTool(json)
+        "web_search_preview_2025_03_11" -> BetaWebSearchPreviewTool(json)
+        "apply_patch" -> BetaApplyPatchToolParam(json)
+        else -> null
+    }
 }
 
 class BetaResponseConversation(json: JsonObject) : ApiModel(json) {
@@ -5957,7 +6957,7 @@ class BetaResponseInjectEvent(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "response.inject",
         responseId: String,
-        input: List<BetaInputItem>,
+        input: List<BetaResponseInjectEventInputItem>,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "type" to type,
@@ -5966,14 +6966,56 @@ class BetaResponseInjectEvent(json: JsonObject) : ApiModel(json) {
     ))
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val responseId: String? get() = value("response_id")?.let { it.jsonPrimitive.content }
-    val input: List<BetaInputItem>? get() = value("input")?.let { it.jsonArray.map { BetaInputItem(it.jsonObject) } }
+    val input: List<BetaResponseInjectEventInputItem>? get() = value("input")?.let { it.jsonArray.map { BetaResponseInjectEventInputItem(it.jsonObject) } }
+}
+
+class BetaResponseInjectEventInputItem(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaInputItem) : this(value.json)
+    constructor(value: BetaResponsesFunctionCallOutputItemParam) : this(value.json)
+    constructor(value: BetaResponsesCustomToolCallOutputItemParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "file_search_call" -> BetaFileSearchToolCall(json)
+        "computer_call" -> BetaComputerToolCall(json)
+        "computer_call_output" -> BetaComputerCallOutputItemParam(json)
+        "web_search_call" -> BetaWebSearchToolCall(json)
+        "function_call" -> BetaFunctionToolCall(json)
+        "agent_message" -> BetaAgentMessageItemParam(json)
+        "multi_agent_call" -> BetaMultiAgentCallItemParam(json)
+        "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam(json)
+        "tool_search_call" -> BetaToolSearchCallItemParam(json)
+        "tool_search_output" -> BetaToolSearchOutputItemParam(json)
+        "additional_tools" -> BetaAdditionalToolsItemParam(json)
+        "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
+        "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
+        "compaction" -> BetaCompactionSummaryItemParam(json)
+        "image_generation_call" -> BetaImageGenToolCall(json)
+        "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
+        "shell_call" -> BetaFunctionShellCallItemParam(json)
+        "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
+        "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
+        "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam(json)
+        "mcp_list_tools" -> BetaMCPListTools(json)
+        "mcp_approval_request" -> BetaMCPApprovalRequest(json)
+        "mcp_approval_response" -> BetaMCPApprovalResponse(json)
+        "mcp_call" -> BetaMCPToolCall(json)
+        "custom_tool_call" -> BetaCustomToolCall(json)
+        "compaction_trigger" -> BetaCompactionTriggerItemParam(json)
+        "program" -> BetaProgramItemParam(json)
+        "program_output" -> BetaProgramOutputItemParam(json)
+        else -> null
+    }
 }
 
 class BetaResponseInjectFailedEvent(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "response.inject.failed",
         responseId: String,
-        input: List<BetaInputItem>,
+        input: List<BetaResponseInjectFailedEventInputItem>,
         error: BetaResponseInjectFailedEventError,
         sequenceNumber: Long,
         streamId: String? = null,
@@ -5988,7 +7030,7 @@ class BetaResponseInjectFailedEvent(json: JsonObject) : ApiModel(json) {
     ))
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val responseId: String? get() = value("response_id")?.let { it.jsonPrimitive.content }
-    val input: List<BetaInputItem>? get() = value("input")?.let { it.jsonArray.map { BetaInputItem(it.jsonObject) } }
+    val input: List<BetaResponseInjectFailedEventInputItem>? get() = value("input")?.let { it.jsonArray.map { BetaResponseInjectFailedEventInputItem(it.jsonObject) } }
     val error: BetaResponseInjectFailedEventError? get() = value("error")?.let { BetaResponseInjectFailedEventError(it.jsonObject) }
     val sequenceNumber: Long? get() = value("sequence_number")?.let { it.jsonPrimitive.long }
     val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
@@ -6005,6 +7047,48 @@ class BetaResponseInjectFailedEventError(json: JsonObject) : ApiModel(json) {
     ))
     val code: String? get() = value("code")?.let { it.jsonPrimitive.content }
     val message: String? get() = value("message")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponseInjectFailedEventInputItem(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaInputItem) : this(value.json)
+    constructor(value: BetaResponsesFunctionCallOutputItemParam) : this(value.json)
+    constructor(value: BetaResponsesCustomToolCallOutputItemParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "file_search_call" -> BetaFileSearchToolCall(json)
+        "computer_call" -> BetaComputerToolCall(json)
+        "computer_call_output" -> BetaComputerCallOutputItemParam(json)
+        "web_search_call" -> BetaWebSearchToolCall(json)
+        "function_call" -> BetaFunctionToolCall(json)
+        "agent_message" -> BetaAgentMessageItemParam(json)
+        "multi_agent_call" -> BetaMultiAgentCallItemParam(json)
+        "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam(json)
+        "tool_search_call" -> BetaToolSearchCallItemParam(json)
+        "tool_search_output" -> BetaToolSearchOutputItemParam(json)
+        "additional_tools" -> BetaAdditionalToolsItemParam(json)
+        "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
+        "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
+        "compaction" -> BetaCompactionSummaryItemParam(json)
+        "image_generation_call" -> BetaImageGenToolCall(json)
+        "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
+        "shell_call" -> BetaFunctionShellCallItemParam(json)
+        "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
+        "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
+        "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam(json)
+        "mcp_list_tools" -> BetaMCPListTools(json)
+        "mcp_approval_request" -> BetaMCPApprovalRequest(json)
+        "mcp_approval_response" -> BetaMCPApprovalResponse(json)
+        "mcp_call" -> BetaMCPToolCall(json)
+        "custom_tool_call" -> BetaCustomToolCall(json)
+        "compaction_trigger" -> BetaCompactionTriggerItemParam(json)
+        "program" -> BetaProgramItemParam(json)
+        "program_output" -> BetaProgramOutputItemParam(json)
+        else -> null
+    }
 }
 
 class BetaResponseInstructions(json: JsonElement) : UnionValue(json) {
@@ -7329,6 +8413,19 @@ class BetaResponseUsageOutputTokensDetails(json: JsonObject) : ApiModel(json) {
     val reasoningTokens: Long? get() = value("reasoning_tokens")?.let { it.jsonPrimitive.long }
 }
 
+class BetaResponseVideoReadTool(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "video_read",
+        execution: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "execution" to execution
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+}
+
 class BetaResponseWebSearchCallCompletedEvent(json: JsonObject) : ApiModel(json) {
     constructor(
         agent: BetaAgentTag? = null,
@@ -7401,7 +8498,7 @@ class BetaResponseWsError(json: JsonObject) : ApiModel(json) {
         type: String = "error",
         status: Long? = null,
         sequenceNumber: Long? = null,
-        error: BetaErrorPayload,
+        error: BetaResponseWsErrorError,
         streamId: String? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
@@ -7416,19 +8513,178 @@ class BetaResponseWsError(json: JsonObject) : ApiModel(json) {
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val status: Long? get() = value("status")?.let { it.jsonPrimitive.long }
     val sequenceNumber: Long? get() = value("sequence_number")?.let { it.jsonPrimitive.long }
-    val error: BetaErrorPayload? get() = value("error")?.let { BetaErrorPayload(it.jsonObject) }
+    val error: BetaResponseWsErrorError? get() = value("error")?.let { BetaResponseWsErrorError(it.jsonObject) }
     val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponseWsErrorError(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String,
+        code: String?,
+        message: String,
+        param: String?,
+        headers: JsonObject? = null,
+        misalignment: BetaMisalignmentErrorDetailsResource? = null,
+        details: BetaResponseWsErrorErrorDetails? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "code" to (code ?: JsonNull),
+        "message" to message,
+        "param" to (param ?: JsonNull),
+        "headers" to headers,
+        "misalignment" to misalignment,
+        "details" to details
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val code: String? get() = value("code")?.let { it.jsonPrimitive.content }
+    val message: String? get() = value("message")?.let { it.jsonPrimitive.content }
+    val param: String? get() = value("param")?.let { it.jsonPrimitive.content }
+    val headers: JsonObject? get() = value("headers")?.let { it.jsonObject }
+    val misalignment: BetaMisalignmentErrorDetailsResource? get() = value("misalignment")?.let { BetaMisalignmentErrorDetailsResource(it.jsonObject) }
+    val details: BetaResponseWsErrorErrorDetails? get() = value("details")?.let { BetaResponseWsErrorErrorDetails(it.jsonObject) }
+}
+
+class BetaResponseWsErrorErrorDetails(json: JsonObject) : ApiModel(json) {
+    constructor(
+        bufferId: String? = null,
+        expiresAt: Long? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "buffer_id" to bufferId,
+        "expires_at" to expiresAt
+    ))
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
+    val expiresAt: Long? get() = value("expires_at")?.let { it.jsonPrimitive.long }
+}
+
+class BetaResponsesAudioInputItem(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaResponsesAudioUserMessage) : this(value.json)
+    constructor(value: BetaResponsesFunctionCallOutputItemParam) : this(value.json)
+    constructor(value: BetaResponsesCustomToolCallOutputItemParam) : this(value.json)
+    constructor(value: BetaResponsesAudioInputItemOption4) : this(value.json)
+    constructor(value: BetaVideoInputItemParam) : this(value.json)
+    constructor(value: BetaEasyInputMessage) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "file_search_call" -> BetaFileSearchToolCall(json)
+        "computer_call" -> BetaComputerToolCall(json)
+        "computer_call_output" -> BetaComputerCallOutputItemParam(json)
+        "web_search_call" -> BetaWebSearchToolCall(json)
+        "function_call" -> BetaFunctionToolCall(json)
+        "agent_message" -> BetaAgentMessageItemParam(json)
+        "multi_agent_call" -> BetaMultiAgentCallItemParam(json)
+        "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam(json)
+        "tool_search_call" -> BetaToolSearchCallItemParam(json)
+        "tool_search_output" -> BetaToolSearchOutputItemParam(json)
+        "additional_tools" -> BetaAdditionalToolsItemParam(json)
+        "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
+        "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
+        "compaction" -> BetaCompactionSummaryItemParam(json)
+        "image_generation_call" -> BetaImageGenToolCall(json)
+        "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
+        "shell_call" -> BetaFunctionShellCallItemParam(json)
+        "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
+        "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
+        "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam(json)
+        "mcp_list_tools" -> BetaMCPListTools(json)
+        "mcp_approval_request" -> BetaMCPApprovalRequest(json)
+        "mcp_approval_response" -> BetaMCPApprovalResponse(json)
+        "mcp_call" -> BetaMCPToolCall(json)
+        "custom_tool_call" -> BetaCustomToolCall(json)
+        "compaction_trigger" -> BetaCompactionTriggerItemParam(json)
+        "program" -> BetaProgramItemParam(json)
+        "program_output" -> BetaProgramOutputItemParam(json)
+        "video_metadata_call" -> BetaVideoMetadataCallItemParam(json)
+        "video_read_call" -> BetaVideoReadCallItemParam(json)
+        "video_metadata_call_output" -> BetaVideoMetadataCallOutputItemParam(json)
+        "video_read_call_output" -> BetaVideoReadCallOutputItemParam(json)
+        else -> null
+    }
+}
+
+class BetaResponsesAudioInputItemOption4(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaEasyInputMessage) : this(value.json)
+    constructor(value: BetaItem) : this(value.json)
+    constructor(value: BetaCompactionTriggerItemParam) : this(value.json)
+    constructor(value: BetaItemReferenceParam) : this(value.json)
+    constructor(value: BetaProgramItemParam) : this(value.json)
+    constructor(value: BetaProgramOutputItemParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "file_search_call" -> BetaFileSearchToolCall(json)
+        "computer_call" -> BetaComputerToolCall(json)
+        "computer_call_output" -> BetaComputerCallOutputItemParam(json)
+        "web_search_call" -> BetaWebSearchToolCall(json)
+        "function_call" -> BetaFunctionToolCall(json)
+        "function_call_output" -> BetaFunctionCallOutputItemParam(json)
+        "agent_message" -> BetaAgentMessageItemParam(json)
+        "multi_agent_call" -> BetaMultiAgentCallItemParam(json)
+        "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam(json)
+        "tool_search_call" -> BetaToolSearchCallItemParam(json)
+        "tool_search_output" -> BetaToolSearchOutputItemParam(json)
+        "additional_tools" -> BetaAdditionalToolsItemParam(json)
+        "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
+        "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
+        "compaction" -> BetaCompactionSummaryItemParam(json)
+        "image_generation_call" -> BetaImageGenToolCall(json)
+        "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
+        "shell_call" -> BetaFunctionShellCallItemParam(json)
+        "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
+        "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
+        "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam(json)
+        "mcp_list_tools" -> BetaMCPListTools(json)
+        "mcp_approval_request" -> BetaMCPApprovalRequest(json)
+        "mcp_approval_response" -> BetaMCPApprovalResponse(json)
+        "mcp_call" -> BetaMCPToolCall(json)
+        "custom_tool_call_output" -> BetaItemOption32(json)
+        "custom_tool_call" -> BetaCustomToolCall(json)
+        "compaction_trigger" -> BetaCompactionTriggerItemParam(json)
+        "program" -> BetaProgramItemParam(json)
+        "program_output" -> BetaProgramOutputItemParam(json)
+        else -> null
+    }
+}
+
+class BetaResponsesAudioUserMessage(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String? = null,
+        role: String = "user",
+        content: List<BetaResponsesUserInputContent>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "role" to role,
+        "content" to content
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
+    val content: List<BetaResponsesUserInputContent>? get() = value("content")?.let { it.jsonArray.map { BetaResponsesUserInputContent(it.jsonObject) } }
 }
 
 class BetaResponsesClientEvent(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaResponsesClientEventResponseCreate) : this(value.json)
     constructor(value: BetaResponseSteerEvent) : this(value.json)
     constructor(value: BetaResponseInjectEvent) : this(value.json)
+    constructor(value: BetaResponseContentPartBufferCreateEvent) : this(value.json)
+    constructor(value: BetaResponseContentPartBufferAppendEvent) : this(value.json)
+    constructor(value: BetaResponseContentPartBufferDeleteEvent) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "response.create" -> BetaResponsesClientEventResponseCreate(json)
         "response.steer" -> BetaResponseSteerEvent(json)
         "response.inject" -> BetaResponseInjectEvent(json)
+        "content_part_buffer.create" -> BetaResponseContentPartBufferCreateEvent(json)
+        "content_part_buffer.append" -> BetaResponseContentPartBufferAppendEvent(json)
+        "content_part_buffer.delete" -> BetaResponseContentPartBufferDeleteEvent(json)
         else -> null
     }
 }
@@ -7454,6 +8710,7 @@ class BetaResponsesClientEventResponseCreate(json: JsonObject) : ApiModel(json) 
         tools: List<BetaTool>? = null,
         toolChoice: BetaToolChoiceParam? = null,
         prompt: BetaPrompt? = null,
+        backgroundOptions: BetaBackgroundOptionsParam? = null,
         accessPrograms: BetaAccessProgramsParam? = null,
         storageRouting: BetaStorageRoutingParam? = null,
         image: BetaImageOptionsParam? = null,
@@ -7461,19 +8718,18 @@ class BetaResponsesClientEventResponseCreate(json: JsonObject) : ApiModel(json) 
         serviceTier: String? = null,
         truncation: String? = null,
         reasoning: BetaReasoning? = null,
-        input: BetaInputParam? = null,
         include: List<String>? = null,
         parallelToolCalls: Boolean? = null,
         store: Boolean? = null,
         instructions: String? = null,
         moderation: BetaModerationParam? = null,
-        backgroundOptions: BetaBackgroundOptionsParam? = null,
         stream: Boolean? = null,
         streamOptions: BetaResponseStreamOptions? = null,
         conversation: BetaConversationParam? = null,
         contextManagement: List<BetaContextManagementParam>? = null,
         maxOutputTokens: Long? = null,
         multiAgent: BetaMultiAgentParam? = null,
+        input: BetaResponsesWebSocketInput? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "type" to type,
@@ -7495,6 +8751,7 @@ class BetaResponsesClientEventResponseCreate(json: JsonObject) : ApiModel(json) 
         "tools" to tools,
         "tool_choice" to toolChoice,
         "prompt" to prompt,
+        "background_options" to backgroundOptions,
         "access_programs" to accessPrograms,
         "storage_routing" to storageRouting,
         "image" to image,
@@ -7502,19 +8759,18 @@ class BetaResponsesClientEventResponseCreate(json: JsonObject) : ApiModel(json) 
         "service_tier" to serviceTier,
         "truncation" to truncation,
         "reasoning" to reasoning,
-        "input" to input,
         "include" to include,
         "parallel_tool_calls" to parallelToolCalls,
         "store" to store,
         "instructions" to instructions,
         "moderation" to moderation,
-        "background_options" to backgroundOptions,
         "stream" to stream,
         "stream_options" to streamOptions,
         "conversation" to conversation,
         "context_management" to contextManagement,
         "max_output_tokens" to maxOutputTokens,
-        "multi_agent" to multiAgent
+        "multi_agent" to multiAgent,
+        "input" to input
     ))
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val generate: Boolean? get() = value("generate")?.let { it.jsonPrimitive.boolean }
@@ -7535,6 +8791,7 @@ class BetaResponsesClientEventResponseCreate(json: JsonObject) : ApiModel(json) 
     val tools: List<BetaTool>? get() = value("tools")?.let { it.jsonArray.map { BetaTool(it.jsonObject) } }
     val toolChoice: BetaToolChoiceParam? get() = value("tool_choice")?.let { BetaToolChoiceParam(it) }
     val prompt: BetaPrompt? get() = value("prompt")?.let { BetaPrompt(it.jsonObject) }
+    val backgroundOptions: BetaBackgroundOptionsParam? get() = value("background_options")?.let { BetaBackgroundOptionsParam(it.jsonObject) }
     val accessPrograms: BetaAccessProgramsParam? get() = value("access_programs")?.let { BetaAccessProgramsParam(it.jsonObject) }
     val storageRouting: BetaStorageRoutingParam? get() = value("storage_routing")?.let { BetaStorageRoutingParam(it.jsonObject) }
     val image: BetaImageOptionsParam? get() = value("image")?.let { BetaImageOptionsParam(it.jsonObject) }
@@ -7542,19 +8799,130 @@ class BetaResponsesClientEventResponseCreate(json: JsonObject) : ApiModel(json) 
     val serviceTier: String? get() = value("service_tier")?.let { it.jsonPrimitive.content }
     val truncation: String? get() = value("truncation")?.let { it.jsonPrimitive.content }
     val reasoning: BetaReasoning? get() = value("reasoning")?.let { BetaReasoning(it.jsonObject) }
-    val input: BetaInputParam? get() = value("input")?.let { BetaInputParam(it) }
     val include: List<String>? get() = value("include")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
     val parallelToolCalls: Boolean? get() = value("parallel_tool_calls")?.let { it.jsonPrimitive.boolean }
     val store: Boolean? get() = value("store")?.let { it.jsonPrimitive.boolean }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
     val moderation: BetaModerationParam? get() = value("moderation")?.let { BetaModerationParam(it.jsonObject) }
-    val backgroundOptions: BetaBackgroundOptionsParam? get() = value("background_options")?.let { BetaBackgroundOptionsParam(it.jsonObject) }
     val stream: Boolean? get() = value("stream")?.let { it.jsonPrimitive.boolean }
     val streamOptions: BetaResponseStreamOptions? get() = value("stream_options")?.let { BetaResponseStreamOptions(it.jsonObject) }
     val conversation: BetaConversationParam? get() = value("conversation")?.let { BetaConversationParam(it) }
     val contextManagement: List<BetaContextManagementParam>? get() = value("context_management")?.let { it.jsonArray.map { BetaContextManagementParam(it.jsonObject) } }
     val maxOutputTokens: Long? get() = value("max_output_tokens")?.let { it.jsonPrimitive.long }
     val multiAgent: BetaMultiAgentParam? get() = value("multi_agent")?.let { BetaMultiAgentParam(it.jsonObject) }
+    val input: BetaResponsesWebSocketInput? get() = value("input")?.let { BetaResponsesWebSocketInput(it) }
+}
+
+class BetaResponsesCustomToolCallOutputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTagParam? = null,
+        id: String? = null,
+        callId: String,
+        type: String = "custom_tool_call_output",
+        caller: BetaToolCallCallerParam? = null,
+        output: List<BetaResponsesCustomToolCallOutputItemParamOutputItem>,
+        status: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "id" to id,
+        "call_id" to callId,
+        "type" to type,
+        "caller" to caller,
+        "output" to output,
+        "status" to status
+    ))
+    val agent: BetaAgentTagParam? get() = value("agent")?.let { BetaAgentTagParam(it.jsonObject) }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val caller: BetaToolCallCallerParam? get() = value("caller")?.let { BetaToolCallCallerParam(it.jsonObject) }
+    val output: List<BetaResponsesCustomToolCallOutputItemParamOutputItem>? get() = value("output")?.let { it.jsonArray.map { BetaResponsesCustomToolCallOutputItemParamOutputItem(it.jsonObject) } }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponsesCustomToolCallOutputItemParamOutputItem(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaInputTextContentParam) : this(value.json)
+    constructor(value: BetaInputImageContentParamAutoParam) : this(value.json)
+    constructor(value: BetaInputFileContentParam) : this(value.json)
+    constructor(value: BetaResponsesCustomToolCallOutputItemParamOutputItemOption4) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "input_text" -> BetaInputTextContentParam(json)
+        "input_image" -> BetaInputImageContentParamAutoParam(json)
+        "input_file" -> BetaInputFileContentParam(json)
+        "input_audio" -> BetaResponsesCustomToolCallOutputItemParamOutputItemOption4(json)
+        else -> null
+    }
+}
+
+class BetaResponsesCustomToolCallOutputItemParamOutputItemOption4(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_audio",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponsesFunctionCallOutputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTagParam? = null,
+        id: String? = null,
+        callId: String? = null,
+        type: String = "function_call_output",
+        output: List<BetaResponsesFunctionCallOutputItemParamOutputItem>,
+        name: String? = null,
+        namespace: String? = null,
+        caller: BetaToolCallCallerParam? = null,
+        status: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "id" to id,
+        "call_id" to callId,
+        "type" to type,
+        "output" to output,
+        "name" to name,
+        "namespace" to namespace,
+        "caller" to caller,
+        "status" to status
+    ))
+    val agent: BetaAgentTagParam? get() = value("agent")?.let { BetaAgentTagParam(it.jsonObject) }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val output: List<BetaResponsesFunctionCallOutputItemParamOutputItem>? get() = value("output")?.let { it.jsonArray.map { BetaResponsesFunctionCallOutputItemParamOutputItem(it.jsonObject) } }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val namespace: String? get() = value("namespace")?.let { it.jsonPrimitive.content }
+    val caller: BetaToolCallCallerParam? get() = value("caller")?.let { BetaToolCallCallerParam(it.jsonObject) }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponsesFunctionCallOutputItemParamOutputItem(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaInputTextContentParam) : this(value.json)
+    constructor(value: BetaInputImageContentParamAutoParam) : this(value.json)
+    constructor(value: BetaInputFileContentParam) : this(value.json)
+    constructor(value: BetaResponsesFunctionCallOutputItemParamOutputItemOption4) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "input_text" -> BetaInputTextContentParam(json)
+        "input_image" -> BetaInputImageContentParamAutoParam(json)
+        "input_file" -> BetaInputFileContentParam(json)
+        "input_audio" -> BetaResponsesFunctionCallOutputItemParamOutputItemOption4(json)
+        else -> null
+    }
+}
+
+class BetaResponsesFunctionCallOutputItemParamOutputItemOption4(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_audio",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
 }
 
 class BetaResponsesServerEvent(json: JsonObject) : ApiModel(json) {
@@ -7622,6 +8990,9 @@ class BetaResponsesServerEvent(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaResponseSteerFailedEvent) : this(value.json)
     constructor(value: BetaResponseInjectCreatedEvent) : this(value.json)
     constructor(value: BetaResponseInjectFailedEvent) : this(value.json)
+    constructor(value: BetaResponseContentPartBufferCreatedEvent) : this(value.json)
+    constructor(value: BetaResponseContentPartBufferAppendedEvent) : this(value.json)
+    constructor(value: BetaResponseContentPartBufferDeletedEvent) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "response.audio.delta" -> BetaResponsesServerEventBetaResponseAudioWsDelta(json)
@@ -7688,6 +9059,9 @@ class BetaResponsesServerEvent(json: JsonObject) : ApiModel(json) {
         "response.steer.failed" -> BetaResponseSteerFailedEvent(json)
         "response.inject.created" -> BetaResponseInjectCreatedEvent(json)
         "response.inject.failed" -> BetaResponseInjectFailedEvent(json)
+        "content_part_buffer.created" -> BetaResponseContentPartBufferCreatedEvent(json)
+        "content_part_buffer.appended" -> BetaResponseContentPartBufferAppendedEvent(json)
+        "content_part_buffer.deleted" -> BetaResponseContentPartBufferDeletedEvent(json)
         else -> null
     }
 }
@@ -9288,6 +10662,139 @@ class BetaResponsesServerEventBetaResponseWsQueued(json: JsonObject) : ApiModel(
     val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
 }
 
+class BetaResponsesUserInputContent(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaInputTextContentParam) : this(value.json)
+    constructor(value: BetaInputImageContentParamAutoParam) : this(value.json)
+    constructor(value: BetaInputFileContentParam) : this(value.json)
+    constructor(value: BetaInputAudioParam) : this(value.json)
+    constructor(value: BetaVideoReferenceParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "input_text" -> BetaInputTextContentParam(json)
+        "input_image" -> BetaInputImageContentParamAutoParam(json)
+        "input_file" -> BetaInputFileContentParam(json)
+        "input_audio" -> when {
+            has("file_id") && !has("audio_url") -> BetaInputAudioFileParam(json)
+            !has("file_id") && has("audio_url") -> BetaInputAudioUrlParam(json)
+            else -> null
+        }
+        "input_video_reference" -> when ((value("execution") as? JsonPrimitive)?.content) {
+            "client" -> BetaClientVideoReferenceParam(json)
+            "server" -> BetaHostedVideoReferenceParam(json)
+            else -> null
+        }
+        else -> null
+    }
+}
+
+class BetaResponsesWebSocketInput(json: JsonElement) : UnionValue(json) {
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<BetaInputItem>) : this(encodeValue(value))
+    fun asListOfBetaInputItem(): List<BetaInputItem> = json.jsonArray.map { BetaInputItem(it.jsonObject) }
+    fun asListOfBetaResponsesWebSocketInputItem(): List<BetaResponsesWebSocketInputItem> = json.jsonArray.map { BetaResponsesWebSocketInputItem(it.jsonObject) }
+    companion object {
+        fun fromListOfBetaInputItem(value: List<BetaInputItem>): BetaResponsesWebSocketInput = BetaResponsesWebSocketInput(encodeValue(value))
+        fun fromListOfBetaResponsesWebSocketInputItem(value: List<BetaResponsesWebSocketInputItem>): BetaResponsesWebSocketInput = BetaResponsesWebSocketInput(encodeValue(value))
+    }
+}
+
+class BetaResponsesWebSocketInputItem(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaResponsesWebSocketInputItemOption1) : this(value.json)
+    constructor(value: BetaResponsesWebSocketUserMessage) : this(value.json)
+    constructor(value: BetaResponsesFunctionCallOutputItemParam) : this(value.json)
+    constructor(value: BetaResponsesCustomToolCallOutputItemParam) : this(value.json)
+    constructor(value: BetaVideoInputItemParam) : this(value.json)
+    constructor(value: BetaEasyInputMessage) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "file_search_call" -> BetaFileSearchToolCall(json)
+        "computer_call" -> BetaComputerToolCall(json)
+        "computer_call_output" -> BetaComputerCallOutputItemParam(json)
+        "web_search_call" -> BetaWebSearchToolCall(json)
+        "function_call" -> BetaFunctionToolCall(json)
+        "agent_message" -> BetaAgentMessageItemParam(json)
+        "multi_agent_call" -> BetaMultiAgentCallItemParam(json)
+        "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam(json)
+        "tool_search_call" -> BetaToolSearchCallItemParam(json)
+        "tool_search_output" -> BetaToolSearchOutputItemParam(json)
+        "additional_tools" -> BetaAdditionalToolsItemParam(json)
+        "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
+        "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
+        "compaction" -> BetaCompactionSummaryItemParam(json)
+        "image_generation_call" -> BetaImageGenToolCall(json)
+        "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
+        "shell_call" -> BetaFunctionShellCallItemParam(json)
+        "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
+        "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
+        "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam(json)
+        "mcp_list_tools" -> BetaMCPListTools(json)
+        "mcp_approval_request" -> BetaMCPApprovalRequest(json)
+        "mcp_approval_response" -> BetaMCPApprovalResponse(json)
+        "mcp_call" -> BetaMCPToolCall(json)
+        "custom_tool_call" -> BetaCustomToolCall(json)
+        "compaction_trigger" -> BetaCompactionTriggerItemParam(json)
+        "program" -> BetaProgramItemParam(json)
+        "program_output" -> BetaProgramOutputItemParam(json)
+        "video_metadata_call" -> BetaVideoMetadataCallItemParam(json)
+        "video_read_call" -> BetaVideoReadCallItemParam(json)
+        "video_metadata_call_output" -> BetaVideoMetadataCallOutputItemParam(json)
+        "video_read_call_output" -> BetaVideoReadCallOutputItemParam(json)
+        else -> null
+    }
+}
+
+class BetaResponsesWebSocketInputItemOption1(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaEasyInputMessage) : this(value.json)
+    constructor(value: BetaItem) : this(value.json)
+    constructor(value: BetaCompactionTriggerItemParam) : this(value.json)
+    constructor(value: BetaItemReferenceParam) : this(value.json)
+    constructor(value: BetaProgramItemParam) : this(value.json)
+    constructor(value: BetaProgramOutputItemParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "file_search_call" -> BetaFileSearchToolCall(json)
+        "computer_call" -> BetaComputerToolCall(json)
+        "computer_call_output" -> BetaComputerCallOutputItemParam(json)
+        "web_search_call" -> BetaWebSearchToolCall(json)
+        "function_call" -> BetaFunctionToolCall(json)
+        "function_call_output" -> BetaFunctionCallOutputItemParam(json)
+        "agent_message" -> BetaAgentMessageItemParam(json)
+        "multi_agent_call" -> BetaMultiAgentCallItemParam(json)
+        "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam(json)
+        "tool_search_call" -> BetaToolSearchCallItemParam(json)
+        "tool_search_output" -> BetaToolSearchOutputItemParam(json)
+        "additional_tools" -> BetaAdditionalToolsItemParam(json)
+        "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
+        "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
+        "compaction" -> BetaCompactionSummaryItemParam(json)
+        "image_generation_call" -> BetaImageGenToolCall(json)
+        "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
+        "shell_call" -> BetaFunctionShellCallItemParam(json)
+        "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
+        "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
+        "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam(json)
+        "mcp_list_tools" -> BetaMCPListTools(json)
+        "mcp_approval_request" -> BetaMCPApprovalRequest(json)
+        "mcp_approval_response" -> BetaMCPApprovalResponse(json)
+        "mcp_call" -> BetaMCPToolCall(json)
+        "custom_tool_call_output" -> BetaItemOption32(json)
+        "custom_tool_call" -> BetaCustomToolCall(json)
+        "compaction_trigger" -> BetaCompactionTriggerItemParam(json)
+        "program" -> BetaProgramItemParam(json)
+        "program_output" -> BetaProgramOutputItemParam(json)
+        else -> null
+    }
+}
+
 class BetaResponsesWebSocketStreamEvent(json: JsonObject) : ApiModel(json) {
     constructor(
         streamId: String? = null,
@@ -9296,6 +10803,88 @@ class BetaResponsesWebSocketStreamEvent(json: JsonObject) : ApiModel(json) {
         "stream_id" to streamId
     ))
     val streamId: String? get() = value("stream_id")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponsesWebSocketUserMessage(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String? = null,
+        role: String = "user",
+        content: BetaResponsesWebSocketUserMessageContent,
+        agent: BetaAgentTag? = null,
+        status: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "role" to role,
+        "content" to content,
+        "agent" to agent,
+        "status" to status
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
+    val content: BetaResponsesWebSocketUserMessageContent? get() = value("content")?.let { BetaResponsesWebSocketUserMessageContent(it) }
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+}
+
+class BetaResponsesWebSocketUserMessageContent(json: JsonElement) : UnionValue(json) {
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<BetaResponsesWebSocketUserMessageContentOption2Item>) : this(encodeValue(value))
+    fun asListOfBetaResponsesWebSocketUserMessageContentOption2Item(): List<BetaResponsesWebSocketUserMessageContentOption2Item> = json.jsonArray.map { BetaResponsesWebSocketUserMessageContentOption2Item(it.jsonObject) }
+}
+
+class BetaResponsesWebSocketUserMessageContentOption2Item(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaResponsesUserInputContent) : this(value.json)
+    constructor(value: BetaContentPartBufferReference) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "input_text" -> BetaInputTextContentParam(json)
+        "input_image" -> BetaInputImageContentParamAutoParam(json)
+        "input_file" -> BetaInputFileContentParam(json)
+        "input_audio" -> when {
+            has("file_id") && !has("audio_url") -> BetaInputAudioFileParam(json)
+            !has("file_id") && has("audio_url") -> BetaInputAudioUrlParam(json)
+            else -> null
+        }
+        "input_video_reference" -> when ((value("execution") as? JsonPrimitive)?.content) {
+            "client" -> BetaClientVideoReferenceParam(json)
+            "server" -> BetaHostedVideoReferenceParam(json)
+            else -> null
+        }
+        "content_part_buffer_reference" -> BetaContentPartBufferReference(json)
+        else -> null
+    }
+}
+
+class BetaReturnedInputAudioFormat(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String,
+        sampleRate: Long? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "sample_rate" to sampleRate
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val sampleRate: Long? get() = value("sample_rate")?.let { it.jsonPrimitive.long }
+}
+
+class BetaReturnedInputContent(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaInputTextContent) : this(value.json)
+    constructor(value: BetaInputImageContent) : this(value.json)
+    constructor(value: BetaInputFileContent) : this(value.json)
+    constructor(value: BetaInputAudioContent) : this(value.json)
+    constructor(value: BetaInputVideoReference) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "input_text" -> BetaInputTextContent(json)
+        "input_image" -> BetaInputImageContent(json)
+        "input_file" -> BetaInputFileContent(json)
+        "input_audio" -> BetaInputAudioContent(json)
+        "input_video_reference" -> BetaInputVideoReference(json)
+        else -> null
+    }
 }
 
 class BetaScreenshotParam(json: JsonObject) : ApiModel(json) {
@@ -9331,6 +10920,66 @@ class BetaScrollParam(json: JsonObject) : ApiModel(json) {
     val scrollX: Long? get() = value("scroll_x")?.let { it.jsonPrimitive.long }
     val scrollY: Long? get() = value("scroll_y")?.let { it.jsonPrimitive.long }
     val keys: List<String>? get() = value("keys")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
+class BetaSessionAgentParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        experimental: ExperimentalConfigOverridesParam? = null,
+        model: String? = null,
+        reasoning: ReasoningParam? = null,
+        text: TextParam? = null,
+        serviceTier: String? = null,
+        instructions: String? = null,
+        multiAgent: BetaSessionAgentParamMultiAgent? = null,
+        compaction: CompactionParam? = null,
+        tools: List<AgentToolConfigParam>? = null,
+        defaultEnvironment: AgentEnvironmentParam? = null,
+        id: String? = null,
+        `object`: String? = null,
+        name: String? = null,
+        metadata: JsonObject? = null,
+        createdAt: Long? = null,
+        updatedAt: Long? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "experimental" to experimental,
+        "model" to model,
+        "reasoning" to reasoning,
+        "text" to text,
+        "service_tier" to serviceTier,
+        "instructions" to instructions,
+        "multi_agent" to multiAgent,
+        "compaction" to compaction,
+        "tools" to tools,
+        "default_environment" to defaultEnvironment,
+        "id" to id,
+        "object" to `object`,
+        "name" to name,
+        "metadata" to metadata,
+        "created_at" to createdAt,
+        "updated_at" to updatedAt
+    ))
+    val experimental: ExperimentalConfigOverridesParam? get() = value("experimental")?.let { ExperimentalConfigOverridesParam(it.jsonObject) }
+    val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
+    val reasoning: ReasoningParam? get() = value("reasoning")?.let { ReasoningParam(it.jsonObject) }
+    val text: TextParam? get() = value("text")?.let { TextParam(it.jsonObject) }
+    val serviceTier: String? get() = value("service_tier")?.let { it.jsonPrimitive.content }
+    val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
+    val multiAgent: BetaSessionAgentParamMultiAgent? get() = value("multi_agent")?.let { BetaSessionAgentParamMultiAgent(it.jsonObject) }
+    val compaction: CompactionParam? get() = value("compaction")?.let { CompactionParam(it.jsonObject) }
+    val tools: List<AgentToolConfigParam>? get() = value("tools")?.let { it.jsonArray.map { AgentToolConfigParam(it.jsonObject) } }
+    val defaultEnvironment: AgentEnvironmentParam? get() = value("default_environment")?.let { AgentEnvironmentParam(it.jsonObject) }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val metadata: JsonObject? get() = value("metadata")?.let { it.jsonObject }
+    val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
+    val updatedAt: Long? get() = value("updated_at")?.let { it.jsonPrimitive.long }
+}
+
+class BetaSessionAgentParamMultiAgent(json: JsonObject) : ApiModel(json) {
+    constructor(value: MultiAgentConfigCurrentParam) : this(value.json)
+    constructor(value: MultiAgentConfigResource) : this(value.json)
 }
 
 class BetaShellCallOutputDelta(json: JsonObject) : ApiModel(json) {
@@ -9524,7 +11173,7 @@ class BetaTokenCountsBody(json: JsonObject) : ApiModel(json) {
         accessPrograms: BetaTokenCountAccessProgramsParam? = null,
         input: BetaTokenCountsBodyInput? = null,
         previousResponseId: String? = null,
-        tools: List<BetaTool>? = null,
+        tools: List<BetaResponseContextTool>? = null,
         text: BetaResponseTextParam? = null,
         reasoning: BetaReasoning? = null,
         truncation: String? = null,
@@ -9553,7 +11202,7 @@ class BetaTokenCountsBody(json: JsonObject) : ApiModel(json) {
     val accessPrograms: BetaTokenCountAccessProgramsParam? get() = value("access_programs")?.let { BetaTokenCountAccessProgramsParam(it.jsonObject) }
     val input: BetaTokenCountsBodyInput? get() = value("input")?.let { BetaTokenCountsBodyInput(it) }
     val previousResponseId: String? get() = value("previous_response_id")?.let { it.jsonPrimitive.content }
-    val tools: List<BetaTool>? get() = value("tools")?.let { it.jsonArray.map { BetaTool(it.jsonObject) } }
+    val tools: List<BetaResponseContextTool>? get() = value("tools")?.let { it.jsonArray.map { BetaResponseContextTool(it.jsonObject) } }
     val text: BetaResponseTextParam? get() = value("text")?.let { BetaResponseTextParam(it.jsonObject) }
     val reasoning: BetaReasoning? get() = value("reasoning")?.let { BetaReasoning(it.jsonObject) }
     val truncation: String? get() = value("truncation")?.let { it.jsonPrimitive.content }
@@ -9567,8 +11216,50 @@ class BetaTokenCountsBody(json: JsonObject) : ApiModel(json) {
 class BetaTokenCountsBodyInput(json: JsonElement) : UnionValue(json) {
     constructor(value: String) : this(encodeValue(value))
     fun asString(): String = json.jsonPrimitive.content
-    constructor(value: List<BetaInputItem>) : this(encodeValue(value))
-    fun asListOfBetaInputItem(): List<BetaInputItem> = json.jsonArray.map { BetaInputItem(it.jsonObject) }
+    constructor(value: List<BetaTokenCountsBodyInputOption2Item>) : this(encodeValue(value))
+    fun asListOfBetaTokenCountsBodyInputOption2Item(): List<BetaTokenCountsBodyInputOption2Item> = json.jsonArray.map { BetaTokenCountsBodyInputOption2Item(it.jsonObject) }
+}
+
+class BetaTokenCountsBodyInputOption2Item(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaInputItem) : this(value.json)
+    constructor(value: BetaResponsesFunctionCallOutputItemParam) : this(value.json)
+    constructor(value: BetaResponsesCustomToolCallOutputItemParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "file_search_call" -> BetaFileSearchToolCall(json)
+        "computer_call" -> BetaComputerToolCall(json)
+        "computer_call_output" -> BetaComputerCallOutputItemParam(json)
+        "web_search_call" -> BetaWebSearchToolCall(json)
+        "function_call" -> BetaFunctionToolCall(json)
+        "agent_message" -> BetaAgentMessageItemParam(json)
+        "multi_agent_call" -> BetaMultiAgentCallItemParam(json)
+        "multi_agent_call_output" -> BetaMultiAgentCallOutputItemParam(json)
+        "tool_search_call" -> BetaToolSearchCallItemParam(json)
+        "tool_search_output" -> BetaToolSearchOutputItemParam(json)
+        "additional_tools" -> BetaAdditionalToolsItemParam(json)
+        "configuration_update" -> BetaResponseConfigurationUpdateItemParam(json)
+        "reasoning" -> BetaReasoningItem(json)
+        "reasoning_deadline" -> BetaReasoningDeadlineItemParam(json)
+        "current_time_reminder" -> BetaCurrentTimeReminderItemParam(json)
+        "clock_call" -> BetaClockCallItemParam(json)
+        "clock_call_output" -> BetaClockCallOutputItemParam(json)
+        "compaction" -> BetaCompactionSummaryItemParam(json)
+        "image_generation_call" -> BetaImageGenToolCall(json)
+        "code_interpreter_call" -> BetaCodeInterpreterToolCall(json)
+        "shell_call" -> BetaFunctionShellCallItemParam(json)
+        "shell_call_output" -> BetaFunctionShellCallOutputItemParam(json)
+        "apply_patch_call" -> BetaApplyPatchToolCallItemParam(json)
+        "apply_patch_call_output" -> BetaApplyPatchToolCallOutputItemParam(json)
+        "mcp_list_tools" -> BetaMCPListTools(json)
+        "mcp_approval_request" -> BetaMCPApprovalRequest(json)
+        "mcp_approval_response" -> BetaMCPApprovalResponse(json)
+        "mcp_call" -> BetaMCPToolCall(json)
+        "custom_tool_call" -> BetaCustomToolCall(json)
+        "compaction_trigger" -> BetaCompactionTriggerItemParam(json)
+        "program" -> BetaProgramItemParam(json)
+        "program_output" -> BetaProgramOutputItemParam(json)
+        else -> null
+    }
 }
 
 class BetaTokenCountsResource(json: JsonObject) : ApiModel(json) {
@@ -9592,15 +11283,16 @@ class BetaTool(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaWebSearchTool) : this(value.json)
     constructor(value: BetaMCPTool) : this(value.json)
     constructor(value: BetaCodeInterpreterTool) : this(value.json)
+    constructor(value: BetaClockToolParam) : this(value.json)
     constructor(value: BetaProgrammaticToolCallingParam) : this(value.json)
     constructor(value: BetaImageGenTool) : this(value.json)
-    constructor(value: BetaLocalShellToolParam) : this(value.json)
     constructor(value: BetaFunctionShellToolParam) : this(value.json)
     constructor(value: BetaCustomToolParam) : this(value.json)
     constructor(value: BetaNamespaceToolParam) : this(value.json)
     constructor(value: BetaToolSearchToolParam) : this(value.json)
     constructor(value: BetaWebSearchPreviewTool) : this(value.json)
     constructor(value: BetaApplyPatchToolParam) : this(value.json)
+    constructor(value: BetaResponseVideoReadTool) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "function" -> BetaFunctionTool(json)
@@ -9611,9 +11303,9 @@ class BetaTool(json: JsonObject) : ApiModel(json) {
         "web_search_2025_08_26" -> BetaWebSearchTool(json)
         "mcp" -> BetaMCPTool(json)
         "code_interpreter" -> BetaCodeInterpreterTool(json)
+        "clock" -> BetaClockToolParam(json)
         "programmatic_tool_calling" -> BetaProgrammaticToolCallingParam(json)
         "image_generation" -> BetaImageGenTool(json)
-        "local_shell" -> BetaLocalShellToolParam(json)
         "shell" -> BetaFunctionShellToolParam(json)
         "custom" -> BetaCustomToolParam(json)
         "namespace" -> BetaNamespaceToolParam(json)
@@ -9621,8 +11313,31 @@ class BetaTool(json: JsonObject) : ApiModel(json) {
         "web_search_preview" -> BetaWebSearchPreviewTool(json)
         "web_search_preview_2025_03_11" -> BetaWebSearchPreviewTool(json)
         "apply_patch" -> BetaApplyPatchToolParam(json)
+        "video_read" -> BetaResponseVideoReadTool(json)
         else -> null
     }
+}
+
+class BetaToolAudioContent(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_audio",
+        audioUrl: String? = null,
+        fileId: String? = null,
+        format: BetaReturnedInputAudioFormat? = null,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "audio_url" to audioUrl,
+        "file_id" to fileId,
+        "format" to format,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val audioUrl: String? get() = value("audio_url")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val format: BetaReturnedInputAudioFormat? get() = value("format")?.let { BetaReturnedInputAudioFormat(it.jsonObject) }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointParam(it.jsonObject) }
 }
 
 class BetaToolCallCaller(json: JsonObject) : ApiModel(json) {
@@ -9736,6 +11451,36 @@ class BetaToolChoiceTypes(json: JsonObject) : ApiModel(json) {
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
 }
 
+class BetaToolDefinitionEntryParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        definition: BetaConfigurationToolDefinition,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "definition" to definition
+    ))
+    val definition: BetaConfigurationToolDefinition? get() = value("definition")?.let { BetaConfigurationToolDefinition(it.jsonObject) }
+}
+
+class BetaToolOutputWithAudio(json: JsonObject) : ApiModel(json) {
+    constructor(
+        output: List<JsonElement>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "output" to output
+    ))
+    val output: List<JsonElement>? get() = value("output")?.let { it.jsonArray.map { it } }
+}
+
+class BetaToolReferenceEntryParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        reference: BetaConfigurationToolRef,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "reference" to reference
+    ))
+    val reference: BetaConfigurationToolRef? get() = value("reference")?.let { BetaConfigurationToolRef(it.jsonObject) }
+}
+
 class BetaToolSearchCall(json: JsonObject) : ApiModel(json) {
     constructor(
         agent: BetaAgentTag? = null,
@@ -9802,7 +11547,7 @@ class BetaToolSearchOutput(json: JsonObject) : ApiModel(json) {
         id: String,
         callId: String?,
         execution: String,
-        tools: List<BetaTool>,
+        tools: List<BetaReplayTool>,
         status: String,
         createdBy: String? = null,
         additionalFields: JsonObject? = null
@@ -9821,7 +11566,7 @@ class BetaToolSearchOutput(json: JsonObject) : ApiModel(json) {
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
     val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
-    val tools: List<BetaTool>? get() = value("tools")?.let { it.jsonArray.map { BetaTool(it.jsonObject) } }
+    val tools: List<BetaReplayTool>? get() = value("tools")?.let { it.jsonArray.map { BetaReplayTool(it.jsonObject) } }
     val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
     val createdBy: String? get() = value("created_by")?.let { it.jsonPrimitive.content }
 }
@@ -9928,7 +11673,6 @@ class BetaToolSearchOutputTool(json: JsonObject) : ApiModel(json) {
     constructor(value: BetaCodeInterpreterTool) : this(value.json)
     constructor(value: BetaProgrammaticToolCallingParam) : this(value.json)
     constructor(value: BetaImageGenTool) : this(value.json)
-    constructor(value: BetaLocalShellToolParam) : this(value.json)
     constructor(value: BetaFunctionShellToolParam) : this(value.json)
     constructor(value: BetaCustomToolParam) : this(value.json)
     constructor(value: BetaToolSearchOutputNamespaceToolParam) : this(value.json)
@@ -9947,7 +11691,6 @@ class BetaToolSearchOutputTool(json: JsonObject) : ApiModel(json) {
         "code_interpreter" -> BetaCodeInterpreterTool(json)
         "programmatic_tool_calling" -> BetaProgrammaticToolCallingParam(json)
         "image_generation" -> BetaImageGenTool(json)
-        "local_shell" -> BetaLocalShellToolParam(json)
         "shell" -> BetaFunctionShellToolParam(json)
         "custom" -> BetaCustomToolParam(json)
         "namespace" -> BetaToolSearchOutputNamespaceToolParam(json)
@@ -10100,6 +11843,538 @@ class BetaVectorStoreFileAttributes(json: JsonObject) : ApiModel(json) {
     constructor() : this(JsonObject(emptyMap()))
 }
 
+class BetaVideoAudio(json: JsonObject) : ApiModel(json) {
+    constructor(
+        startSeconds: Double,
+        audioUrl: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "start_seconds" to startSeconds,
+        "audio_url" to audioUrl
+    ))
+    val startSeconds: Double? get() = value("start_seconds")?.let { it.jsonPrimitive.double }
+    val audioUrl: String? get() = value("audio_url")?.let { it.jsonPrimitive.content }
+}
+
+class BetaVideoAudioParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        startSeconds: Double,
+        audioUrl: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "start_seconds" to startSeconds,
+        "audio_url" to audioUrl
+    ))
+    val startSeconds: Double? get() = value("start_seconds")?.let { it.jsonPrimitive.double }
+    val audioUrl: String? get() = value("audio_url")?.let { it.jsonPrimitive.content }
+}
+
+class BetaVideoCrop(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        x: Long,
+        y: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height,
+        "x" to x,
+        "y" to y
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+    val x: Long? get() = value("x")?.let { it.jsonPrimitive.long }
+    val y: Long? get() = value("y")?.let { it.jsonPrimitive.long }
+}
+
+class BetaVideoCropParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        x: Long,
+        y: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height,
+        "x" to x,
+        "y" to y
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+    val x: Long? get() = value("x")?.let { it.jsonPrimitive.long }
+    val y: Long? get() = value("y")?.let { it.jsonPrimitive.long }
+}
+
+class BetaVideoDimensions(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+}
+
+class BetaVideoDimensionsParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+}
+
+class BetaVideoFrame(json: JsonObject) : ApiModel(json) {
+    constructor(
+        timestampSeconds: Double,
+        imageUrl: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "timestamp_seconds" to timestampSeconds,
+        "image_url" to imageUrl
+    ))
+    val timestampSeconds: Double? get() = value("timestamp_seconds")?.let { it.jsonPrimitive.double }
+    val imageUrl: String? get() = value("image_url")?.let { it.jsonPrimitive.content }
+}
+
+class BetaVideoFrameOptions(json: JsonObject) : ApiModel(json) {
+    constructor(
+        fps: Double,
+        size: BetaVideoDimensions? = null,
+        crop: BetaVideoCrop? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "fps" to fps,
+        "size" to size,
+        "crop" to crop
+    ))
+    val fps: Double? get() = value("fps")?.let { it.jsonPrimitive.double }
+    val size: BetaVideoDimensions? get() = value("size")?.let { BetaVideoDimensions(it.jsonObject) }
+    val crop: BetaVideoCrop? get() = value("crop")?.let { BetaVideoCrop(it.jsonObject) }
+}
+
+class BetaVideoFrameOptionsParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        fps: Double,
+        size: BetaVideoDimensionsParam? = null,
+        crop: BetaVideoCropParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "fps" to fps,
+        "size" to size,
+        "crop" to crop
+    ))
+    val fps: Double? get() = value("fps")?.let { it.jsonPrimitive.double }
+    val size: BetaVideoDimensionsParam? get() = value("size")?.let { BetaVideoDimensionsParam(it.jsonObject) }
+    val crop: BetaVideoCropParam? get() = value("crop")?.let { BetaVideoCropParam(it.jsonObject) }
+}
+
+class BetaVideoFrameParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        timestampSeconds: Double,
+        imageUrl: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "timestamp_seconds" to timestampSeconds,
+        "image_url" to imageUrl
+    ))
+    val timestampSeconds: Double? get() = value("timestamp_seconds")?.let { it.jsonPrimitive.double }
+    val imageUrl: String? get() = value("image_url")?.let { it.jsonPrimitive.content }
+}
+
+class BetaVideoInputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaVideoMetadataCallItemParam) : this(value.json)
+    constructor(value: BetaVideoReadCallItemParam) : this(value.json)
+    constructor(value: BetaVideoMetadataCallOutputItemParam) : this(value.json)
+    constructor(value: BetaVideoReadCallOutputItemParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "video_metadata_call" -> BetaVideoMetadataCallItemParam(json)
+        "video_read_call" -> BetaVideoReadCallItemParam(json)
+        "video_metadata_call_output" -> BetaVideoMetadataCallOutputItemParam(json)
+        "video_read_call_output" -> BetaVideoReadCallOutputItemParam(json)
+        else -> null
+    }
+}
+
+class BetaVideoMedia(json: JsonObject) : ApiModel(json) {
+    constructor(
+        frames: List<BetaVideoFrame>? = null,
+        audio: BetaVideoAudio? = null,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "frames" to frames,
+        "audio" to audio,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val frames: List<BetaVideoFrame>? get() = value("frames")?.let { it.jsonArray.map { BetaVideoFrame(it.jsonObject) } }
+    val audio: BetaVideoAudio? get() = value("audio")?.let { BetaVideoAudio(it.jsonObject) }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointConfig? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointConfig(it.jsonObject) }
+}
+
+class BetaVideoMediaParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        frames: List<BetaVideoFrameParam>? = null,
+        audio: BetaVideoAudioParam? = null,
+        promptCacheBreakpoint: BetaPromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "frames" to frames,
+        "audio" to audio,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val frames: List<BetaVideoFrameParam>? get() = value("frames")?.let { it.jsonArray.map { BetaVideoFrameParam(it.jsonObject) } }
+    val audio: BetaVideoAudioParam? get() = value("audio")?.let { BetaVideoAudioParam(it.jsonObject) }
+    val promptCacheBreakpoint: BetaPromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { BetaPromptCacheBreakpointParam(it.jsonObject) }
+}
+
+class BetaVideoMetadata(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        durationSeconds: Double,
+        sourceFps: Double? = null,
+        hasAudio: Boolean,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height,
+        "duration_seconds" to durationSeconds,
+        "source_fps" to sourceFps,
+        "has_audio" to hasAudio
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+    val durationSeconds: Double? get() = value("duration_seconds")?.let { it.jsonPrimitive.double }
+    val sourceFps: Double? get() = value("source_fps")?.let { it.jsonPrimitive.double }
+    val hasAudio: Boolean? get() = value("has_audio")?.let { it.jsonPrimitive.boolean }
+}
+
+class BetaVideoMetadataCall(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "video_metadata_call",
+        id: String,
+        callId: String,
+        execution: String,
+        fileId: String? = null,
+        videoId: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "execution" to execution,
+        "file_id" to fileId,
+        "video_id" to videoId
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+}
+
+class BetaVideoMetadataCallItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTagParam? = null,
+        callId: String,
+        type: String = "video_metadata_call",
+        id: String,
+        execution: String,
+        videoId: String? = null,
+        fileId: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "call_id" to callId,
+        "type" to type,
+        "id" to id,
+        "execution" to execution,
+        "video_id" to videoId,
+        "file_id" to fileId
+    ))
+    val agent: BetaAgentTagParam? get() = value("agent")?.let { BetaAgentTagParam(it.jsonObject) }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+}
+
+class BetaVideoMetadataCallOutput(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "video_metadata_call_output",
+        id: String,
+        callId: String,
+        execution: String,
+        output: BetaVideoMetadataCallOutputOutput,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "execution" to execution,
+        "output" to output
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val output: BetaVideoMetadataCallOutputOutput? get() = value("output")?.let { BetaVideoMetadataCallOutputOutput(it) }
+}
+
+class BetaVideoMetadataCallOutputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTagParam? = null,
+        callId: String,
+        type: String = "video_metadata_call_output",
+        id: String? = null,
+        execution: String? = null,
+        output: BetaVideoMetadataCallOutputItemParamOutput,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "call_id" to callId,
+        "type" to type,
+        "id" to id,
+        "execution" to execution,
+        "output" to output
+    ))
+    val agent: BetaAgentTagParam? get() = value("agent")?.let { BetaAgentTagParam(it.jsonObject) }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val output: BetaVideoMetadataCallOutputItemParamOutput? get() = value("output")?.let { BetaVideoMetadataCallOutputItemParamOutput(it) }
+}
+
+class BetaVideoMetadataCallOutputItemParamOutput(json: JsonElement) : UnionValue(json) {
+    constructor(value: BetaVideoMetadataParam) : this(encodeValue(value))
+    fun asBetaVideoMetadataParam(): BetaVideoMetadataParam = BetaVideoMetadataParam(json.jsonObject)
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+}
+
+class BetaVideoMetadataCallOutputOutput(json: JsonElement) : UnionValue(json) {
+    constructor(value: BetaVideoMetadata) : this(encodeValue(value))
+    fun asBetaVideoMetadata(): BetaVideoMetadata = BetaVideoMetadata(json.jsonObject)
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+}
+
+class BetaVideoMetadataParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        durationSeconds: Double,
+        sourceFps: Double? = null,
+        hasAudio: Boolean,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height,
+        "duration_seconds" to durationSeconds,
+        "source_fps" to sourceFps,
+        "has_audio" to hasAudio
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+    val durationSeconds: Double? get() = value("duration_seconds")?.let { it.jsonPrimitive.double }
+    val sourceFps: Double? get() = value("source_fps")?.let { it.jsonPrimitive.double }
+    val hasAudio: Boolean? get() = value("has_audio")?.let { it.jsonPrimitive.boolean }
+}
+
+class BetaVideoReadCall(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "video_read_call",
+        id: String,
+        callId: String,
+        status: String,
+        execution: String? = null,
+        fileId: String? = null,
+        videoId: String? = null,
+        startSeconds: Double? = null,
+        endSeconds: Double? = null,
+        compression: Double? = null,
+        modalities: List<String>? = null,
+        frames: BetaVideoFrameOptions? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "status" to status,
+        "execution" to execution,
+        "file_id" to fileId,
+        "video_id" to videoId,
+        "start_seconds" to startSeconds,
+        "end_seconds" to endSeconds,
+        "compression" to compression,
+        "modalities" to modalities,
+        "frames" to frames
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val startSeconds: Double? get() = value("start_seconds")?.let { it.jsonPrimitive.double }
+    val endSeconds: Double? get() = value("end_seconds")?.let { it.jsonPrimitive.double }
+    val compression: Double? get() = value("compression")?.let { it.jsonPrimitive.double }
+    val modalities: List<String>? get() = value("modalities")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val frames: BetaVideoFrameOptions? get() = value("frames")?.let { BetaVideoFrameOptions(it.jsonObject) }
+}
+
+class BetaVideoReadCallItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTagParam? = null,
+        callId: String,
+        type: String = "video_read_call",
+        id: String,
+        videoId: String? = null,
+        fileId: String? = null,
+        compression: Double? = null,
+        frames: BetaVideoFrameOptionsParam? = null,
+        status: String = "completed",
+        execution: String,
+        startSeconds: Double,
+        endSeconds: Double,
+        modalities: List<String>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "call_id" to callId,
+        "type" to type,
+        "id" to id,
+        "video_id" to videoId,
+        "file_id" to fileId,
+        "compression" to compression,
+        "frames" to frames,
+        "status" to status,
+        "execution" to execution,
+        "start_seconds" to startSeconds,
+        "end_seconds" to endSeconds,
+        "modalities" to modalities
+    ))
+    val agent: BetaAgentTagParam? get() = value("agent")?.let { BetaAgentTagParam(it.jsonObject) }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val compression: Double? get() = value("compression")?.let { it.jsonPrimitive.double }
+    val frames: BetaVideoFrameOptionsParam? get() = value("frames")?.let { BetaVideoFrameOptionsParam(it.jsonObject) }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val startSeconds: Double? get() = value("start_seconds")?.let { it.jsonPrimitive.double }
+    val endSeconds: Double? get() = value("end_seconds")?.let { it.jsonPrimitive.double }
+    val modalities: List<String>? get() = value("modalities")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
+class BetaVideoReadCallOutput(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTag? = null,
+        type: String = "video_read_call_output",
+        id: String,
+        callId: String,
+        execution: String,
+        status: String,
+        output: BetaVideoReadCallOutputOutput? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "execution" to execution,
+        "status" to status,
+        "output" to output
+    ))
+    val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val output: BetaVideoReadCallOutputOutput? get() = value("output")?.let { BetaVideoReadCallOutputOutput(it) }
+}
+
+class BetaVideoReadCallOutputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        agent: BetaAgentTagParam? = null,
+        callId: String,
+        type: String = "video_read_call_output",
+        id: String? = null,
+        execution: String,
+        status: String = "completed",
+        output: BetaVideoReadCallOutputItemParamOutput,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "agent" to agent,
+        "call_id" to callId,
+        "type" to type,
+        "id" to id,
+        "execution" to execution,
+        "status" to status,
+        "output" to output
+    ))
+    val agent: BetaAgentTagParam? get() = value("agent")?.let { BetaAgentTagParam(it.jsonObject) }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val output: BetaVideoReadCallOutputItemParamOutput? get() = value("output")?.let { BetaVideoReadCallOutputItemParamOutput(it) }
+}
+
+class BetaVideoReadCallOutputItemParamOutput(json: JsonElement) : UnionValue(json) {
+    constructor(value: BetaVideoMediaParam) : this(encodeValue(value))
+    fun asBetaVideoMediaParam(): BetaVideoMediaParam = BetaVideoMediaParam(json.jsonObject)
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+}
+
+class BetaVideoReadCallOutputOutput(json: JsonElement) : UnionValue(json) {
+    constructor(value: BetaVideoMedia) : this(encodeValue(value))
+    fun asBetaVideoMedia(): BetaVideoMedia = BetaVideoMedia(json.jsonObject)
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+}
+
+class BetaVideoReferenceParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaClientVideoReferenceParam) : this(value.json)
+    constructor(value: BetaHostedVideoReferenceParam) : this(value.json)
+    val execution: String? get() = (value("execution") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (execution) {
+        "client" -> BetaClientVideoReferenceParam(json)
+        "server" -> BetaHostedVideoReferenceParam(json)
+        else -> null
+    }
+}
+
 class BetaWaitParam(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "wait",
@@ -10193,6 +12468,53 @@ class BetaWebSearchApproximateLocation(json: JsonObject) : ApiModel(json) {
     val timezone: String? get() = value("timezone")?.let { it.jsonPrimitive.content }
 }
 
+class BetaWebSearchImageResult(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "image_result",
+        imageUrl: String,
+        thumbnailUrl: String?,
+        sourceWebsiteUrl: String,
+        caption: String?,
+        imageWidth: Long? = null,
+        imageHeight: Long? = null,
+        thumbnailWidth: Long? = null,
+        thumbnailHeight: Long? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "image_url" to imageUrl,
+        "thumbnail_url" to (thumbnailUrl ?: JsonNull),
+        "source_website_url" to sourceWebsiteUrl,
+        "caption" to (caption ?: JsonNull),
+        "image_width" to imageWidth,
+        "image_height" to imageHeight,
+        "thumbnail_width" to thumbnailWidth,
+        "thumbnail_height" to thumbnailHeight
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val imageUrl: String? get() = value("image_url")?.let { it.jsonPrimitive.content }
+    val thumbnailUrl: String? get() = value("thumbnail_url")?.let { it.jsonPrimitive.content }
+    val sourceWebsiteUrl: String? get() = value("source_website_url")?.let { it.jsonPrimitive.content }
+    val caption: String? get() = value("caption")?.let { it.jsonPrimitive.content }
+    val imageWidth: Long? get() = value("image_width")?.let { it.jsonPrimitive.long }
+    val imageHeight: Long? get() = value("image_height")?.let { it.jsonPrimitive.long }
+    val thumbnailWidth: Long? get() = value("thumbnail_width")?.let { it.jsonPrimitive.long }
+    val thumbnailHeight: Long? get() = value("thumbnail_height")?.let { it.jsonPrimitive.long }
+}
+
+class BetaWebSearchImageSettingsParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        maxResults: Long? = null,
+        caption: Boolean? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "max_results" to maxResults,
+        "caption" to caption
+    ))
+    val maxResults: Long? get() = value("max_results")?.let { it.jsonPrimitive.long }
+    val caption: Boolean? get() = value("caption")?.let { it.jsonPrimitive.boolean }
+}
+
 class BetaWebSearchPreviewTool(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String,
@@ -10212,6 +12534,36 @@ class BetaWebSearchPreviewTool(json: JsonObject) : ApiModel(json) {
     val searchContentTypes: List<String>? get() = value("search_content_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
 }
 
+class BetaWebSearchResult(json: JsonObject) : ApiModel(json) {
+    constructor(value: BetaWebSearchResultOption1) : this(value.json)
+    constructor(value: BetaWebSearchImageResult) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "text_result" -> BetaWebSearchResultOption1(json)
+        "image_result" -> BetaWebSearchImageResult(json)
+        else -> null
+    }
+}
+
+class BetaWebSearchResultOption1(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "text_result",
+        url: String? = null,
+        title: String? = null,
+        snippet: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "url" to url,
+        "title" to title,
+        "snippet" to snippet
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val url: String? get() = value("url")?.let { it.jsonPrimitive.content }
+    val title: String? get() = value("title")?.let { it.jsonPrimitive.content }
+    val snippet: String? get() = value("snippet")?.let { it.jsonPrimitive.content }
+}
+
 class BetaWebSearchTool(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String,
@@ -10219,19 +12571,25 @@ class BetaWebSearchTool(json: JsonObject) : ApiModel(json) {
         filters: BetaWebSearchToolFilters? = null,
         userLocation: BetaWebSearchApproximateLocation? = null,
         searchContextSize: String? = null,
+        searchContentTypes: List<String>? = null,
+        imageSettings: BetaWebSearchImageSettingsParam? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "type" to type,
         "external_web_access" to externalWebAccess,
         "filters" to filters,
         "user_location" to userLocation,
-        "search_context_size" to searchContextSize
+        "search_context_size" to searchContextSize,
+        "search_content_types" to searchContentTypes,
+        "image_settings" to imageSettings
     ))
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val externalWebAccess: Boolean? get() = value("external_web_access")?.let { it.jsonPrimitive.boolean }
     val filters: BetaWebSearchToolFilters? get() = value("filters")?.let { BetaWebSearchToolFilters(it.jsonObject) }
     val userLocation: BetaWebSearchApproximateLocation? get() = value("user_location")?.let { BetaWebSearchApproximateLocation(it.jsonObject) }
     val searchContextSize: String? get() = value("search_context_size")?.let { it.jsonPrimitive.content }
+    val searchContentTypes: List<String>? get() = value("search_content_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val imageSettings: BetaWebSearchImageSettingsParam? get() = value("image_settings")?.let { BetaWebSearchImageSettingsParam(it.jsonObject) }
 }
 
 class BetaWebSearchToolCall(json: JsonObject) : ApiModel(json) {
@@ -10241,19 +12599,22 @@ class BetaWebSearchToolCall(json: JsonObject) : ApiModel(json) {
         type: String = "web_search_call",
         status: String,
         action: BetaWebSearchToolCallAction? = null,
+        results: List<BetaWebSearchResult>? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "agent" to agent,
         "id" to id,
         "type" to type,
         "status" to status,
-        "action" to action
+        "action" to action,
+        "results" to results
     ))
     val agent: BetaAgentTag? get() = value("agent")?.let { BetaAgentTag(it.jsonObject) }
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
     val action: BetaWebSearchToolCallAction? get() = value("action")?.let { BetaWebSearchToolCallAction(it.jsonObject) }
+    val results: List<BetaWebSearchResult>? get() = value("results")?.let { it.jsonArray.map { BetaWebSearchResult(it.jsonObject) } }
 }
 
 class BetaWebSearchToolCallAction(json: JsonObject) : ApiModel(json) {

@@ -1373,6 +1373,105 @@ class ClientToolCallItem(json: JsonObject) : ApiModel(json) {
     val output: String? get() = value("output")?.let { it.jsonPrimitive.content }
 }
 
+class ClientVideoReferenceParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_video_reference",
+        execution: String = "client",
+        videoId: String,
+        promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "execution" to execution,
+        "video_id" to videoId,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { PromptCacheBreakpointParam(it.jsonObject) }
+}
+
+class ClockCall(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "clock_call",
+        id: String,
+        callId: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+}
+
+class ClockCallItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "clock_call",
+        id: String,
+        callId: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+}
+
+class ClockCallOutput(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "clock_call_output",
+        id: String,
+        callId: String,
+        output: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "output" to output
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val output: String? get() = value("output")?.let { it.jsonPrimitive.content }
+}
+
+class ClockCallOutputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "clock_call_output",
+        id: String,
+        callId: String,
+        output: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "output" to output
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val output: String? get() = value("output")?.let { it.jsonPrimitive.content }
+}
+
+class ClockToolParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "clock",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
 class CloseSubagentCallItemResource(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "close_subagent_call",
@@ -1603,10 +1702,12 @@ class CompactResource(json: JsonObject) : ApiModel(json) {
 class CompactResponseMethodPublicBody(json: JsonObject) : ApiModel(json) {
     constructor(
         model: String?,
-        input: CompactResponseMethodPublicBodyInput? = null,
+        input: InputParam? = null,
         previousResponseId: String? = null,
         instructions: String? = null,
         safetyIdentifier: String? = null,
+        tools: List<Tool>? = null,
+        reasoning: Reasoning? = null,
         image: ImageOptionsParam? = null,
         promptCacheKey: String? = null,
         promptCacheRetention: String? = null,
@@ -1619,6 +1720,8 @@ class CompactResponseMethodPublicBody(json: JsonObject) : ApiModel(json) {
         "previous_response_id" to previousResponseId,
         "instructions" to instructions,
         "safety_identifier" to safetyIdentifier,
+        "tools" to tools,
+        "reasoning" to reasoning,
         "image" to image,
         "prompt_cache_key" to promptCacheKey,
         "prompt_cache_retention" to promptCacheRetention,
@@ -1626,22 +1729,17 @@ class CompactResponseMethodPublicBody(json: JsonObject) : ApiModel(json) {
         "service_tier" to serviceTier
     ))
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
-    val input: CompactResponseMethodPublicBodyInput? get() = value("input")?.let { CompactResponseMethodPublicBodyInput(it) }
+    val input: InputParam? get() = value("input")?.let { InputParam(it) }
     val previousResponseId: String? get() = value("previous_response_id")?.let { it.jsonPrimitive.content }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
     val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
+    val tools: List<Tool>? get() = value("tools")?.let { it.jsonArray.map { Tool(it.jsonObject) } }
+    val reasoning: Reasoning? get() = value("reasoning")?.let { Reasoning(it.jsonObject) }
     val image: ImageOptionsParam? get() = value("image")?.let { ImageOptionsParam(it.jsonObject) }
     val promptCacheKey: String? get() = value("prompt_cache_key")?.let { it.jsonPrimitive.content }
     val promptCacheRetention: String? get() = value("prompt_cache_retention")?.let { it.jsonPrimitive.content }
     val promptCacheOptions: PromptCacheOptionsParam? get() = value("prompt_cache_options")?.let { PromptCacheOptionsParam(it.jsonObject) }
     val serviceTier: String? get() = value("service_tier")?.let { it.jsonPrimitive.content }
-}
-
-class CompactResponseMethodPublicBodyInput(json: JsonElement) : UnionValue(json) {
-    constructor(value: String) : this(encodeValue(value))
-    fun asString(): String = json.jsonPrimitive.content
-    constructor(value: List<InputItem>) : this(encodeValue(value))
-    fun asListOfInputItem(): List<InputItem> = json.jsonArray.map { InputItem(it.jsonObject) }
 }
 
 class CompactionBody(json: JsonObject) : ApiModel(json) {
@@ -2286,6 +2384,89 @@ class ComputerUsePreviewTool(json: JsonObject) : ApiModel(json) {
     val displayHeight: Long? get() = value("display_height")?.let { it.jsonPrimitive.long }
 }
 
+class ConfigurationToolDefinition(json: JsonObject) : ApiModel(json) {
+    constructor(value: FunctionToolParam) : this(value.json)
+    constructor(value: FileSearchTool) : this(value.json)
+    constructor(value: ComputerTool) : this(value.json)
+    constructor(value: ComputerUsePreviewTool) : this(value.json)
+    constructor(value: WebSearchTool) : this(value.json)
+    constructor(value: MCPTool) : this(value.json)
+    constructor(value: CodeInterpreterTool) : this(value.json)
+    constructor(value: ClockToolParam) : this(value.json)
+    constructor(value: ProgrammaticToolCallingParam) : this(value.json)
+    constructor(value: ImageGenTool) : this(value.json)
+    constructor(value: FunctionShellToolParam) : this(value.json)
+    constructor(value: CustomToolParam) : this(value.json)
+    constructor(value: NamespaceToolParam) : this(value.json)
+    constructor(value: ToolSearchToolParam) : this(value.json)
+    constructor(value: WebSearchPreviewTool) : this(value.json)
+    constructor(value: ApplyPatchToolParam) : this(value.json)
+    constructor(value: ResponseVideoReadTool) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "function" -> FunctionToolParam(json)
+        "file_search" -> FileSearchTool(json)
+        "computer" -> ComputerTool(json)
+        "computer_use_preview" -> ComputerUsePreviewTool(json)
+        "web_search" -> WebSearchTool(json)
+        "web_search_2025_08_26" -> WebSearchTool(json)
+        "mcp" -> MCPTool(json)
+        "code_interpreter" -> CodeInterpreterTool(json)
+        "clock" -> ClockToolParam(json)
+        "programmatic_tool_calling" -> ProgrammaticToolCallingParam(json)
+        "image_generation" -> ImageGenTool(json)
+        "shell" -> FunctionShellToolParam(json)
+        "custom" -> CustomToolParam(json)
+        "namespace" -> NamespaceToolParam(json)
+        "tool_search" -> ToolSearchToolParam(json)
+        "web_search_preview" -> WebSearchPreviewTool(json)
+        "web_search_preview_2025_03_11" -> WebSearchPreviewTool(json)
+        "apply_patch" -> ApplyPatchToolParam(json)
+        "video_read" -> ResponseVideoReadTool(json)
+        else -> null
+    }
+}
+
+class ConfigurationToolEntry(json: JsonObject) : ApiModel(json) {
+    constructor(value: ToolDefinitionEntryParam) : this(value.json)
+    constructor(value: ToolReferenceEntryParam) : this(value.json)
+}
+
+class ConfigurationToolRef(json: JsonObject) : ApiModel(json) {
+    constructor(value: FunctionToolRefParam) : this(value.json)
+    constructor(value: CustomToolRefParam) : this(value.json)
+    constructor(value: NamespaceToolRefParam) : this(value.json)
+    constructor(value: McpToolRefParam) : this(value.json)
+    constructor(value: HostedToolRefParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "function" -> FunctionToolRefParam(json)
+        "custom" -> CustomToolRefParam(json)
+        "namespace" -> NamespaceToolRefParam(json)
+        "mcp" -> McpToolRefParam(json)
+        "code_interpreter" -> HostedToolRefParam(json)
+        "programmatic_tool_calling" -> HostedToolRefParam(json)
+        "clock" -> HostedToolRefParam(json)
+        "tool_search" -> HostedToolRefParam(json)
+        "file_search" -> HostedToolRefParam(json)
+        "web_search" -> HostedToolRefParam(json)
+        "web_search_preview" -> HostedToolRefParam(json)
+        "web_search_preview_2025_03_11" -> HostedToolRefParam(json)
+        "web_search_2025_08_26" -> HostedToolRefParam(json)
+        "image_generation" -> HostedToolRefParam(json)
+        "computer" -> HostedToolRefParam(json)
+        "computer_use_preview" -> HostedToolRefParam(json)
+        "shell" -> HostedToolRefParam(json)
+        "apply_patch" -> HostedToolRefParam(json)
+        else -> null
+    }
+}
+
+class ConfigurationToolUpdate(json: JsonObject) : ApiModel(json) {
+    constructor(value: ReplaceToolUpdateParam) : this(value.json)
+    constructor(value: IncrementalToolUpdateParam) : this(value.json)
+}
+
 class ContainerAutoParam(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "container_auto",
@@ -2581,18 +2762,46 @@ class ContainerResourceNetworkPolicy(json: JsonObject) : ApiModel(json) {
 }
 
 class Content(json: JsonObject) : ApiModel(json) {
-    constructor(value: InputContent) : this(value.json)
+    constructor(value: ReturnedInputContent) : this(value.json)
     constructor(value: OutputContent) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "input_text" -> InputTextContent(json)
         "input_image" -> InputImageContent(json)
         "input_file" -> InputFileContent(json)
+        "input_audio" -> InputAudioContent(json)
+        "input_video_reference" -> InputVideoReference(json)
         "output_text" -> OutputTextContent(json)
         "refusal" -> RefusalContent(json)
         "reasoning_text" -> ReasoningTextContent(json)
         else -> null
     }
+}
+
+class ContentPartBufferAudio(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_audio",
+        format: InputAudioFormat,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "format" to format
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val format: InputAudioFormat? get() = value("format")?.let { InputAudioFormat(it.jsonObject) }
+}
+
+class ContentPartBufferReference(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "content_part_buffer_reference",
+        bufferId: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "buffer_id" to bufferId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val bufferId: String? get() = value("buffer_id")?.let { it.jsonPrimitive.content }
 }
 
 class ContextManagementParam(json: JsonObject) : ApiModel(json) {
@@ -2606,6 +2815,98 @@ class ContextManagementParam(json: JsonObject) : ApiModel(json) {
     ))
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val compactThreshold: Long? get() = value("compact_threshold")?.let { it.jsonPrimitive.long }
+}
+
+class ConversationInputItem(json: JsonObject) : ApiModel(json) {
+    constructor(value: EasyInputMessage) : this(value.json)
+    constructor(value: InputMessage) : this(value.json)
+    constructor(value: OutputMessage) : this(value.json)
+    constructor(value: FileSearchToolCall) : this(value.json)
+    constructor(value: ComputerToolCall) : this(value.json)
+    constructor(value: ComputerCallOutputItemParam) : this(value.json)
+    constructor(value: WebSearchToolCall) : this(value.json)
+    constructor(value: FunctionToolCall) : this(value.json)
+    constructor(value: FunctionCallOutputItemParam) : this(value.json)
+    constructor(value: ToolSearchCallItemParam) : this(value.json)
+    constructor(value: ToolSearchOutputItemParam) : this(value.json)
+    constructor(value: AdditionalToolsItemParam) : this(value.json)
+    constructor(value: ReasoningItem) : this(value.json)
+    constructor(value: CompactionSummaryItemParam) : this(value.json)
+    constructor(value: ImageGenToolCall) : this(value.json)
+    constructor(value: CodeInterpreterToolCall) : this(value.json)
+    constructor(value: FunctionShellCallItemParam) : this(value.json)
+    constructor(value: FunctionShellCallOutputItemParam) : this(value.json)
+    constructor(value: ApplyPatchToolCallItemParam) : this(value.json)
+    constructor(value: ApplyPatchToolCallOutputItemParam) : this(value.json)
+    constructor(value: MCPListTools) : this(value.json)
+    constructor(value: MCPApprovalRequest) : this(value.json)
+    constructor(value: MCPApprovalResponse) : this(value.json)
+    constructor(value: MCPToolCall) : this(value.json)
+    constructor(value: ConversationInputItemOption25) : this(value.json)
+    constructor(value: CustomToolCall) : this(value.json)
+    constructor(value: CompactionTriggerItemParam) : this(value.json)
+    constructor(value: ItemReferenceParam) : this(value.json)
+    constructor(value: ProgramItemParam) : this(value.json)
+    constructor(value: ProgramOutputItemParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "file_search_call" -> FileSearchToolCall(json)
+        "computer_call" -> ComputerToolCall(json)
+        "computer_call_output" -> ComputerCallOutputItemParam(json)
+        "web_search_call" -> WebSearchToolCall(json)
+        "function_call" -> FunctionToolCall(json)
+        "function_call_output" -> FunctionCallOutputItemParam(json)
+        "tool_search_call" -> ToolSearchCallItemParam(json)
+        "tool_search_output" -> ToolSearchOutputItemParam(json)
+        "additional_tools" -> AdditionalToolsItemParam(json)
+        "reasoning" -> ReasoningItem(json)
+        "compaction" -> CompactionSummaryItemParam(json)
+        "image_generation_call" -> ImageGenToolCall(json)
+        "code_interpreter_call" -> CodeInterpreterToolCall(json)
+        "shell_call" -> FunctionShellCallItemParam(json)
+        "shell_call_output" -> FunctionShellCallOutputItemParam(json)
+        "apply_patch_call" -> ApplyPatchToolCallItemParam(json)
+        "apply_patch_call_output" -> ApplyPatchToolCallOutputItemParam(json)
+        "mcp_list_tools" -> MCPListTools(json)
+        "mcp_approval_request" -> MCPApprovalRequest(json)
+        "mcp_approval_response" -> MCPApprovalResponse(json)
+        "mcp_call" -> MCPToolCall(json)
+        "custom_tool_call_output" -> ConversationInputItemOption25(json)
+        "custom_tool_call" -> CustomToolCall(json)
+        "compaction_trigger" -> CompactionTriggerItemParam(json)
+        "program" -> ProgramItemParam(json)
+        "program_output" -> ProgramOutputItemParam(json)
+        else -> null
+    }
+}
+
+class ConversationInputItemOption25(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "custom_tool_call_output",
+        id: String? = null,
+        callId: String,
+        caller: ToolCallCallerParam? = null,
+        output: ConversationInputItemOption25Output,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "caller" to caller,
+        "output" to output
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val caller: ToolCallCallerParam? get() = value("caller")?.let { ToolCallCallerParam(it.jsonObject) }
+    val output: ConversationInputItemOption25Output? get() = value("output")?.let { ConversationInputItemOption25Output(it) }
+}
+
+class ConversationInputItemOption25Output(json: JsonElement) : UnionValue(json) {
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<FunctionAndCustomToolCallOutput>) : this(encodeValue(value))
+    fun asListOfFunctionAndCustomToolCallOutput(): List<FunctionAndCustomToolCallOutput> = json.jsonArray.map { FunctionAndCustomToolCallOutput(it.jsonObject) }
 }
 
 class ConversationItem(json: JsonObject) : ApiModel(json) {
@@ -2626,8 +2927,6 @@ class ConversationItem(json: JsonObject) : ApiModel(json) {
     constructor(value: ProgramOutput) : this(value.json)
     constructor(value: CompactionBody) : this(value.json)
     constructor(value: CodeInterpreterToolCall) : this(value.json)
-    constructor(value: LocalShellToolCall) : this(value.json)
-    constructor(value: LocalShellToolCallOutput) : this(value.json)
     constructor(value: FunctionShellCall) : this(value.json)
     constructor(value: FunctionShellCallOutput) : this(value.json)
     constructor(value: ApplyPatchToolCall) : this(value.json)
@@ -2657,8 +2956,6 @@ class ConversationItem(json: JsonObject) : ApiModel(json) {
         "program_output" -> ProgramOutput(json)
         "compaction" -> CompactionBody(json)
         "code_interpreter_call" -> CodeInterpreterToolCall(json)
-        "local_shell_call" -> LocalShellToolCall(json)
-        "local_shell_call_output" -> LocalShellToolCallOutput(json)
         "shell_call" -> FunctionShellCall(json)
         "shell_call_output" -> FunctionShellCallOutput(json)
         "apply_patch_call" -> ApplyPatchToolCall(json)
@@ -2806,6 +3103,7 @@ class CreateAgentEnvironmentParams(json: JsonObject) : ApiModel(json) {
 
 class CreateAgentParams(json: JsonObject) : ApiModel(json) {
     constructor(
+        defaultEnvironment: AgentEnvironmentParam? = null,
         experimental: ExperimentalConfigParam? = null,
         metadata: JsonObject? = null,
         name: String? = null,
@@ -2819,6 +3117,7 @@ class CreateAgentParams(json: JsonObject) : ApiModel(json) {
         compaction: CompactionParam? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
+        "default_environment" to defaultEnvironment,
         "experimental" to experimental,
         "metadata" to metadata,
         "name" to name,
@@ -2831,6 +3130,7 @@ class CreateAgentParams(json: JsonObject) : ApiModel(json) {
         "multi_agent" to multiAgent,
         "compaction" to compaction
     ))
+    val defaultEnvironment: AgentEnvironmentParam? get() = value("default_environment")?.let { AgentEnvironmentParam(it.jsonObject) }
     val experimental: ExperimentalConfigParam? get() = value("experimental")?.let { ExperimentalConfigParam(it.jsonObject) }
     val metadata: JsonObject? get() = value("metadata")?.let { it.jsonObject }
     val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
@@ -2846,11 +3146,13 @@ class CreateAgentParams(json: JsonObject) : ApiModel(json) {
 
 class CreateAgentSessionParams(json: JsonObject) : ApiModel(json) {
     constructor(
-        environment: EnvironmentParam,
+        environment: EnvironmentParam? = null,
+        events: List<SessionInputParam>? = null,
+        expiresAfter: SessionExpirationParam? = null,
         review: String? = null,
         spendControl: SessionBudgetControlParams? = null,
         metadata: JsonObject? = null,
-        agent: SessionAgentConfigParam? = null,
+        agent: BetaSessionAgentParam? = null,
         agentId: String? = null,
         vaultIds: List<String>? = null,
         input: CreateSessionInputParam? = null,
@@ -2861,6 +3163,8 @@ class CreateAgentSessionParams(json: JsonObject) : ApiModel(json) {
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "environment" to environment,
+        "events" to events,
+        "expires_after" to expiresAfter,
         "review" to review,
         "spend_control" to spendControl,
         "metadata" to metadata,
@@ -2874,10 +3178,12 @@ class CreateAgentSessionParams(json: JsonObject) : ApiModel(json) {
         "stream_options" to streamOptions
     ))
     val environment: EnvironmentParam? get() = value("environment")?.let { EnvironmentParam(it.jsonObject) }
+    val events: List<SessionInputParam>? get() = value("events")?.let { it.jsonArray.map { SessionInputParam(it.jsonObject) } }
+    val expiresAfter: SessionExpirationParam? get() = value("expires_after")?.let { SessionExpirationParam(it.jsonObject) }
     val review: String? get() = value("review")?.let { it.jsonPrimitive.content }
     val spendControl: SessionBudgetControlParams? get() = value("spend_control")?.let { SessionBudgetControlParams(it.jsonObject) }
     val metadata: JsonObject? get() = value("metadata")?.let { it.jsonObject }
-    val agent: SessionAgentConfigParam? get() = value("agent")?.let { SessionAgentConfigParam(it.jsonObject) }
+    val agent: BetaSessionAgentParam? get() = value("agent")?.let { BetaSessionAgentParam(it.jsonObject) }
     val agentId: String? get() = value("agent_id")?.let { it.jsonPrimitive.content }
     val vaultIds: List<String>? get() = value("vault_ids")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
     val input: CreateSessionInputParam? get() = value("input")?.let { CreateSessionInputParam(it) }
@@ -3547,6 +3853,7 @@ class CreateCompletionRequest(json: JsonObject) : ApiModel(json) {
 class CreateCompletionRequestPrompt(json: JsonElement) : UnionValue(json) {
     constructor(value: String) : this(encodeValue(value))
     fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<String>) : this(encodeValue(value))
     fun asListOfString(): List<String> = json.jsonArray.map { it.jsonPrimitive.content }
     fun asListOfLong(): List<Long> = json.jsonArray.map { it.jsonPrimitive.long }
     fun asListOfListOfLong(): List<List<Long>> = json.jsonArray.map { it.jsonArray.map { it.jsonPrimitive.long } }
@@ -3710,7 +4017,7 @@ class CreateConversationBody(json: JsonObject) : ApiModel(json) {
     constructor(
         metadata: Metadata? = null,
         safetyIdentifier: String? = null,
-        items: List<InputItem>? = null,
+        items: List<ConversationInputItem>? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "metadata" to metadata,
@@ -3719,17 +4026,17 @@ class CreateConversationBody(json: JsonObject) : ApiModel(json) {
     ))
     val metadata: Metadata? get() = value("metadata")?.let { Metadata(it.jsonObject) }
     val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
-    val items: List<InputItem>? get() = value("items")?.let { it.jsonArray.map { InputItem(it.jsonObject) } }
+    val items: List<ConversationInputItem>? get() = value("items")?.let { it.jsonArray.map { ConversationInputItem(it.jsonObject) } }
 }
 
 class CreateConversationItemsBody(json: JsonObject) : ApiModel(json) {
     constructor(
-        items: List<InputItem>,
+        items: List<ConversationInputItem>,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "items" to items
     ))
-    val items: List<InputItem>? get() = value("items")?.let { it.jsonArray.map { InputItem(it.jsonObject) } }
+    val items: List<ConversationInputItem>? get() = value("items")?.let { it.jsonArray.map { ConversationInputItem(it.jsonObject) } }
 }
 
 class CreateConversationItemsQuery(json: JsonObject) : ApiModel(json) {
@@ -3767,6 +4074,7 @@ class CreateEmbeddingRequest(json: JsonObject) : ApiModel(json) {
 class CreateEmbeddingRequestInput(json: JsonElement) : UnionValue(json) {
     constructor(value: String) : this(encodeValue(value))
     fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<String>) : this(encodeValue(value))
     fun asListOfString(): List<String> = json.jsonArray.map { it.jsonPrimitive.content }
     fun asListOfLong(): List<Long> = json.jsonArray.map { it.jsonPrimitive.long }
     fun asListOfListOfLong(): List<List<Long>> = json.jsonArray.map { it.jsonArray.map { it.jsonPrimitive.long } }
@@ -4556,6 +4864,7 @@ class CreateImageEditRequest(json: JsonObject) : ApiModel(json) {
         complexity: String? = null,
         image: CreateImageEditRequestImage,
         prompt: String,
+        encryptedEditState: String? = null,
         mask: String? = null,
         markup: String? = null,
         moderation: String? = null,
@@ -4580,6 +4889,7 @@ class CreateImageEditRequest(json: JsonObject) : ApiModel(json) {
         "complexity" to complexity,
         "image" to image,
         "prompt" to prompt,
+        "encrypted_edit_state" to encryptedEditState,
         "mask" to mask,
         "markup" to markup,
         "moderation" to moderation,
@@ -4603,6 +4913,7 @@ class CreateImageEditRequest(json: JsonObject) : ApiModel(json) {
     val complexity: String? get() = value("complexity")?.let { it.jsonPrimitive.content }
     val image: CreateImageEditRequestImage? get() = value("image")?.let { CreateImageEditRequestImage(it) }
     val prompt: String? get() = value("prompt")?.let { it.jsonPrimitive.content }
+    val encryptedEditState: String? get() = value("encrypted_edit_state")?.let { it.jsonPrimitive.content }
     val mask: String? get() = value("mask")?.let { it.jsonPrimitive.content }
     val markup: String? get() = value("markup")?.let { it.jsonPrimitive.content }
     val moderation: String? get() = value("moderation")?.let { it.jsonPrimitive.content }
@@ -4902,6 +5213,7 @@ class CreateModerationRequest(json: JsonObject) : ApiModel(json) {
 class CreateModerationRequestInput(json: JsonElement) : UnionValue(json) {
     constructor(value: String) : this(encodeValue(value))
     fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<String>) : this(encodeValue(value))
     fun asListOfString(): List<String> = json.jsonArray.map { it.jsonPrimitive.content }
     fun asListOfCreateModerationRequestInputOption3Item(): List<CreateModerationRequestInputOption3Item> = json.jsonArray.map { CreateModerationRequestInputOption3Item(it.jsonObject) }
     companion object {
@@ -5266,6 +5578,7 @@ class CreateResponse(json: JsonObject) : ApiModel(json) {
         tools: List<Tool>? = null,
         toolChoice: ToolChoiceParam? = null,
         prompt: Prompt? = null,
+        backgroundOptions: BackgroundOptionsParam? = null,
         accessPrograms: AccessProgramsParam? = null,
         storageRouting: StorageRoutingParam? = null,
         image: ImageOptionsParam? = null,
@@ -5273,13 +5586,123 @@ class CreateResponse(json: JsonObject) : ApiModel(json) {
         serviceTier: String? = null,
         truncation: String? = null,
         reasoning: Reasoning? = null,
-        input: InputParam? = null,
         include: List<String>? = null,
         parallelToolCalls: Boolean? = null,
         store: Boolean? = null,
         instructions: String? = null,
         moderation: ModerationParam? = null,
+        stream: Boolean? = null,
+        streamOptions: ResponseStreamOptions? = null,
+        conversation: ConversationParam? = null,
+        contextManagement: List<ContextManagementParam>? = null,
+        maxOutputTokens: Long? = null,
+        input: InputParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "metadata" to metadata,
+        "top_logprobs" to topLogprobs,
+        "temperature" to temperature,
+        "top_p" to topP,
+        "user" to user,
+        "safety_identifier" to safetyIdentifier,
+        "prompt_cache_key" to promptCacheKey,
+        "prompt_cache_retention" to promptCacheRetention,
+        "previous_response_id" to previousResponseId,
+        "model" to model,
+        "background" to background,
+        "max_tool_calls" to maxToolCalls,
+        "text" to text,
+        "tools" to tools,
+        "tool_choice" to toolChoice,
+        "prompt" to prompt,
+        "background_options" to backgroundOptions,
+        "access_programs" to accessPrograms,
+        "storage_routing" to storageRouting,
+        "image" to image,
+        "prompt_cache_options" to promptCacheOptions,
+        "service_tier" to serviceTier,
+        "truncation" to truncation,
+        "reasoning" to reasoning,
+        "include" to include,
+        "parallel_tool_calls" to parallelToolCalls,
+        "store" to store,
+        "instructions" to instructions,
+        "moderation" to moderation,
+        "stream" to stream,
+        "stream_options" to streamOptions,
+        "conversation" to conversation,
+        "context_management" to contextManagement,
+        "max_output_tokens" to maxOutputTokens,
+        "input" to input
+    ))
+    val metadata: Metadata? get() = value("metadata")?.let { Metadata(it.jsonObject) }
+    val topLogprobs: Long? get() = value("top_logprobs")?.let { it.jsonPrimitive.long }
+    val temperature: Double? get() = value("temperature")?.let { it.jsonPrimitive.double }
+    val topP: Double? get() = value("top_p")?.let { it.jsonPrimitive.double }
+    val user: String? get() = value("user")?.let { it.jsonPrimitive.content }
+    val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
+    val promptCacheKey: String? get() = value("prompt_cache_key")?.let { it.jsonPrimitive.content }
+    val promptCacheRetention: String? get() = value("prompt_cache_retention")?.let { it.jsonPrimitive.content }
+    val previousResponseId: String? get() = value("previous_response_id")?.let { it.jsonPrimitive.content }
+    val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
+    val background: Boolean? get() = value("background")?.let { it.jsonPrimitive.boolean }
+    val maxToolCalls: Long? get() = value("max_tool_calls")?.let { it.jsonPrimitive.long }
+    val text: ResponseTextParam? get() = value("text")?.let { ResponseTextParam(it.jsonObject) }
+    val tools: List<Tool>? get() = value("tools")?.let { it.jsonArray.map { Tool(it.jsonObject) } }
+    val toolChoice: ToolChoiceParam? get() = value("tool_choice")?.let { ToolChoiceParam(it) }
+    val prompt: Prompt? get() = value("prompt")?.let { Prompt(it.jsonObject) }
+    val backgroundOptions: BackgroundOptionsParam? get() = value("background_options")?.let { BackgroundOptionsParam(it.jsonObject) }
+    val accessPrograms: AccessProgramsParam? get() = value("access_programs")?.let { AccessProgramsParam(it.jsonObject) }
+    val storageRouting: StorageRoutingParam? get() = value("storage_routing")?.let { StorageRoutingParam(it.jsonObject) }
+    val image: ImageOptionsParam? get() = value("image")?.let { ImageOptionsParam(it.jsonObject) }
+    val promptCacheOptions: ResponsePromptCacheOptionsParam? get() = value("prompt_cache_options")?.let { ResponsePromptCacheOptionsParam(it.jsonObject) }
+    val serviceTier: String? get() = value("service_tier")?.let { it.jsonPrimitive.content }
+    val truncation: String? get() = value("truncation")?.let { it.jsonPrimitive.content }
+    val reasoning: Reasoning? get() = value("reasoning")?.let { Reasoning(it.jsonObject) }
+    val include: List<String>? get() = value("include")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val parallelToolCalls: Boolean? get() = value("parallel_tool_calls")?.let { it.jsonPrimitive.boolean }
+    val store: Boolean? get() = value("store")?.let { it.jsonPrimitive.boolean }
+    val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
+    val moderation: ModerationParam? get() = value("moderation")?.let { ModerationParam(it.jsonObject) }
+    val stream: Boolean? get() = value("stream")?.let { it.jsonPrimitive.boolean }
+    val streamOptions: ResponseStreamOptions? get() = value("stream_options")?.let { ResponseStreamOptions(it.jsonObject) }
+    val conversation: ConversationParam? get() = value("conversation")?.let { ConversationParam(it) }
+    val contextManagement: List<ContextManagementParam>? get() = value("context_management")?.let { it.jsonArray.map { ContextManagementParam(it.jsonObject) } }
+    val maxOutputTokens: Long? get() = value("max_output_tokens")?.let { it.jsonPrimitive.long }
+    val input: InputParam? get() = value("input")?.let { InputParam(it) }
+}
+
+class CreateResponseProperties(json: JsonObject) : ApiModel(json) {
+    constructor(
+        metadata: Metadata? = null,
+        topLogprobs: Long? = null,
+        temperature: Double? = null,
+        topP: Double? = null,
+        user: String? = null,
+        safetyIdentifier: String? = null,
+        promptCacheKey: String? = null,
+        promptCacheRetention: String? = null,
+        previousResponseId: String? = null,
+        model: String? = null,
+        background: Boolean? = null,
+        maxToolCalls: Long? = null,
+        text: ResponseTextParam? = null,
+        tools: List<Tool>? = null,
+        toolChoice: ToolChoiceParam? = null,
+        prompt: Prompt? = null,
         backgroundOptions: BackgroundOptionsParam? = null,
+        accessPrograms: AccessProgramsParam? = null,
+        storageRouting: StorageRoutingParam? = null,
+        image: ImageOptionsParam? = null,
+        promptCacheOptions: ResponsePromptCacheOptionsParam? = null,
+        serviceTier: String? = null,
+        truncation: String? = null,
+        reasoning: Reasoning? = null,
+        include: List<String>? = null,
+        parallelToolCalls: Boolean? = null,
+        store: Boolean? = null,
+        instructions: String? = null,
+        moderation: ModerationParam? = null,
         stream: Boolean? = null,
         streamOptions: ResponseStreamOptions? = null,
         conversation: ConversationParam? = null,
@@ -5303,6 +5726,7 @@ class CreateResponse(json: JsonObject) : ApiModel(json) {
         "tools" to tools,
         "tool_choice" to toolChoice,
         "prompt" to prompt,
+        "background_options" to backgroundOptions,
         "access_programs" to accessPrograms,
         "storage_routing" to storageRouting,
         "image" to image,
@@ -5310,13 +5734,11 @@ class CreateResponse(json: JsonObject) : ApiModel(json) {
         "service_tier" to serviceTier,
         "truncation" to truncation,
         "reasoning" to reasoning,
-        "input" to input,
         "include" to include,
         "parallel_tool_calls" to parallelToolCalls,
         "store" to store,
         "instructions" to instructions,
         "moderation" to moderation,
-        "background_options" to backgroundOptions,
         "stream" to stream,
         "stream_options" to streamOptions,
         "conversation" to conversation,
@@ -5339,6 +5761,7 @@ class CreateResponse(json: JsonObject) : ApiModel(json) {
     val tools: List<Tool>? get() = value("tools")?.let { it.jsonArray.map { Tool(it.jsonObject) } }
     val toolChoice: ToolChoiceParam? get() = value("tool_choice")?.let { ToolChoiceParam(it) }
     val prompt: Prompt? get() = value("prompt")?.let { Prompt(it.jsonObject) }
+    val backgroundOptions: BackgroundOptionsParam? get() = value("background_options")?.let { BackgroundOptionsParam(it.jsonObject) }
     val accessPrograms: AccessProgramsParam? get() = value("access_programs")?.let { AccessProgramsParam(it.jsonObject) }
     val storageRouting: StorageRoutingParam? get() = value("storage_routing")?.let { StorageRoutingParam(it.jsonObject) }
     val image: ImageOptionsParam? get() = value("image")?.let { ImageOptionsParam(it.jsonObject) }
@@ -5346,13 +5769,11 @@ class CreateResponse(json: JsonObject) : ApiModel(json) {
     val serviceTier: String? get() = value("service_tier")?.let { it.jsonPrimitive.content }
     val truncation: String? get() = value("truncation")?.let { it.jsonPrimitive.content }
     val reasoning: Reasoning? get() = value("reasoning")?.let { Reasoning(it.jsonObject) }
-    val input: InputParam? get() = value("input")?.let { InputParam(it) }
     val include: List<String>? get() = value("include")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
     val parallelToolCalls: Boolean? get() = value("parallel_tool_calls")?.let { it.jsonPrimitive.boolean }
     val store: Boolean? get() = value("store")?.let { it.jsonPrimitive.boolean }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
     val moderation: ModerationParam? get() = value("moderation")?.let { ModerationParam(it.jsonObject) }
-    val backgroundOptions: BackgroundOptionsParam? get() = value("background_options")?.let { BackgroundOptionsParam(it.jsonObject) }
     val stream: Boolean? get() = value("stream")?.let { it.jsonPrimitive.boolean }
     val streamOptions: ResponseStreamOptions? get() = value("stream_options")?.let { ResponseStreamOptions(it.jsonObject) }
     val conversation: ConversationParam? get() = value("conversation")?.let { ConversationParam(it) }
@@ -5474,8 +5895,26 @@ class CreateSessionEventsParams(json: JsonObject) : ApiModel(json) {
 class CreateSessionInputParam(json: JsonElement) : UnionValue(json) {
     constructor(value: String) : this(encodeValue(value))
     fun asString(): String = json.jsonPrimitive.content
-    constructor(value: List<InputMessageParam>) : this(encodeValue(value))
-    fun asListOfInputMessageParam(): List<InputMessageParam> = json.jsonArray.map { InputMessageParam(it.jsonObject) }
+    constructor(value: List<CreateSessionItemParam>) : this(encodeValue(value))
+    fun asListOfCreateSessionItemParam(): List<CreateSessionItemParam> = json.jsonArray.map { CreateSessionItemParam(it.jsonObject) }
+}
+
+class CreateSessionItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: SessionMessageParam) : this(value.json)
+    constructor(value: SessionFunctionParamFunctionCall) : this(value.json)
+    constructor(value: SessionFunctionParamFunctionCallOutput) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "message" -> when ((value("role") as? JsonPrimitive)?.content) {
+            "assistant" -> SessionMessageParamAssistant(json)
+            "developer" -> SessionMessageParamDeveloper(json)
+            "user" -> SessionMessageParamUser(json)
+            else -> null
+        }
+        "function_call" -> SessionFunctionParamFunctionCall(json)
+        "function_call_output" -> SessionFunctionParamFunctionCallOutput(json)
+        else -> null
+    }
 }
 
 class CreateSkillBody(json: JsonObject) : ApiModel(json) {
@@ -6533,6 +6972,38 @@ class CreatedCustomEndpointProviderResponse(json: JsonObject) : ApiModel(json) {
     val signingSecret: String? get() = value("signing_secret")?.let { it.jsonPrimitive.content }
 }
 
+class CurrentTimeReminder(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "current_time_reminder",
+        id: String,
+        currentTime: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "current_time" to currentTime
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val currentTime: String? get() = value("current_time")?.let { it.jsonPrimitive.content }
+}
+
+class CurrentTimeReminderItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "current_time_reminder",
+        id: String,
+        currentTime: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "current_time" to currentTime
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val currentTime: String? get() = value("current_time")?.let { it.jsonPrimitive.content }
+}
+
 class CustomEndpointProviderParams(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "custom_endpoint",
@@ -6836,4 +7307,20 @@ class CustomToolParamFormat(json: JsonObject) : ApiModel(json) {
         "grammar" -> CustomGrammarFormatParam(json)
         else -> null
     }
+}
+
+class CustomToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "custom",
+        name: String,
+        namespace: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "name" to name,
+        "namespace" to namespace
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val namespace: String? get() = value("namespace")?.let { it.jsonPrimitive.content }
 }

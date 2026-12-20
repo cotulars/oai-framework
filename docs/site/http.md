@@ -1,5 +1,7 @@
 # HTTP client
 
+This guide uses project credentials. See [Sign in with ChatGPT](chatgpt.html) for OAuth, or [API updates](updates.html) for Decisions, audio input, image edits and administrative resources.
+
 Use `OpenAIClient` for typed resource methods and low-level requests. Configuration comes from constructor arguments or `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_ORG_ID`, `OPENAI_PROJECT_ID`, and `OPENAI_ADMIN_KEY`. Send credentials only to an endpoint you trust. Redirect following is disabled.
 
 ## Typed requests and raw JSON
@@ -76,9 +78,13 @@ Multipart parts hold bytes in memory. For large files, `client.uploads.uploadFil
 Connection failures and selected HTTP errors can be retried twice by default. The client observes `Retry-After` and `x-should-retry`. For an operation where replay could duplicate a side effect, set `RequestOptions(maxRetries = 0)` or use an endpoint-supported idempotency key. Use coroutine `withTimeout` for a total deadline. `timeoutMillis` controls network timeouts.
 
 ```kotlin
-val response = client.request("GET", "/models", options = RequestOptions(maxRetries = 0))
-println(response.requestId)
-println(response.json())
+import dev.oai.client.*
+
+suspend fun models(client: OpenAIClient) {
+    val response = client.request("GET", "/models", options = RequestOptions(maxRetries = 0))
+    println(response.requestId)
+    println(response.json())
+}
 ```
 
 Inspect `ApiException.status`, `requestId`, and `code` when diagnosing an error. Response bodies may contain user data. For webhooks, call `client.webhooks.unwrapEvent(rawBytes, headers)` before interpreting the payload. Set `OPENAI_WEBHOOK_SECRET` or provide `secret` explicitly. Verify the original raw bytes and deduplicate deliveries by webhook ID in your application.

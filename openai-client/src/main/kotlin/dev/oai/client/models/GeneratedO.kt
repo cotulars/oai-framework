@@ -103,6 +103,19 @@ class OpenAIFile(json: JsonObject) : ApiModel(json) {
     val statusDetails: String? get() = value("status_details")?.let { it.jsonPrimitive.content }
 }
 
+class OrganizationApiKeyExpiryPolicyResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        `object`: String = "organization.api_key_expiry_policy",
+        maxExpirySeconds: Long?,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "object" to `object`,
+        "max_expiry_seconds" to (maxExpirySeconds ?: JsonNull)
+    ))
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val maxExpirySeconds: Long? get() = value("max_expiry_seconds")?.let { it.jsonPrimitive.long }
+}
+
 class OrganizationApiKeySettingsResource(json: JsonObject) : ApiModel(json) {
     constructor(
         `object`: String = "organization.api_key_settings",
@@ -193,6 +206,22 @@ class OrganizationCostAmountModel(json: JsonObject) : ApiModel(json) {
     val currency: String? get() = value("currency")?.let { it.jsonPrimitive.content }
 }
 
+class OrganizationCreateEndpointBody(json: JsonObject) : ApiModel(json) {
+    constructor(
+        name: String,
+        url: String,
+        eventTypes: List<String>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "name" to name,
+        "url" to url,
+        "event_types" to eventTypes
+    ))
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val url: String? get() = value("url")?.let { it.jsonPrimitive.content }
+    val eventTypes: List<String>? get() = value("event_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
 class OrganizationDataRetention(json: JsonObject) : ApiModel(json) {
     constructor(
         `object`: String = "organization.data_retention",
@@ -244,6 +273,22 @@ class OrganizationDecisionsusageQuery(json: JsonObject) : ApiModel(json) {
     val apiKeyIds: List<String>? get() = value("api_key_ids")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
     val models: List<String>? get() = value("models")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
     val batch: Boolean? get() = value("batch")?.let { it.jsonPrimitive.boolean }
+}
+
+class OrganizationDeletedWebhookEndpointResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        id: String,
+        `object`: String = "webhook_endpoint.deleted",
+        deleted: Boolean,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "id" to id,
+        "object" to `object`,
+        "deleted" to deleted
+    ))
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val deleted: Boolean? get() = value("deleted")?.let { it.jsonPrimitive.boolean }
 }
 
 class OrganizationProjectCertificate(json: JsonObject) : ApiModel(json) {
@@ -308,6 +353,16 @@ class OrganizationProjectCertificateDeactivationResponse(json: JsonObject) : Api
     ))
     val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
     val data: List<OrganizationProjectCertificate>? get() = value("data")?.let { it.jsonArray.map { OrganizationProjectCertificate(it.jsonObject) } }
+}
+
+class OrganizationRotateSecretBody(json: JsonObject) : ApiModel(json) {
+    constructor(
+        keepOldSecretActiveFor24Hours: Boolean? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "keep_old_secret_active_for_24_hours" to keepOldSecretActiveFor24Hours
+    ))
+    val keepOldSecretActiveFor24Hours: Boolean? get() = value("keep_old_secret_active_for_24_hours")?.let { it.jsonPrimitive.boolean }
 }
 
 class OrganizationServiceTierSettingsResource(json: JsonObject) : ApiModel(json) {
@@ -431,6 +486,167 @@ class OrganizationSpendLimitResource(json: JsonObject) : ApiModel(json) {
     val notificationChannel: EmailNotificationChannel? get() = value("notification_channel")?.let { EmailNotificationChannel(it.jsonObject) }
 }
 
+class OrganizationTestEndpointBody(json: JsonObject) : ApiModel(json) {
+    constructor(
+        eventType: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "event_type" to eventType
+    ))
+    val eventType: String? get() = value("event_type")?.let { it.jsonPrimitive.content }
+}
+
+class OrganizationTextWatermarkingResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        `object`: String = "organization.text_watermarking",
+        enabledModelIds: List<String>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "object" to `object`,
+        "enabled_model_ids" to enabledModelIds
+    ))
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val enabledModelIds: List<String>? get() = value("enabled_model_ids")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
+class OrganizationUpdateEndpointBody(json: JsonObject) : ApiModel(json) {
+    constructor(
+        name: String? = null,
+        url: String? = null,
+        eventTypes: List<String>? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "name" to name,
+        "url" to url,
+        "event_types" to eventTypes
+    ))
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val url: String? get() = value("url")?.let { it.jsonPrimitive.content }
+    val eventTypes: List<String>? get() = value("event_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
+class OrganizationWebhookEndpointBody(json: JsonObject) : ApiModel(json) {
+    constructor(
+        id: String,
+        `object`: String = "webhook_endpoint",
+        createdAt: Long,
+        name: String,
+        url: String,
+        eventTypes: List<String>,
+        signingSecretHint: String?,
+        updatedAt: Long?,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "id" to id,
+        "object" to `object`,
+        "created_at" to createdAt,
+        "name" to name,
+        "url" to url,
+        "event_types" to eventTypes,
+        "signing_secret_hint" to (signingSecretHint ?: JsonNull),
+        "updated_at" to (updatedAt ?: JsonNull)
+    ))
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val url: String? get() = value("url")?.let { it.jsonPrimitive.content }
+    val eventTypes: List<String>? get() = value("event_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val signingSecretHint: String? get() = value("signing_secret_hint")?.let { it.jsonPrimitive.content }
+    val updatedAt: Long? get() = value("updated_at")?.let { it.jsonPrimitive.long }
+}
+
+class OrganizationWebhookEndpointListResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        `object`: String = "list",
+        data: List<OrganizationWebhookEndpointBody>,
+        firstId: String?,
+        lastId: String?,
+        hasMore: Boolean,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "object" to `object`,
+        "data" to data,
+        "first_id" to (firstId ?: JsonNull),
+        "last_id" to (lastId ?: JsonNull),
+        "has_more" to hasMore
+    ))
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val data: List<OrganizationWebhookEndpointBody>? get() = value("data")?.let { it.jsonArray.map { OrganizationWebhookEndpointBody(it.jsonObject) } }
+    val firstId: String? get() = value("first_id")?.let { it.jsonPrimitive.content }
+    val lastId: String? get() = value("last_id")?.let { it.jsonPrimitive.content }
+    val hasMore: Boolean? get() = value("has_more")?.let { it.jsonPrimitive.boolean }
+}
+
+class OrganizationWebhookEndpointTestResultResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        `object`: String = "webhook_endpoint.test",
+        webhookEndpointId: String,
+        eventType: String,
+        statusCode: Long,
+        success: Boolean,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "object" to `object`,
+        "webhook_endpoint_id" to webhookEndpointId,
+        "event_type" to eventType,
+        "status_code" to statusCode,
+        "success" to success
+    ))
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val webhookEndpointId: String? get() = value("webhook_endpoint_id")?.let { it.jsonPrimitive.content }
+    val eventType: String? get() = value("event_type")?.let { it.jsonPrimitive.content }
+    val statusCode: Long? get() = value("status_code")?.let { it.jsonPrimitive.long }
+    val success: Boolean? get() = value("success")?.let { it.jsonPrimitive.boolean }
+}
+
+class OrganizationWebhookEndpointWithSecretResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        id: String,
+        `object`: String = "webhook_endpoint",
+        createdAt: Long,
+        name: String,
+        url: String,
+        eventTypes: List<String>,
+        signingSecretHint: String?,
+        updatedAt: Long?,
+        signingSecret: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "id" to id,
+        "object" to `object`,
+        "created_at" to createdAt,
+        "name" to name,
+        "url" to url,
+        "event_types" to eventTypes,
+        "signing_secret_hint" to (signingSecretHint ?: JsonNull),
+        "updated_at" to (updatedAt ?: JsonNull),
+        "signing_secret" to signingSecret
+    ))
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val url: String? get() = value("url")?.let { it.jsonPrimitive.content }
+    val eventTypes: List<String>? get() = value("event_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val signingSecretHint: String? get() = value("signing_secret_hint")?.let { it.jsonPrimitive.content }
+    val updatedAt: Long? get() = value("updated_at")?.let { it.jsonPrimitive.long }
+    val signingSecret: String? get() = value("signing_secret")?.let { it.jsonPrimitive.content }
+}
+
+class OrganizationWebhookEventTypeListResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        `object`: String = "list",
+        data: List<String>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "object" to `object`,
+        "data" to data
+    ))
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val data: List<String>? get() = value("data")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
 class OtherChunkingStrategyResponseParam(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "other",
@@ -439,6 +655,95 @@ class OtherChunkingStrategyResponseParam(json: JsonObject) : ApiModel(json) {
         "type" to type
     ))
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
+class OutcomeEvaluationListResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        `object`: String = "list",
+        data: List<OutcomeEvaluationResource>,
+        firstId: String?,
+        lastId: String?,
+        hasMore: Boolean,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "object" to `object`,
+        "data" to data,
+        "first_id" to (firstId ?: JsonNull),
+        "last_id" to (lastId ?: JsonNull),
+        "has_more" to hasMore
+    ))
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val data: List<OutcomeEvaluationResource>? get() = value("data")?.let { it.jsonArray.map { OutcomeEvaluationResource(it.jsonObject) } }
+    val firstId: String? get() = value("first_id")?.let { it.jsonPrimitive.content }
+    val lastId: String? get() = value("last_id")?.let { it.jsonPrimitive.content }
+    val hasMore: Boolean? get() = value("has_more")?.let { it.jsonPrimitive.boolean }
+}
+
+class OutcomeEvaluationResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        id: String,
+        sessionId: String,
+        outcomeId: String,
+        turnId: String,
+        iteration: Long,
+        status: String,
+        usage: TokenUsageResource?,
+        verdict: String?,
+        feedback: String?,
+        error: EvaluationErrorResource?,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "id" to id,
+        "session_id" to sessionId,
+        "outcome_id" to outcomeId,
+        "turn_id" to turnId,
+        "iteration" to iteration,
+        "status" to status,
+        "usage" to (usage ?: JsonNull),
+        "verdict" to (verdict ?: JsonNull),
+        "feedback" to (feedback ?: JsonNull),
+        "error" to (error ?: JsonNull)
+    ))
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val outcomeId: String? get() = value("outcome_id")?.let { it.jsonPrimitive.content }
+    val turnId: String? get() = value("turn_id")?.let { it.jsonPrimitive.content }
+    val iteration: Long? get() = value("iteration")?.let { it.jsonPrimitive.long }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val usage: TokenUsageResource? get() = value("usage")?.let { TokenUsageResource(it.jsonObject) }
+    val verdict: String? get() = value("verdict")?.let { it.jsonPrimitive.content }
+    val feedback: String? get() = value("feedback")?.let { it.jsonPrimitive.content }
+    val error: EvaluationErrorResource? get() = value("error")?.let { EvaluationErrorResource(it.jsonObject) }
+}
+
+class OutcomeInput(json: JsonElement) : UnionValue(json) {
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<InputContentParam>) : this(encodeValue(value))
+    fun asListOfInputContentParam(): List<InputContentParam> = json.jsonArray.map { InputContentParam(it.jsonObject) }
+}
+
+class OutcomeInputResource(json: JsonElement) : UnionValue(json) {
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<InputContentResource>) : this(encodeValue(value))
+    fun asListOfInputContentResource(): List<InputContentResource> = json.jsonArray.map { InputContentResource(it.jsonObject) }
+}
+
+class OutcomeParams(json: JsonObject) : ApiModel(json) {
+    constructor(
+        model: String,
+        input: OutcomeInput,
+        maxIterations: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "model" to model,
+        "input" to input,
+        "max_iterations" to maxIterations
+    ))
+    val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
+    val input: OutcomeInput? get() = value("input")?.let { OutcomeInput(it) }
+    val maxIterations: Long? get() = value("max_iterations")?.let { it.jsonPrimitive.long }
 }
 
 class OutputAudio(json: JsonObject) : ApiModel(json) {
@@ -479,6 +784,10 @@ class OutputItem(json: JsonObject) : ApiModel(json) {
     constructor(value: ComputerToolCall) : this(value.json)
     constructor(value: ComputerToolCallOutputResource) : this(value.json)
     constructor(value: ReasoningItem) : this(value.json)
+    constructor(value: ReasoningDeadline) : this(value.json)
+    constructor(value: CurrentTimeReminder) : this(value.json)
+    constructor(value: ClockCall) : this(value.json)
+    constructor(value: ClockCallOutput) : this(value.json)
     constructor(value: Program) : this(value.json)
     constructor(value: ProgramOutput) : this(value.json)
     constructor(value: ToolSearchCall) : this(value.json)
@@ -487,8 +796,6 @@ class OutputItem(json: JsonObject) : ApiModel(json) {
     constructor(value: CompactionBody) : this(value.json)
     constructor(value: ImageGenToolCall) : this(value.json)
     constructor(value: CodeInterpreterToolCall) : this(value.json)
-    constructor(value: LocalShellToolCall) : this(value.json)
-    constructor(value: LocalShellToolCallOutput) : this(value.json)
     constructor(value: FunctionShellCall) : this(value.json)
     constructor(value: FunctionShellCallOutput) : this(value.json)
     constructor(value: ApplyPatchToolCall) : this(value.json)
@@ -499,6 +806,11 @@ class OutputItem(json: JsonObject) : ApiModel(json) {
     constructor(value: MCPApprovalResponseResource) : this(value.json)
     constructor(value: CustomToolCall) : this(value.json)
     constructor(value: CustomToolCallOutputResource) : this(value.json)
+    constructor(value: VideoMetadataCall) : this(value.json)
+    constructor(value: VideoMetadataCallOutput) : this(value.json)
+    constructor(value: VideoReadCall) : this(value.json)
+    constructor(value: VideoReadCallOutput) : this(value.json)
+    constructor(value: ResponseConfigurationUpdate) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "message" -> OutputMessage(json)
@@ -509,6 +821,10 @@ class OutputItem(json: JsonObject) : ApiModel(json) {
         "computer_call" -> ComputerToolCall(json)
         "computer_call_output" -> ComputerToolCallOutputResource(json)
         "reasoning" -> ReasoningItem(json)
+        "reasoning_deadline" -> ReasoningDeadline(json)
+        "current_time_reminder" -> CurrentTimeReminder(json)
+        "clock_call" -> ClockCall(json)
+        "clock_call_output" -> ClockCallOutput(json)
         "program" -> Program(json)
         "program_output" -> ProgramOutput(json)
         "tool_search_call" -> ToolSearchCall(json)
@@ -517,8 +833,6 @@ class OutputItem(json: JsonObject) : ApiModel(json) {
         "compaction" -> CompactionBody(json)
         "image_generation_call" -> ImageGenToolCall(json)
         "code_interpreter_call" -> CodeInterpreterToolCall(json)
-        "local_shell_call" -> LocalShellToolCall(json)
-        "local_shell_call_output" -> LocalShellToolCallOutput(json)
         "shell_call" -> FunctionShellCall(json)
         "shell_call_output" -> FunctionShellCallOutput(json)
         "apply_patch_call" -> ApplyPatchToolCall(json)
@@ -529,6 +843,11 @@ class OutputItem(json: JsonObject) : ApiModel(json) {
         "mcp_approval_response" -> MCPApprovalResponseResource(json)
         "custom_tool_call" -> CustomToolCall(json)
         "custom_tool_call_output" -> CustomToolCallOutputResource(json)
+        "video_metadata_call" -> VideoMetadataCall(json)
+        "video_metadata_call_output" -> VideoMetadataCallOutput(json)
+        "video_read_call" -> VideoReadCall(json)
+        "video_read_call_output" -> VideoReadCallOutput(json)
+        "configuration_update" -> ResponseConfigurationUpdate(json)
         else -> null
     }
 }

@@ -88,7 +88,7 @@ def normalize(request):
 
 def capture():
     import re
-    assert openai.__version__ == '3.65.0'
+    assert openai.__version__ == '3.74.1'
     requests = []
 
     class Captured(BaseException):

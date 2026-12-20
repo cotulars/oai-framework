@@ -1,5 +1,8 @@
 package dev.oai.client
 
+import dev.oai.client.models.InputAudioFormat
+import dev.oai.client.models.RawAudioFormatParam
+import dev.oai.client.models.ResponsesClientEventResponseCreate
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.toList
@@ -276,7 +279,19 @@ class WebSocketTest {
         client.responses.connect().use {
             it.create("m", "q", "r")
             it.steer(JsonPrimitive("q2"), "r")
+            it.createAudioBuffer("clip", InputAudioFormat(RawAudioFormatParam(sampleRate = 24000)), "lane")
+            it.appendAudioBuffer("clip", byteArrayOf(1, 2), "lane")
+            it.deleteAudioBuffer("clip", "lane")
+            it.create(ResponsesClientEventResponseCreate(
+                model = "m", store = false, input = bufferedAudioInput("tone", "Describe the clip"),
+            ))
             responses.checkFrames("responses")
+            assertFailsWith<IllegalArgumentException> { bufferedAudioInput("", "Describe this") }
+            assertFailsWith<IllegalArgumentException> {
+                it.create(ResponsesClientEventResponseCreate(model = "m", stream = true))
+            }
+            assertFailsWith<IllegalArgumentException> { it.appendAudioBuffer("clip", ByteArray(262145)) }
+            assertFailsWith<IllegalArgumentException> { it.deleteAudioBuffer("clip", "bad lane") }
         }
         val sideband = Peer(server)
         client.live.attach("s").use {

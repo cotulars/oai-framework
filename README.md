@@ -1,30 +1,38 @@
 # OpenAI SDK for Kotlin/JVM
 
-A coroutine-based SDK for the public OpenAI API and application-managed agents. Use it for HTTP requests, streamed model output, or bidirectional voice sessions. The SDK runs on Java 17 or later.
+A coroutine-based SDK for the OpenAI API, application-managed agents, and Sign in with ChatGPT. Build server or desktop applications on Java 17 or later.
 
-[Documentation](https://cotulars.github.io/oai-framework/) · [Releases](https://github.com/cotulars/oai-framework/releases) · [MIT license](LICENSE)
+[Documentation](https://cotulars.github.io/oai-framework/) · [What's new in 0.2.0](https://cotulars.github.io/oai-framework/updates.html) · [Releases](https://github.com/cotulars/oai-framework/releases) · [MIT license](LICENSE)
 
 | Module | Use it for |
 | --- | --- |
-| `openai-client` | Typed OpenAI resources, multipart uploads, pagination, SSE, webhooks, and Responses, Realtime, and GPT-Live WebSockets |
+| `openai-client` | Typed resources, uploads, pagination, SSE, webhooks, ChatGPT sign-in, and Responses, Realtime, and GPT-Live WebSockets |
 | `openai-agents` | Agent loops, tools, handoffs, approvals, MCP, session history, tracing, and voice pipelines. Includes the client. |
 
 ## Installation
 
-Add Maven Central and select a module. Version `0.1.1` is built with Kotlin 2.4.21.
+Add Maven Central and select a module. Version `0.2.0` is built with Kotlin 2.4.21. Recompile applications upgrading from 0.1.x because some generated model signatures have changed.
 
 ```kotlin
 repositories { mavenCentral() }
 
 dependencies {
-    implementation("dev.sphere-ecosystems:openai-client:0.1.1")
-    // To run agents, use implementation("dev.sphere-ecosystems:openai-agents:0.1.1")
+    implementation("dev.sphere-ecosystems:openai-client:0.2.0")
+    // To run agents, use implementation("dev.sphere-ecosystems:openai-agents:0.2.0")
 }
 ```
 
-Set `OPENAI_API_KEY` in the application's environment. The key authorizes access to the public OpenAI API. API requests use the billing and permissions of its OpenAI project.
+## Choose how to authenticate
 
-## First request
+| Application | Entry point | Access |
+| --- | --- | --- |
+| Server or CLI using an OpenAI project | `OpenAIClient` | API resources allowed by the project's key, including Decisions and voice sessions |
+| Locally running open-source app | `ChatGPTLogin` | Verified account and optional ChatGPT plan access to models and Responses |
+| Website with a registered OAuth client | `ChatGPTWebLogin` | Verified identity for your own application session |
+
+## First request with a project key
+
+Set `OPENAI_API_KEY` in the application's environment. Requests use the billing and permissions of that project.
 
 ```kotlin
 import dev.oai.client.OpenAIClient
@@ -39,6 +47,18 @@ suspend fun main() {
 ```
 
 Reuse one client across application requests and close it during shutdown. For incremental output, use `client.responses.stream(model, input)` and collect the returned `Flow` once per request.
+
+## Sign in with ChatGPT
+
+Run the interactive example from a local checkout on macOS or Linux.
+
+```sh
+./gradlew :examples:chatgpt --console=plain
+```
+
+Choose a saved account or enter `new` to open the system browser. The example lists models for the selected account and asks before using its plan or credits. It works without an API key. Plan access depends on user consent, account eligibility, and workspace policy.
+
+Use `session.respond(...)` for a single answer, `session.stream(...)` for HTTP streaming, or `session.connectResponses()` for a conversation over WebSocket. Pass `ChatGPTResponsesModel(session)` to `Runner` to run an agent with local tools. See the [sign-in guide](https://cotulars.github.io/oai-framework/chatgpt.html) for account selection, secure storage, sign-out, website callbacks, and supported requests.
 
 ## An agent with a Kotlin tool
 

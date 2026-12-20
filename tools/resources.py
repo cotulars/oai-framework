@@ -8,8 +8,8 @@ import sys
 
 from models import ROOT, SPEC, pascal, request_model, response_model, query_model, event_model
 
-REVISION = 'd7c0e715ec6c6a06f9eb8d20cc3d5a0949a7096a'
-SHA256 = '27fc4f67bfce93d5cb74c8239a19ada823b7c6dbb1d78719bc8226ecf12a8cba'
+REVISION = 'a87fd4c77133a1d3142804403c8c277d9bfe85e4'
+SHA256 = '86444d413be5a18dbd7e04c81cd476457c7230189f03fcc546a53328864bc8d7'
 JSON = 'application/json'
 SSE = 'text/event-stream'
 FORM = 'multipart/form-data'
@@ -32,12 +32,18 @@ def resource(name):
 
 def operations():
     routes = json.loads((ROOT/'spec/python.json').read_text())['operations']
-    # Published OpenAPI operations absent in openai-python 3.65.0.
+    # Published OpenAPI operations absent in openai-python 3.74.1.
     for suffix in ('', '/api_key_settings', '/service_tier_settings'):
         for verb, action in [('GET', 'retrieve'), ('POST', 'update')]:
             name = 'admin.organization' + suffix.replace('/', '.') + '.' + action
             assert name not in routes
             routes[name] = dict(method=verb, path='/organization'+suffix, admin=True, specOnly=True)
+
+    for prefix, path in [('', ''), ('projects.', '/projects/{project_id}')]:
+        name = f'admin.organization.{prefix}api_key_expiry_policy.retrieve'
+        assert name not in routes
+        routes[name] = dict(method='GET', path=f'/organization{path}/api_key_expiry_policy',
+                            admin=True, specOnly=True)
 
     declared = {(method.upper(), path) for path, path_item in SPEC['paths'].items()
                 for method, op in path_item.items() if isinstance(op, dict) and 'operationId' in op}

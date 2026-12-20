@@ -56,6 +56,7 @@ sealed class ApiException(val response: ApiResponse) : OpenAIException("OpenAI H
     val type: String? get() = (error?.get("type") as? JsonPrimitive)?.contentOrNull
     val param: String? get() = (error?.get("param") as? JsonPrimitive)?.contentOrNull
     val detail: String? get() = (error?.get("message") as? JsonPrimitive)?.contentOrNull
+        ?: (error?.get("detail") as? JsonPrimitive)?.contentOrNull
 
     class BadRequest(response: ApiResponse) : ApiException(response)
     class Authentication(response: ApiResponse) : ApiException(response)

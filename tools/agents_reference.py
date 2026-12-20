@@ -11,7 +11,7 @@ from check_agents import check_exports
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "openai-agents/src/test/resources/python-agents.json"
-VERSION = "0.26.2"
+VERSION = "0.28.0"
 
 
 def tracing():

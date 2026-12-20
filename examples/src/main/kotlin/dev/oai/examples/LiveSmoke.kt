@@ -3,19 +3,20 @@ package dev.oai.examples
 import dev.oai.agents.*
 import java.util.concurrent.atomic.AtomicInteger
 import dev.oai.client.*
+import dev.oai.client.models.*
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
 
 /** Billable, bounded connection / audio transport check. Never opens the local microphone. */
 suspend fun checkLive(client: OpenAIClient) {
-    val configuration = buildJsonObject {
-        put("model", "gpt-live-1.1")
-        putJsonObject("delegation") { put("type", "client") }
-        putJsonObject("audio") {
-            putJsonObject("format") { put("type", "audio/pcm"); put("rate", 24_000) }
-            putJsonObject("output") { put("voice", "marin") }
-        }
-    }
+    val configuration = LiveSessionCreateParams(
+        model = "gpt-live-1.2", speechEagerness = "low",
+        delegation = LiveSessionCreateParamsDelegation(LiveClientDelegationParam()),
+        audio = LiveInitialSessionAudioParam(
+            format = LiveAudioFormat(LiveSessionAudioFormatPCMParam(rate = 24_000)),
+            output = LiveInitialSessionAudioOutputParam(LiveInitialSessionAudioOutputParamVoice("lino")),
+        ),
+    )
     withTimeout(10_000) {
         client.live.connect(configuration).use { session ->
             val receiver = launch {
@@ -60,7 +61,7 @@ suspend fun checkLiveAgent(client: OpenAIClient, pcm: ByteArray) {
         }
     }
     val config = buildJsonObject {
-        put("model", "gpt-live-1.1")
+        put("model", "gpt-live-1.2")
         put("instructions", "Delegate the user's status request to the backend once. " +
             "Wait for the result and say the status aloud in English.")
         putJsonObject("delegation") { put("type", "client") }

@@ -173,6 +173,12 @@ public final class dev/oai/agents/ChatCompletionsModel : dev/oai/agents/Model {
 	public fun generate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class dev/oai/agents/ChatGPTResponsesModel : dev/oai/agents/Model {
+	public fun <init> (Ldev/oai/client/chatgpt/ChatGPTResponsesSocket;)V
+	public fun <init> (Ldev/oai/client/chatgpt/ChatGPTSession;)V
+	public fun generate (Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public final class dev/oai/agents/CompactionMode : java/lang/Enum {
 	public static final field AUTO Ldev/oai/agents/CompactionMode;
 	public static final field INPUT Ldev/oai/agents/CompactionMode;
@@ -1045,6 +1051,7 @@ public final class dev/oai/agents/Tracing {
 	public static final field Companion Ldev/oai/agents/Tracing$Companion;
 	public fun <init> ([Ldev/oai/agents/TraceProcessor;ZLjava/lang/String;)V
 	public synthetic fun <init> ([Ldev/oai/agents/TraceProcessor;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun addProcessor (Ldev/oai/agents/TraceProcessor;)V
 	public final fun currentSpan (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun currentTrace (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun flush (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1053,6 +1060,8 @@ public final class dev/oai/agents/Tracing {
 	public final fun getCallbackFailures ()J
 	public final fun getHarnessId ()Ljava/lang/String;
 	public final fun getIncludeSensitiveData ()Z
+	public final fun getProcessors ()Ljava/util/List;
+	public final fun removeProcessor (Ldev/oai/agents/TraceProcessor;)V
 	public final fun span (Ldev/oai/agents/SpanData;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun trace (Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun trace$default (Ldev/oai/agents/Tracing;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;

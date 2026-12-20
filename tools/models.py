@@ -9,7 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'spec/openapi.json').read_text())
-SCHEMAS = SPEC['components']['schemas']
+# Retain the legacy localShell callback types from 0.1.1 for applications
+# replaying old runs. Do not put the retired tool back into current unions.
+LEGACY = json.loads((ROOT / 'spec/legacy-local-shell.json').read_text())
+SCHEMAS = LEGACY | SPEC['components']['schemas']
 OUT = ROOT / 'openai-client/src/main/kotlin/dev/oai/client/models'
 OBJECTS = {}
 UNIONS = {}
@@ -70,7 +73,12 @@ def shape(s):
     return normalized
 
 
-RESERVED = {pascal(s): shape(v) for s, v in SCHEMAS.items()}
+# Preserve public names when a scalar alias (e.g. "model") shares a
+# PascalCase spelling with an object component ("Model").
+RESERVED = {}
+for key, definition in SCHEMAS.items():
+    if pascal(key) == key or pascal(key) not in RESERVED:
+        RESERVED[pascal(key)] = shape(definition)
 
 
 def unique(name, schema):
@@ -273,19 +281,49 @@ def label(t):
     return t.replace('List<', 'ListOf').replace('>', '')
 
 
+def shared_tag(types, key):
+    """Dispatch variants that share one type tag only when another field distinguishes them."""
+    names = sorted(types)
+    fields = [OBJECTS[t].get('properties', {}) for t in names]
+    required = [set(OBJECTS[t].get('required', [])) for t in names]
+    for prop in sorted(set.intersection(*required) - {key}):
+        values = [literal_values(props[prop]) for props in fields]
+        flat = [v for group in values for v in group]
+        if all(values) and all(isinstance(v, str) for v in flat) and len(flat) == len(set(flat)):
+            selector = f'(value({quote(prop)}) as? JsonPrimitive)?.content'
+            cases = [f'{", ".join(map(quote, vals))} -> {t}(json)' for t, vals in zip(names, values)]
+            return [f'when ({selector}) {{', *cases]
+
+    # For example, input_audio has exactly one of audio_url and file_id.
+    exclusive = []
+    for i, req in enumerate(required):
+        unique = req.difference(*(props.keys() for j, props in enumerate(fields) if j != i))
+        if len(unique) != 1:
+            return []
+        exclusive.append(next(iter(unique)))
+    cases = []
+    for i, name in enumerate(names):
+        condition = ' && '.join(('' if j == i else '!') + f'has({quote(k)})'
+                                for j, k in enumerate(exclusive))
+        cases.append(f'{condition} -> {name}(json)')
+    return ['when {', *cases]
+
+
 def union_class(name, choices):
     mixed = name in MIXED
     json_type = 'JsonElement' if mixed else 'JsonObject'
     base = 'UnionValue' if mixed else 'ApiModel'
     lines = [f'class {name}(json: {json_type}) : {base}(json) {{']
-    list_count = sum(t.startswith('List<') for t in choices)
+    lists = [t for t in choices if t.startswith('List<')]
     factories = []
     for t in choices:
         if t == json_type:
             continue
-        if list_count > 1 and t.startswith('List<'):
+        if len(lists) > 1 and t in lists:
             factories.append(f'        fun from{label(t)}(value: {t}): {name} = {name}(encodeValue(value))')
-        else:
+        # The first list retains its constructor when the schema gains a
+        # second list alternative. Further JVM List signatures would clash.
+        if t not in lists[1:]:
             encoded = 'encodeValue(value)' if mixed else 'value.json'
             lines.append(f'    constructor(value: {t}) : this({encoded})')
         if mixed:
@@ -301,6 +339,10 @@ def union_class(name, choices):
             for tag, types in tags.items():
                 if len(types) == 1:
                     lines.append(f'        {quote(tag)} -> {next(iter(types))}(json)')
+                elif dispatch := shared_tag(types, key):
+                    lines.append(f'        {quote(tag)} -> {dispatch[0]}')
+                    lines.extend('            ' + case for case in dispatch[1:])
+                    lines.extend(['            else -> null', '        }'])
             lines.extend(['        else -> null', '    }'])
     return '\n'.join(lines+['}'])
 

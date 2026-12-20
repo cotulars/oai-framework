@@ -1,2 +1,2 @@
-openai==3.65.0
-openai-agents==0.26.2
+openai==3.74.1
+openai-agents==0.28.0

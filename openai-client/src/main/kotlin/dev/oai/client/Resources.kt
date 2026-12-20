@@ -41,6 +41,7 @@ class AdminResource internal constructor(internal val client: OpenAIClient) {
 
 class AdminOrganizationResource internal constructor(internal val client: OpenAIClient) {
     val adminApiKeys: AdminOrganizationAdminApiKeysResource get() = AdminOrganizationAdminApiKeysResource(client)
+    val apiKeyExpiryPolicy: AdminOrganizationApiKeyExpiryPolicyResource get() = AdminOrganizationApiKeyExpiryPolicyResource(client)
     val apiKeySettings: AdminOrganizationApiKeySettingsResource get() = AdminOrganizationApiKeySettingsResource(client)
     val auditLogs: AdminOrganizationAuditLogsResource get() = AdminOrganizationAuditLogsResource(client)
     val certificates: AdminOrganizationCertificatesResource get() = AdminOrganizationCertificatesResource(client)
@@ -55,8 +56,10 @@ class AdminOrganizationResource internal constructor(internal val client: OpenAI
     val serviceTierSettings: AdminOrganizationServiceTierSettingsResource get() = AdminOrganizationServiceTierSettingsResource(client)
     val spendAlerts: AdminOrganizationSpendAlertsResource get() = AdminOrganizationSpendAlertsResource(client)
     val spendLimit: AdminOrganizationSpendLimitResource get() = AdminOrganizationSpendLimitResource(client)
+    val textWatermarking: AdminOrganizationTextWatermarkingResource get() = AdminOrganizationTextWatermarkingResource(client)
     val usage: AdminOrganizationUsageResource get() = AdminOrganizationUsageResource(client)
     val users: AdminOrganizationUsersResource get() = AdminOrganizationUsersResource(client)
+    val webhooks: AdminOrganizationWebhooksResource get() = AdminOrganizationWebhooksResource(client)
     val workloadIdentityProviders: AdminOrganizationWorkloadIdentityProvidersResource get() = AdminOrganizationWorkloadIdentityProvidersResource(client)
     /** GET /organization */
     suspend fun retrieve(query: JsonObject? = null, options: RequestOptions = RequestOptions()): TypedOrganizationResource =
@@ -100,6 +103,13 @@ class AdminOrganizationAdminApiKeysResource internal constructor(internal val cl
     /** GET /organization/admin_api_keys/{key_id} */
     suspend fun retrieve(keyId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): AdminApiKey =
         AdminApiKey(client.request("GET", "/organization/admin_api_keys/${pathSegment(keyId)}", null, query, options.copy(admin = true)).json().jsonObject)
+
+}
+
+class AdminOrganizationApiKeyExpiryPolicyResource internal constructor(internal val client: OpenAIClient) {
+    /** GET /organization/api_key_expiry_policy */
+    suspend fun retrieve(query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationApiKeyExpiryPolicyResource =
+        OrganizationApiKeyExpiryPolicyResource(client.request("GET", "/organization/api_key_expiry_policy", null, query, options.copy(admin = true)).json().jsonObject)
 
 }
 
@@ -482,6 +492,7 @@ class AdminOrganizationInvitesResource internal constructor(internal val client:
 }
 
 class AdminOrganizationProjectsResource internal constructor(internal val client: OpenAIClient) {
+    val apiKeyExpiryPolicy: AdminOrganizationProjectsApiKeyExpiryPolicyResource get() = AdminOrganizationProjectsApiKeyExpiryPolicyResource(client)
     val apiKeys: AdminOrganizationProjectsApiKeysResource get() = AdminOrganizationProjectsApiKeysResource(client)
     val certificates: AdminOrganizationProjectsCertificatesResource get() = AdminOrganizationProjectsCertificatesResource(client)
     val dataRetention: AdminOrganizationProjectsDataRetentionResource get() = AdminOrganizationProjectsDataRetentionResource(client)
@@ -495,6 +506,7 @@ class AdminOrganizationProjectsResource internal constructor(internal val client
     val serviceTierSettings: AdminOrganizationProjectsServiceTierSettingsResource get() = AdminOrganizationProjectsServiceTierSettingsResource(client)
     val spendAlerts: AdminOrganizationProjectsSpendAlertsResource get() = AdminOrganizationProjectsSpendAlertsResource(client)
     val spendLimit: AdminOrganizationProjectsSpendLimitResource get() = AdminOrganizationProjectsSpendLimitResource(client)
+    val textWatermarking: AdminOrganizationProjectsTextWatermarkingResource get() = AdminOrganizationProjectsTextWatermarkingResource(client)
     val users: AdminOrganizationProjectsUsersResource get() = AdminOrganizationProjectsUsersResource(client)
     /** POST /organization/projects/{project_id}/archive */
     suspend fun archive(projectId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): Project =
@@ -531,6 +543,13 @@ class AdminOrganizationProjectsResource internal constructor(internal val client
 
     suspend fun update(projectId: String, body: ProjectUpdateRequest, query: JsonObject? = null, options: RequestOptions = RequestOptions()): Project =
         update(projectId, body.json, query, options)
+
+}
+
+class AdminOrganizationProjectsApiKeyExpiryPolicyResource internal constructor(internal val client: OpenAIClient) {
+    /** GET /organization/projects/{project_id}/api_key_expiry_policy */
+    suspend fun retrieve(projectId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): ProjectApiKeyExpiryPolicyResource =
+        ProjectApiKeyExpiryPolicyResource(client.request("GET", "/organization/projects/${pathSegment(projectId)}/api_key_expiry_policy", null, query, options.copy(admin = true)).json().jsonObject)
 
 }
 
@@ -966,6 +985,20 @@ class AdminOrganizationProjectsSpendLimitResource internal constructor(internal 
 
 }
 
+class AdminOrganizationProjectsTextWatermarkingResource internal constructor(internal val client: OpenAIClient) {
+    /** GET /organization/projects/{project_id}/text_watermarking */
+    suspend fun retrieve(projectId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): ProjectTextWatermarkingResource =
+        ProjectTextWatermarkingResource(client.request("GET", "/organization/projects/${pathSegment(projectId)}/text_watermarking", null, query, options.copy(admin = true)).json().jsonObject)
+
+    /** POST /organization/projects/{project_id}/text_watermarking */
+    suspend fun update(projectId: String, body: JsonObject, query: JsonObject? = null, options: RequestOptions = RequestOptions()): ProjectTextWatermarkingResource =
+        ProjectTextWatermarkingResource(client.request("POST", "/organization/projects/${pathSegment(projectId)}/text_watermarking", body, query, options.copy(admin = true)).json().jsonObject)
+
+    suspend fun update(projectId: String, body: UpdateProjectTextWatermarkingBody, query: JsonObject? = null, options: RequestOptions = RequestOptions()): ProjectTextWatermarkingResource =
+        update(projectId, body.json, query, options)
+
+}
+
 class AdminOrganizationProjectsUsersResource internal constructor(internal val client: OpenAIClient) {
     val roles: AdminOrganizationProjectsUsersRolesResource get() = AdminOrganizationProjectsUsersRolesResource(client)
     /** POST /organization/projects/{project_id}/users */
@@ -1148,6 +1181,20 @@ class AdminOrganizationSpendLimitResource internal constructor(internal val clie
 
 }
 
+class AdminOrganizationTextWatermarkingResource internal constructor(internal val client: OpenAIClient) {
+    /** GET /organization/text_watermarking */
+    suspend fun retrieve(query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationTextWatermarkingResource =
+        OrganizationTextWatermarkingResource(client.request("GET", "/organization/text_watermarking", null, query, options.copy(admin = true)).json().jsonObject)
+
+    /** POST /organization/text_watermarking */
+    suspend fun update(body: JsonObject, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationTextWatermarkingResource =
+        OrganizationTextWatermarkingResource(client.request("POST", "/organization/text_watermarking", body, query, options.copy(admin = true)).json().jsonObject)
+
+    suspend fun update(body: UpdateOrganizationTextWatermarkingBody, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationTextWatermarkingResource =
+        update(body.json, query, options)
+
+}
+
 class AdminOrganizationUsageResource internal constructor(internal val client: OpenAIClient) {
     /** GET /organization/usage/audio_speeches */
     suspend fun audioSpeeches(query: JsonObject? = null, options: RequestOptions = RequestOptions()): UsageResponse =
@@ -1297,6 +1344,67 @@ class AdminOrganizationUsersRolesResource internal constructor(internal val clie
     /** GET /organization/users/{user_id}/roles/{role_id} */
     suspend fun retrieve(userId: String, roleId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): AssignedRoleDetails =
         AssignedRoleDetails(client.request("GET", "/organization/users/${pathSegment(userId)}/roles/${pathSegment(roleId)}", null, query, options.copy(admin = true)).json().jsonObject)
+
+}
+
+class AdminOrganizationWebhooksResource internal constructor(internal val client: OpenAIClient) {
+    val eventTypes: AdminOrganizationWebhooksEventTypesResource get() = AdminOrganizationWebhooksEventTypesResource(client)
+    /** POST /organization/webhook_endpoints */
+    suspend fun create(body: JsonObject, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointWithSecretResource =
+        OrganizationWebhookEndpointWithSecretResource(client.request("POST", "/organization/webhook_endpoints", body, query, options.copy(admin = true)).json().jsonObject)
+
+    suspend fun create(body: OrganizationCreateEndpointBody, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointWithSecretResource =
+        create(body.json, query, options)
+
+    /** DELETE /organization/webhook_endpoints/{webhook_endpoint_id} */
+    suspend fun delete(webhookEndpointId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationDeletedWebhookEndpointResource =
+        OrganizationDeletedWebhookEndpointResource(client.request("DELETE", "/organization/webhook_endpoints/${pathSegment(webhookEndpointId)}", null, query, options.copy(admin = true)).json().jsonObject)
+
+    /** GET /organization/webhook_endpoints */
+    suspend fun list(query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointListResource =
+        OrganizationWebhookEndpointListResource(client.request("GET", "/organization/webhook_endpoints", null, query, options.copy(admin = true)).json().jsonObject)
+
+    suspend fun list(query: ListOrganizationWebhookEndpointsQuery, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointListResource =
+        list(query.json, options)
+
+    /** GET /organization/webhook_endpoints */
+    fun listPages(query: JsonObject? = null, options: RequestOptions = RequestOptions()): Flow<OrganizationWebhookEndpointListResource> =
+        client.pages("GET", "/organization/webhook_endpoints", null, query, options.copy(admin = true), pagination = Pagination.CURSOR).map { OrganizationWebhookEndpointListResource(it) }
+
+    fun listPages(query: ListOrganizationWebhookEndpointsQuery, options: RequestOptions = RequestOptions()): Flow<OrganizationWebhookEndpointListResource> =
+        listPages(query.json, options)
+
+    /** GET /organization/webhook_endpoints/{webhook_endpoint_id} */
+    suspend fun retrieve(webhookEndpointId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointBody =
+        OrganizationWebhookEndpointBody(client.request("GET", "/organization/webhook_endpoints/${pathSegment(webhookEndpointId)}", null, query, options.copy(admin = true)).json().jsonObject)
+
+    /** POST /organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret */
+    suspend fun rotateSecret(webhookEndpointId: String, body: JsonObject = JsonObject(emptyMap()), query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointWithSecretResource =
+        OrganizationWebhookEndpointWithSecretResource(client.request("POST", "/organization/webhook_endpoints/${pathSegment(webhookEndpointId)}/rotate_secret", body, query, options.copy(admin = true)).json().jsonObject)
+
+    suspend fun rotateSecret(webhookEndpointId: String, body: OrganizationRotateSecretBody, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointWithSecretResource =
+        rotateSecret(webhookEndpointId, body.json, query, options)
+
+    /** POST /organization/webhook_endpoints/{webhook_endpoint_id}/test */
+    suspend fun test(webhookEndpointId: String, body: JsonObject, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointTestResultResource =
+        OrganizationWebhookEndpointTestResultResource(client.request("POST", "/organization/webhook_endpoints/${pathSegment(webhookEndpointId)}/test", body, query, options.copy(admin = true)).json().jsonObject)
+
+    suspend fun test(webhookEndpointId: String, body: OrganizationTestEndpointBody, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointTestResultResource =
+        test(webhookEndpointId, body.json, query, options)
+
+    /** POST /organization/webhook_endpoints/{webhook_endpoint_id} */
+    suspend fun update(webhookEndpointId: String, body: JsonObject = JsonObject(emptyMap()), query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointBody =
+        OrganizationWebhookEndpointBody(client.request("POST", "/organization/webhook_endpoints/${pathSegment(webhookEndpointId)}", body, query, options.copy(admin = true)).json().jsonObject)
+
+    suspend fun update(webhookEndpointId: String, body: OrganizationUpdateEndpointBody, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEndpointBody =
+        update(webhookEndpointId, body.json, query, options)
+
+}
+
+class AdminOrganizationWebhooksEventTypesResource internal constructor(internal val client: OpenAIClient) {
+    /** GET /organization/webhook_event_types */
+    suspend fun list(query: JsonObject? = null, options: RequestOptions = RequestOptions()): OrganizationWebhookEventTypeListResource =
+        OrganizationWebhookEventTypeListResource(client.request("GET", "/organization/webhook_event_types", null, query, options.copy(admin = true)).json().jsonObject)
 
 }
 
@@ -1900,6 +2008,7 @@ class BetaAgentsSessionsResource internal constructor(internal val client: OpenA
     val artifacts: BetaAgentsSessionsArtifactsResource get() = BetaAgentsSessionsArtifactsResource(client)
     val events: BetaAgentsSessionsEventsResource get() = BetaAgentsSessionsEventsResource(client)
     val items: BetaAgentsSessionsItemsResource get() = BetaAgentsSessionsItemsResource(client)
+    val outcomeEvaluations: BetaAgentsSessionsOutcomeEvaluationsResource get() = BetaAgentsSessionsOutcomeEvaluationsResource(client)
     val subagents: BetaAgentsSessionsSubagentsResource get() = BetaAgentsSessionsSubagentsResource(client)
     val traces: BetaAgentsSessionsTracesResource get() = BetaAgentsSessionsTracesResource(client)
     val turns: BetaAgentsSessionsTurnsResource get() = BetaAgentsSessionsTurnsResource(client)
@@ -2012,6 +2121,27 @@ class BetaAgentsSessionsItemsResource internal constructor(internal val client: 
 
     fun listPages(sessionId: String, query: ListAgentSessionItemsQuery, options: RequestOptions = RequestOptions()): Flow<SessionItemListResource> =
         listPages(sessionId, query.json, options)
+
+}
+
+class BetaAgentsSessionsOutcomeEvaluationsResource internal constructor(internal val client: OpenAIClient) {
+    /** GET /agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations */
+    suspend fun list(sessionId: String, outcomeId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OutcomeEvaluationListResource =
+        OutcomeEvaluationListResource(client.request("GET", "/agents/sessions/${pathSegment(sessionId)}/outcomes/${pathSegment(outcomeId)}/evaluations", null, query, options.copy(headers = mapOf("OpenAI-Beta" to "agents=v1") + options.headers)).json().jsonObject)
+
+    suspend fun list(sessionId: String, outcomeId: String, query: ListAgentSessionOutcomeEvaluationsQuery, options: RequestOptions = RequestOptions()): OutcomeEvaluationListResource =
+        list(sessionId, outcomeId, query.json, options)
+
+    /** GET /agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations */
+    fun listPages(sessionId: String, outcomeId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): Flow<OutcomeEvaluationListResource> =
+        client.pages("GET", "/agents/sessions/${pathSegment(sessionId)}/outcomes/${pathSegment(outcomeId)}/evaluations", null, query, options.copy(headers = mapOf("OpenAI-Beta" to "agents=v1") + options.headers), pagination = Pagination.CURSOR).map { OutcomeEvaluationListResource(it) }
+
+    fun listPages(sessionId: String, outcomeId: String, query: ListAgentSessionOutcomeEvaluationsQuery, options: RequestOptions = RequestOptions()): Flow<OutcomeEvaluationListResource> =
+        listPages(sessionId, outcomeId, query.json, options)
+
+    /** GET /agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id} */
+    suspend fun retrieve(sessionId: String, outcomeId: String, evaluationId: String, query: JsonObject? = null, options: RequestOptions = RequestOptions()): OutcomeEvaluationResource =
+        OutcomeEvaluationResource(client.request("GET", "/agents/sessions/${pathSegment(sessionId)}/outcomes/${pathSegment(outcomeId)}/evaluations/${pathSegment(evaluationId)}", null, query, options.copy(headers = mapOf("OpenAI-Beta" to "agents=v1") + options.headers)).json().jsonObject)
 
 }
 

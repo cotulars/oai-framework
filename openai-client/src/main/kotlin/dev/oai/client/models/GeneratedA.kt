@@ -78,7 +78,7 @@ class AdditionalTools(json: JsonObject) : ApiModel(json) {
         type: String = "additional_tools",
         id: String,
         role: String,
-        tools: List<Tool>,
+        tools: List<ReplayTool>,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "type" to type,
@@ -89,7 +89,7 @@ class AdditionalTools(json: JsonObject) : ApiModel(json) {
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
-    val tools: List<Tool>? get() = value("tools")?.let { it.jsonArray.map { Tool(it.jsonObject) } }
+    val tools: List<ReplayTool>? get() = value("tools")?.let { it.jsonArray.map { ReplayTool(it.jsonObject) } }
 }
 
 class AdditionalToolsItemParam(json: JsonObject) : ApiModel(json) {
@@ -97,7 +97,7 @@ class AdditionalToolsItemParam(json: JsonObject) : ApiModel(json) {
         id: String? = null,
         type: String = "additional_tools",
         role: String = "developer",
-        tools: List<Tool>,
+        tools: List<ReplayTool>,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "id" to id,
@@ -108,7 +108,7 @@ class AdditionalToolsItemParam(json: JsonObject) : ApiModel(json) {
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
-    val tools: List<Tool>? get() = value("tools")?.let { it.jsonArray.map { Tool(it.jsonObject) } }
+    val tools: List<ReplayTool>? get() = value("tools")?.let { it.jsonArray.map { ReplayTool(it.jsonObject) } }
 }
 
 class AdminApiKey(json: JsonObject) : ApiModel(json) {
@@ -314,6 +314,132 @@ class AgentEnvironmentListResource(json: JsonObject) : ApiModel(json) {
     val hasMore: Boolean? get() = value("has_more")?.let { it.jsonPrimitive.boolean }
 }
 
+class AgentEnvironmentParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: AgentEnvironmentParamNone) : this(value.json)
+    constructor(value: AgentEnvironmentParamOpenaiHosted) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "none" -> AgentEnvironmentParamNone(json)
+        "openai_hosted" -> AgentEnvironmentParamOpenaiHosted(json)
+        else -> null
+    }
+}
+
+class AgentEnvironmentParamNone(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "none",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
+class AgentEnvironmentParamOpenaiHosted(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "openai_hosted",
+        packages: EnvironmentPackagesParam? = null,
+        setupCommands: List<SetupCommandParam>? = null,
+        network: NetworkPolicyParam? = null,
+        desktop: DesktopParam? = null,
+        env: JsonObject? = null,
+        capabilityDirectories: List<String>? = null,
+        skills: List<HostedSkillParam>? = null,
+        plugins: List<HostedPluginParamInline>? = null,
+        files: List<HostedEnvironmentFileParam>? = null,
+        containerSize: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "packages" to packages,
+        "setup_commands" to setupCommands,
+        "network" to network,
+        "desktop" to desktop,
+        "env" to env,
+        "capability_directories" to capabilityDirectories,
+        "skills" to skills,
+        "plugins" to plugins,
+        "files" to files,
+        "container_size" to containerSize
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val packages: EnvironmentPackagesParam? get() = value("packages")?.let { EnvironmentPackagesParam(it.jsonObject) }
+    val setupCommands: List<SetupCommandParam>? get() = value("setup_commands")?.let { it.jsonArray.map { SetupCommandParam(it.jsonObject) } }
+    val network: NetworkPolicyParam? get() = value("network")?.let { NetworkPolicyParam(it.jsonObject) }
+    val desktop: DesktopParam? get() = value("desktop")?.let { DesktopParam(it.jsonObject) }
+    val env: JsonObject? get() = value("env")?.let { it.jsonObject }
+    val capabilityDirectories: List<String>? get() = value("capability_directories")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val skills: List<HostedSkillParam>? get() = value("skills")?.let { it.jsonArray.map { HostedSkillParam(it.jsonObject) } }
+    val plugins: List<HostedPluginParamInline>? get() = value("plugins")?.let { it.jsonArray.map { HostedPluginParamInline(it.jsonObject) } }
+    val files: List<HostedEnvironmentFileParam>? get() = value("files")?.let { it.jsonArray.map { HostedEnvironmentFileParam(it.jsonObject) } }
+    val containerSize: String? get() = value("container_size")?.let { it.jsonPrimitive.content }
+}
+
+class AgentEnvironmentResource(json: JsonObject) : ApiModel(json) {
+    constructor(value: AgentEnvironmentResourceNone) : this(value.json)
+    constructor(value: AgentEnvironmentResourceOpenaiHosted) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "none" -> AgentEnvironmentResourceNone(json)
+        "openai_hosted" -> AgentEnvironmentResourceOpenaiHosted(json)
+        else -> null
+    }
+}
+
+class AgentEnvironmentResourceNone(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "none",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
+class AgentEnvironmentResourceOpenaiHosted(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "openai_hosted",
+        containerSize: String?,
+        packages: EnvironmentPackagesResource,
+        network: NetworkPolicyResource?,
+        desktop: DesktopResource?,
+        skills: List<AgentEnvironmentSkillResourceSkillReference>? = null,
+        setupCommands: List<SetupCommandResource>?,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "container_size" to (containerSize ?: JsonNull),
+        "packages" to packages,
+        "network" to (network ?: JsonNull),
+        "desktop" to (desktop ?: JsonNull),
+        "skills" to skills,
+        "setup_commands" to (setupCommands ?: JsonNull)
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val containerSize: String? get() = value("container_size")?.let { it.jsonPrimitive.content }
+    val packages: EnvironmentPackagesResource? get() = value("packages")?.let { EnvironmentPackagesResource(it.jsonObject) }
+    val network: NetworkPolicyResource? get() = value("network")?.let { NetworkPolicyResource(it.jsonObject) }
+    val desktop: DesktopResource? get() = value("desktop")?.let { DesktopResource(it.jsonObject) }
+    val skills: List<AgentEnvironmentSkillResourceSkillReference>? get() = value("skills")?.let { it.jsonArray.map { AgentEnvironmentSkillResourceSkillReference(it.jsonObject) } }
+    val setupCommands: List<SetupCommandResource>? get() = value("setup_commands")?.let { it.jsonArray.map { SetupCommandResource(it.jsonObject) } }
+}
+
+class AgentEnvironmentSkillResourceSkillReference(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "skill_reference",
+        skillId: String,
+        version: String?,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "skill_id" to skillId,
+        "version" to (version ?: JsonNull)
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val skillId: String? get() = value("skill_id")?.let { it.jsonPrimitive.content }
+    val version: String? get() = value("version")?.let { it.jsonPrimitive.content }
+}
+
 class AgentListResource(json: JsonObject) : ApiModel(json) {
     constructor(
         `object`: String = "list",
@@ -404,6 +530,7 @@ class AgentResource(json: JsonObject) : ApiModel(json) {
         updatedAt: Long,
         name: String?,
         metadata: JsonObject,
+        defaultEnvironment: AgentEnvironmentResource? = null,
         model: String,
         reasoning: ReasoningResource,
         text: TextResource,
@@ -421,6 +548,7 @@ class AgentResource(json: JsonObject) : ApiModel(json) {
         "updated_at" to updatedAt,
         "name" to (name ?: JsonNull),
         "metadata" to metadata,
+        "default_environment" to defaultEnvironment,
         "model" to model,
         "reasoning" to reasoning,
         "text" to text,
@@ -437,6 +565,7 @@ class AgentResource(json: JsonObject) : ApiModel(json) {
     val updatedAt: Long? get() = value("updated_at")?.let { it.jsonPrimitive.long }
     val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
     val metadata: JsonObject? get() = value("metadata")?.let { it.jsonObject }
+    val defaultEnvironment: AgentEnvironmentResource? get() = value("default_environment")?.let { AgentEnvironmentResource(it.jsonObject) }
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
     val reasoning: ReasoningResource? get() = value("reasoning")?.let { ReasoningResource(it.jsonObject) }
     val text: TextResource? get() = value("text")?.let { TextResource(it.jsonObject) }
@@ -459,6 +588,19 @@ class AgentSessionActionRequiredPayloadResource(json: JsonObject) : ApiModel(jso
     ))
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val requiredAction: AgentSessionRequiredActionPayloadResource? get() = value("required_action")?.let { AgentSessionRequiredActionPayloadResource(it.jsonObject) }
+}
+
+class AgentSessionAsyncActionRequestedPayloadResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        id: String,
+        requestedAction: AgentSessionRequestedActionPayloadResource,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "id" to id,
+        "requested_action" to requestedAction
+    ))
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val requestedAction: AgentSessionRequestedActionPayloadResource? get() = value("requested_action")?.let { AgentSessionRequestedActionPayloadResource(it.jsonObject) }
 }
 
 class AgentSessionConnectPayloadResource(json: JsonObject) : ApiModel(json) {
@@ -504,6 +646,22 @@ class AgentSessionEnvironmentPayloadResource(json: JsonObject) : ApiModel(json) 
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val environmentId: String? get() = value("environment_id")?.let { it.jsonPrimitive.content }
     val environmentType: String? get() = value("environment_type")?.let { it.jsonPrimitive.content }
+}
+
+class AgentSessionRequestedActionPayloadResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "function_call",
+        turnId: String,
+        callId: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "turn_id" to turnId,
+        "call_id" to callId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val turnId: String? get() = value("turn_id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
 }
 
 class AgentSessionRequiredActionPayloadResource(json: JsonObject) : ApiModel(json) {
@@ -1627,6 +1785,13 @@ class AssistantStreamEvent(json: JsonObject) : ApiModel(json) {
     constructor(value: MessageStreamEvent) : this(value.json)
     constructor(value: ErrorEvent) : this(value.json)
     constructor(value: DoneEvent) : this(value.json)
+}
+
+class AssistantTextParam(json: JsonElement) : UnionValue(json) {
+    constructor(value: SessionTextParam) : this(encodeValue(value))
+    fun asSessionTextParam(): SessionTextParam = SessionTextParam(json)
+    constructor(value: List<SessionOutputTextParamOutputText>) : this(encodeValue(value))
+    fun asListOfSessionOutputTextParamOutputText(): List<SessionOutputTextParamOutputText> = json.jsonArray.map { SessionOutputTextParamOutputText(it.jsonObject) }
 }
 
 class AssistantToolsCode(json: JsonObject) : ApiModel(json) {

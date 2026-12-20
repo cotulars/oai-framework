@@ -13,6 +13,7 @@ class UpdateAgentParams(json: JsonObject) : ApiModel(json) {
         instructions: String? = null,
         multiAgent: MultiAgentConfigCurrentParam? = null,
         compaction: CompactionParam? = null,
+        defaultEnvironment: AgentEnvironmentParam? = null,
         metadata: JsonObject? = null,
         name: String? = null,
         tools: List<PersistedAgentToolConfigParam>? = null,
@@ -26,6 +27,7 @@ class UpdateAgentParams(json: JsonObject) : ApiModel(json) {
         "instructions" to instructions,
         "multi_agent" to multiAgent,
         "compaction" to compaction,
+        "default_environment" to defaultEnvironment,
         "metadata" to metadata,
         "name" to name,
         "tools" to tools
@@ -38,6 +40,7 @@ class UpdateAgentParams(json: JsonObject) : ApiModel(json) {
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
     val multiAgent: MultiAgentConfigCurrentParam? get() = value("multi_agent")?.let { MultiAgentConfigCurrentParam(it.jsonObject) }
     val compaction: CompactionParam? get() = value("compaction")?.let { CompactionParam(it.jsonObject) }
+    val defaultEnvironment: AgentEnvironmentParam? get() = value("default_environment")?.let { AgentEnvironmentParam(it.jsonObject) }
     val metadata: JsonObject? get() = value("metadata")?.let { it.jsonObject }
     val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
     val tools: List<PersistedAgentToolConfigParam>? get() = value("tools")?.let { it.jsonArray.map { PersistedAgentToolConfigParam(it.jsonObject) } }
@@ -45,6 +48,7 @@ class UpdateAgentParams(json: JsonObject) : ApiModel(json) {
 
 class UpdateAgentSessionParams(json: JsonObject) : ApiModel(json) {
     constructor(
+        expiresAfter: SessionExpirationParam? = null,
         accessPrograms: AccessProgramsUpdateParam? = null,
         promptCacheOptions: PromptCacheOptionsParam2? = null,
         vaultIds: List<String>? = null,
@@ -54,6 +58,7 @@ class UpdateAgentSessionParams(json: JsonObject) : ApiModel(json) {
         metadata: JsonObject? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
+        "expires_after" to expiresAfter,
         "access_programs" to accessPrograms,
         "prompt_cache_options" to promptCacheOptions,
         "vault_ids" to vaultIds,
@@ -62,6 +67,7 @@ class UpdateAgentSessionParams(json: JsonObject) : ApiModel(json) {
         "agent" to agent,
         "metadata" to metadata
     ))
+    val expiresAfter: SessionExpirationParam? get() = value("expires_after")?.let { SessionExpirationParam(it.jsonObject) }
     val accessPrograms: AccessProgramsUpdateParam? get() = value("access_programs")?.let { AccessProgramsUpdateParam(it.jsonObject) }
     val promptCacheOptions: PromptCacheOptionsParam2? get() = value("prompt_cache_options")?.let { PromptCacheOptionsParam2(it.jsonObject) }
     val vaultIds: List<String>? get() = value("vault_ids")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
@@ -330,6 +336,16 @@ class UpdateOrganizationSpendLimitBody(json: JsonObject) : ApiModel(json) {
     val notificationChannel: SpendLimitEmailNotificationChannelParams? get() = value("notification_channel")?.let { SpendLimitEmailNotificationChannelParams(it.jsonObject) }
 }
 
+class UpdateOrganizationTextWatermarkingBody(json: JsonObject) : ApiModel(json) {
+    constructor(
+        enabledModelIds: List<String>? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "enabled_model_ids" to enabledModelIds
+    ))
+    val enabledModelIds: List<String>? get() = value("enabled_model_ids")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
 class UpdatePlatformWorkloadIdentityFederationRuleBody(json: JsonObject) : ApiModel(json) {
     constructor(
         name: String? = null,
@@ -494,6 +510,19 @@ class UpdateProjectSpendLimitBody(json: JsonObject) : ApiModel(json) {
     val currency: String? get() = value("currency")?.let { it.jsonPrimitive.content }
     val interval: String? get() = value("interval")?.let { it.jsonPrimitive.content }
     val notificationChannel: SpendLimitEmailNotificationChannelParams? get() = value("notification_channel")?.let { SpendLimitEmailNotificationChannelParams(it.jsonObject) }
+}
+
+class UpdateProjectTextWatermarkingBody(json: JsonObject) : ApiModel(json) {
+    constructor(
+        enabledModelIds: List<String>? = null,
+        source: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "enabled_model_ids" to enabledModelIds,
+        "source" to source
+    ))
+    val enabledModelIds: List<String>? get() = value("enabled_model_ids")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val source: String? get() = value("source")?.let { it.jsonPrimitive.content }
 }
 
 class UpdateSessionAgentParam(json: JsonObject) : ApiModel(json) {

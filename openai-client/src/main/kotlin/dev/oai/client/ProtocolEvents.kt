@@ -42,6 +42,34 @@ sealed class LiveEvent(final override val raw: JsonObject) : ProtocolEvent {
         val id get() = delegation.string("id")
         val target get() = delegation.string("target")
         val responseId get() = delegation.optionalString("response_id")
+        val videoFrameCount get() = delegation["video_frame_count"]?.jsonPrimitive?.intOrNull
+    }
+    /** Join all chunks for the same delegation and frame before decoding the base64 payload. */
+    class DelegationVideoDelta(raw: JsonObject) : LiveEvent(raw) {
+        val delegationId get() = raw.string("delegation_id")
+        val frameIndex get() = raw.getValue("frame_index").jsonPrimitive.long
+        val offsetMs get() = raw.getValue("offset_ms").jsonPrimitive.long
+        val mimeType get() = raw.string("mime_type")
+        val chunkIndex get() = raw.getValue("chunk_index").jsonPrimitive.int
+        val chunkCount get() = raw.getValue("chunk_count").jsonPrimitive.int
+        val delta get() = raw.string("delta")
+
+        companion object {
+            /** Decode exactly one frame, rejecting incomplete, duplicate or mixed chunks. */
+            fun decodeFrame(chunks: Collection<DelegationVideoDelta>): ByteArray {
+                val sorted = chunks.sortedBy { it.chunkIndex }
+                val frame = requireNotNull(sorted.firstOrNull()) { "No video chunks" }
+                require(sorted.size == frame.chunkCount) { "Incomplete video frame" }
+                sorted.forEachIndexed { index, part ->
+                    require(part.chunkIndex == index && part.chunkCount == frame.chunkCount &&
+                        part.delegationId == frame.delegationId && part.frameIndex == frame.frameIndex &&
+                        part.mimeType == frame.mimeType && part.offsetMs == frame.offsetMs) {
+                        "Duplicate or mismatched video chunks"
+                    }
+                }
+                return Base64.getDecoder().decode(sorted.joinToString("") { it.delta })
+            }
+        }
     }
     class Response(raw: JsonObject) : LiveEvent(raw) {
         val delegationId get() = raw.optionalString("delegation_id")
@@ -67,6 +95,7 @@ sealed class LiveEvent(final override val raw: JsonObject) : ProtocolEvent {
             "session.output_audio.delta" -> AudioDelta(raw)
             "session.input_transcript.delta", "session.output_transcript.delta" -> TranscriptDelta(raw)
             "session.delegation.created" -> DelegationCreated(raw)
+            "session.delegation.video.delta" -> DelegationVideoDelta(raw)
             "response.event" -> Response(raw)
             "decision.event" -> Decision(raw)
             "error" -> Error(raw)

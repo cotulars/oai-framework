@@ -403,6 +403,22 @@ class McpOauthTokenEndpointAuthResourceNone(json: JsonObject) : ApiModel(json) {
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
 }
 
+class McpToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "mcp",
+        serverLabel: String,
+        name: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "server_label" to serverLabel,
+        "name" to name
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val serverLabel: String? get() = value("server_label")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+}
+
 class McpTransportConfigParam(json: JsonObject) : ApiModel(json) {
     constructor(value: McpTransportConfigParamHttp) : this(value.json)
     constructor(value: McpTransportConfigParamStdio) : this(value.json)

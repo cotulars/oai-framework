@@ -140,6 +140,49 @@
       "input": "q2",
       "previous_response_id": "r",
       "type": "response.steer"
+    },
+    {
+      "buffer_id": "clip",
+      "content": {
+        "format": {
+          "sample_rate": 24000,
+          "type": "audio/pcm"
+        },
+        "type": "input_audio"
+      },
+      "stream_id": "lane",
+      "type": "content_part_buffer.create"
+    },
+    {
+      "buffer_id": "clip",
+      "data": "AQI=",
+      "stream_id": "lane",
+      "type": "content_part_buffer.append"
+    },
+    {
+      "buffer_id": "clip",
+      "stream_id": "lane",
+      "type": "content_part_buffer.delete"
+    },
+    {
+      "input": [
+        {
+          "content": [
+            {
+              "text": "Describe the clip",
+              "type": "input_text"
+            },
+            {
+              "buffer_id": "tone",
+              "type": "content_part_buffer_reference"
+            }
+          ],
+          "role": "user"
+        }
+      ],
+      "model": "m",
+      "store": false,
+      "type": "response.create"
     }
   ],
   "sideband": [

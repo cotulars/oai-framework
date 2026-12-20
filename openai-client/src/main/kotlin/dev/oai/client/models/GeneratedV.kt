@@ -668,6 +668,32 @@ class VectorStoreSearchResultsPage(json: JsonObject) : ApiModel(json) {
     val nextPage: String? get() = value("next_page")?.let { it.jsonPrimitive.content }
 }
 
+class VideoAudio(json: JsonObject) : ApiModel(json) {
+    constructor(
+        startSeconds: Double,
+        audioUrl: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "start_seconds" to startSeconds,
+        "audio_url" to audioUrl
+    ))
+    val startSeconds: Double? get() = value("start_seconds")?.let { it.jsonPrimitive.double }
+    val audioUrl: String? get() = value("audio_url")?.let { it.jsonPrimitive.content }
+}
+
+class VideoAudioParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        startSeconds: Double,
+        audioUrl: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "start_seconds" to startSeconds,
+        "audio_url" to audioUrl
+    ))
+    val startSeconds: Double? get() = value("start_seconds")?.let { it.jsonPrimitive.double }
+    val audioUrl: String? get() = value("audio_url")?.let { it.jsonPrimitive.content }
+}
+
 class VideoCharacterResource(json: JsonObject) : ApiModel(json) {
     constructor(
         id: String?,
@@ -682,6 +708,143 @@ class VideoCharacterResource(json: JsonObject) : ApiModel(json) {
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
     val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
+}
+
+class VideoCrop(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        x: Long,
+        y: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height,
+        "x" to x,
+        "y" to y
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+    val x: Long? get() = value("x")?.let { it.jsonPrimitive.long }
+    val y: Long? get() = value("y")?.let { it.jsonPrimitive.long }
+}
+
+class VideoCropParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        x: Long,
+        y: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height,
+        "x" to x,
+        "y" to y
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+    val x: Long? get() = value("x")?.let { it.jsonPrimitive.long }
+    val y: Long? get() = value("y")?.let { it.jsonPrimitive.long }
+}
+
+class VideoDimensions(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+}
+
+class VideoDimensionsParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+}
+
+class VideoFrame(json: JsonObject) : ApiModel(json) {
+    constructor(
+        timestampSeconds: Double,
+        imageUrl: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "timestamp_seconds" to timestampSeconds,
+        "image_url" to imageUrl
+    ))
+    val timestampSeconds: Double? get() = value("timestamp_seconds")?.let { it.jsonPrimitive.double }
+    val imageUrl: String? get() = value("image_url")?.let { it.jsonPrimitive.content }
+}
+
+class VideoFrameOptions(json: JsonObject) : ApiModel(json) {
+    constructor(
+        fps: Double,
+        size: VideoDimensions? = null,
+        crop: VideoCrop? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "fps" to fps,
+        "size" to size,
+        "crop" to crop
+    ))
+    val fps: Double? get() = value("fps")?.let { it.jsonPrimitive.double }
+    val size: VideoDimensions? get() = value("size")?.let { VideoDimensions(it.jsonObject) }
+    val crop: VideoCrop? get() = value("crop")?.let { VideoCrop(it.jsonObject) }
+}
+
+class VideoFrameOptionsParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        fps: Double,
+        size: VideoDimensionsParam? = null,
+        crop: VideoCropParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "fps" to fps,
+        "size" to size,
+        "crop" to crop
+    ))
+    val fps: Double? get() = value("fps")?.let { it.jsonPrimitive.double }
+    val size: VideoDimensionsParam? get() = value("size")?.let { VideoDimensionsParam(it.jsonObject) }
+    val crop: VideoCropParam? get() = value("crop")?.let { VideoCropParam(it.jsonObject) }
+}
+
+class VideoFrameParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        timestampSeconds: Double,
+        imageUrl: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "timestamp_seconds" to timestampSeconds,
+        "image_url" to imageUrl
+    ))
+    val timestampSeconds: Double? get() = value("timestamp_seconds")?.let { it.jsonPrimitive.double }
+    val imageUrl: String? get() = value("image_url")?.let { it.jsonPrimitive.content }
+}
+
+class VideoInputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: VideoMetadataCallItemParam) : this(value.json)
+    constructor(value: VideoReadCallItemParam) : this(value.json)
+    constructor(value: VideoMetadataCallOutputItemParam) : this(value.json)
+    constructor(value: VideoReadCallOutputItemParam) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "video_metadata_call" -> VideoMetadataCallItemParam(json)
+        "video_read_call" -> VideoReadCallItemParam(json)
+        "video_metadata_call_output" -> VideoMetadataCallOutputItemParam(json)
+        "video_read_call_output" -> VideoReadCallOutputItemParam(json)
+        else -> null
+    }
 }
 
 class VideoListResource(json: JsonObject) : ApiModel(json) {
@@ -706,6 +869,340 @@ class VideoListResource(json: JsonObject) : ApiModel(json) {
     val hasMore: Boolean? get() = value("has_more")?.let { it.jsonPrimitive.boolean }
 }
 
+class VideoMedia(json: JsonObject) : ApiModel(json) {
+    constructor(
+        frames: List<VideoFrame>? = null,
+        audio: VideoAudio? = null,
+        promptCacheBreakpoint: PromptCacheBreakpointConfig? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "frames" to frames,
+        "audio" to audio,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val frames: List<VideoFrame>? get() = value("frames")?.let { it.jsonArray.map { VideoFrame(it.jsonObject) } }
+    val audio: VideoAudio? get() = value("audio")?.let { VideoAudio(it.jsonObject) }
+    val promptCacheBreakpoint: PromptCacheBreakpointConfig? get() = value("prompt_cache_breakpoint")?.let { PromptCacheBreakpointConfig(it.jsonObject) }
+}
+
+class VideoMediaParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        frames: List<VideoFrameParam>? = null,
+        audio: VideoAudioParam? = null,
+        promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "frames" to frames,
+        "audio" to audio,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val frames: List<VideoFrameParam>? get() = value("frames")?.let { it.jsonArray.map { VideoFrameParam(it.jsonObject) } }
+    val audio: VideoAudioParam? get() = value("audio")?.let { VideoAudioParam(it.jsonObject) }
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { PromptCacheBreakpointParam(it.jsonObject) }
+}
+
+class VideoMetadata(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        durationSeconds: Double,
+        sourceFps: Double? = null,
+        hasAudio: Boolean,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height,
+        "duration_seconds" to durationSeconds,
+        "source_fps" to sourceFps,
+        "has_audio" to hasAudio
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+    val durationSeconds: Double? get() = value("duration_seconds")?.let { it.jsonPrimitive.double }
+    val sourceFps: Double? get() = value("source_fps")?.let { it.jsonPrimitive.double }
+    val hasAudio: Boolean? get() = value("has_audio")?.let { it.jsonPrimitive.boolean }
+}
+
+class VideoMetadataCall(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "video_metadata_call",
+        id: String,
+        callId: String,
+        execution: String,
+        fileId: String? = null,
+        videoId: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "execution" to execution,
+        "file_id" to fileId,
+        "video_id" to videoId
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+}
+
+class VideoMetadataCallItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        callId: String,
+        type: String = "video_metadata_call",
+        id: String,
+        execution: String,
+        videoId: String? = null,
+        fileId: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "call_id" to callId,
+        "type" to type,
+        "id" to id,
+        "execution" to execution,
+        "video_id" to videoId,
+        "file_id" to fileId
+    ))
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+}
+
+class VideoMetadataCallOutput(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "video_metadata_call_output",
+        id: String,
+        callId: String,
+        execution: String,
+        output: VideoMetadataCallOutputOutput,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "execution" to execution,
+        "output" to output
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val output: VideoMetadataCallOutputOutput? get() = value("output")?.let { VideoMetadataCallOutputOutput(it) }
+}
+
+class VideoMetadataCallOutputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        callId: String,
+        type: String = "video_metadata_call_output",
+        id: String? = null,
+        execution: String? = null,
+        output: VideoMetadataCallOutputItemParamOutput,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "call_id" to callId,
+        "type" to type,
+        "id" to id,
+        "execution" to execution,
+        "output" to output
+    ))
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val output: VideoMetadataCallOutputItemParamOutput? get() = value("output")?.let { VideoMetadataCallOutputItemParamOutput(it) }
+}
+
+class VideoMetadataCallOutputItemParamOutput(json: JsonElement) : UnionValue(json) {
+    constructor(value: VideoMetadataParam) : this(encodeValue(value))
+    fun asVideoMetadataParam(): VideoMetadataParam = VideoMetadataParam(json.jsonObject)
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+}
+
+class VideoMetadataCallOutputOutput(json: JsonElement) : UnionValue(json) {
+    constructor(value: VideoMetadata) : this(encodeValue(value))
+    fun asVideoMetadata(): VideoMetadata = VideoMetadata(json.jsonObject)
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+}
+
+class VideoMetadataParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        width: Long,
+        height: Long,
+        durationSeconds: Double,
+        sourceFps: Double? = null,
+        hasAudio: Boolean,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "width" to width,
+        "height" to height,
+        "duration_seconds" to durationSeconds,
+        "source_fps" to sourceFps,
+        "has_audio" to hasAudio
+    ))
+    val width: Long? get() = value("width")?.let { it.jsonPrimitive.long }
+    val height: Long? get() = value("height")?.let { it.jsonPrimitive.long }
+    val durationSeconds: Double? get() = value("duration_seconds")?.let { it.jsonPrimitive.double }
+    val sourceFps: Double? get() = value("source_fps")?.let { it.jsonPrimitive.double }
+    val hasAudio: Boolean? get() = value("has_audio")?.let { it.jsonPrimitive.boolean }
+}
+
+class VideoReadCall(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "video_read_call",
+        id: String,
+        callId: String,
+        status: String,
+        execution: String? = null,
+        fileId: String? = null,
+        videoId: String? = null,
+        startSeconds: Double? = null,
+        endSeconds: Double? = null,
+        compression: Double? = null,
+        modalities: List<String>? = null,
+        frames: VideoFrameOptions? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "status" to status,
+        "execution" to execution,
+        "file_id" to fileId,
+        "video_id" to videoId,
+        "start_seconds" to startSeconds,
+        "end_seconds" to endSeconds,
+        "compression" to compression,
+        "modalities" to modalities,
+        "frames" to frames
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val startSeconds: Double? get() = value("start_seconds")?.let { it.jsonPrimitive.double }
+    val endSeconds: Double? get() = value("end_seconds")?.let { it.jsonPrimitive.double }
+    val compression: Double? get() = value("compression")?.let { it.jsonPrimitive.double }
+    val modalities: List<String>? get() = value("modalities")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val frames: VideoFrameOptions? get() = value("frames")?.let { VideoFrameOptions(it.jsonObject) }
+}
+
+class VideoReadCallItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        callId: String,
+        type: String = "video_read_call",
+        id: String,
+        videoId: String? = null,
+        fileId: String? = null,
+        compression: Double? = null,
+        frames: VideoFrameOptionsParam? = null,
+        status: String = "completed",
+        execution: String,
+        startSeconds: Double,
+        endSeconds: Double,
+        modalities: List<String>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "call_id" to callId,
+        "type" to type,
+        "id" to id,
+        "video_id" to videoId,
+        "file_id" to fileId,
+        "compression" to compression,
+        "frames" to frames,
+        "status" to status,
+        "execution" to execution,
+        "start_seconds" to startSeconds,
+        "end_seconds" to endSeconds,
+        "modalities" to modalities
+    ))
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val videoId: String? get() = value("video_id")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val compression: Double? get() = value("compression")?.let { it.jsonPrimitive.double }
+    val frames: VideoFrameOptionsParam? get() = value("frames")?.let { VideoFrameOptionsParam(it.jsonObject) }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val startSeconds: Double? get() = value("start_seconds")?.let { it.jsonPrimitive.double }
+    val endSeconds: Double? get() = value("end_seconds")?.let { it.jsonPrimitive.double }
+    val modalities: List<String>? get() = value("modalities")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
+class VideoReadCallOutput(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "video_read_call_output",
+        id: String,
+        callId: String,
+        execution: String,
+        status: String,
+        output: VideoReadCallOutputOutput? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "id" to id,
+        "call_id" to callId,
+        "execution" to execution,
+        "status" to status,
+        "output" to output
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val output: VideoReadCallOutputOutput? get() = value("output")?.let { VideoReadCallOutputOutput(it) }
+}
+
+class VideoReadCallOutputItemParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        callId: String,
+        type: String = "video_read_call_output",
+        id: String? = null,
+        execution: String,
+        status: String = "completed",
+        output: VideoReadCallOutputItemParamOutput,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "call_id" to callId,
+        "type" to type,
+        "id" to id,
+        "execution" to execution,
+        "status" to status,
+        "output" to output
+    ))
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
+    val output: VideoReadCallOutputItemParamOutput? get() = value("output")?.let { VideoReadCallOutputItemParamOutput(it) }
+}
+
+class VideoReadCallOutputItemParamOutput(json: JsonElement) : UnionValue(json) {
+    constructor(value: VideoMediaParam) : this(encodeValue(value))
+    fun asVideoMediaParam(): VideoMediaParam = VideoMediaParam(json.jsonObject)
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+}
+
+class VideoReadCallOutputOutput(json: JsonElement) : UnionValue(json) {
+    constructor(value: VideoMedia) : this(encodeValue(value))
+    fun asVideoMedia(): VideoMedia = VideoMedia(json.jsonObject)
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+}
+
 class VideoReferenceInputParam(json: JsonObject) : ApiModel(json) {
     constructor(
         id: String,
@@ -714,6 +1211,17 @@ class VideoReferenceInputParam(json: JsonObject) : ApiModel(json) {
         "id" to id
     ))
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+}
+
+class VideoReferenceParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: ClientVideoReferenceParam) : this(value.json)
+    constructor(value: HostedVideoReferenceParam) : this(value.json)
+    val execution: String? get() = (value("execution") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (execution) {
+        "client" -> ClientVideoReferenceParam(json)
+        "server" -> HostedVideoReferenceParam(json)
+        else -> null
+    }
 }
 
 class VideoResource(json: JsonObject) : ApiModel(json) {

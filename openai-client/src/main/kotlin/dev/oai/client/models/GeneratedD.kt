@@ -262,6 +262,13 @@ class DecisionInputOption2Item(json: JsonObject) : ApiModel(json) {
     constructor(value: DecisionInputCustomToolCallOutput) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
+        "message" -> when ((value("role") as? JsonPrimitive)?.content) {
+            "assistant" -> DecisionInputAssistantMessage(json)
+            "developer" -> DecisionInputDeveloperMessage(json)
+            "system" -> DecisionInputSystemMessage(json)
+            "user" -> DecisionInputUserMessage(json)
+            else -> null
+        }
         "function_call" -> DecisionInputFunctionCall(json)
         "function_call_output" -> DecisionInputFunctionCallOutput(json)
         "custom_tool_call" -> DecisionInputCustomToolCall(json)

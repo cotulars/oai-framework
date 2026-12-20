@@ -771,6 +771,19 @@
       "page": "",
       "path": "/organization/projects/{project_id}/spend_limit"
     },
+    "admin.organization.projects.text_watermarking.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/projects/{project_id}/text_watermarking"
+    },
+    "admin.organization.projects.text_watermarking.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/projects/{project_id}/text_watermarking"
+    },
     "admin.organization.projects.update": {
       "admin": true,
       "body": {},
@@ -939,6 +952,19 @@
       "page": "",
       "path": "/organization/spend_limit"
     },
+    "admin.organization.text_watermarking.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/text_watermarking"
+    },
+    "admin.organization.text_watermarking.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/text_watermarking"
+    },
     "admin.organization.usage.audio_speeches": {
       "admin": true,
       "method": "GET",
@@ -1098,6 +1124,64 @@
       "method": "POST",
       "page": "",
       "path": "/organization/users/{user_id}"
+    },
+    "admin.organization.webhooks.create": {
+      "admin": true,
+      "body": {
+        "event_types": [],
+        "name": "sample_name",
+        "url": "sample_url"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/webhook_endpoints"
+    },
+    "admin.organization.webhooks.delete": {
+      "admin": true,
+      "method": "DELETE",
+      "page": "",
+      "path": "/organization/webhook_endpoints/{webhook_endpoint_id}"
+    },
+    "admin.organization.webhooks.event_types.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/webhook_event_types"
+    },
+    "admin.organization.webhooks.list": {
+      "admin": true,
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/organization/webhook_endpoints"
+    },
+    "admin.organization.webhooks.retrieve": {
+      "admin": true,
+      "method": "GET",
+      "page": "",
+      "path": "/organization/webhook_endpoints/{webhook_endpoint_id}"
+    },
+    "admin.organization.webhooks.rotate_secret": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret"
+    },
+    "admin.organization.webhooks.test": {
+      "admin": true,
+      "body": {
+        "event_type": "sample_event_type"
+      },
+      "method": "POST",
+      "page": "",
+      "path": "/organization/webhook_endpoints/{webhook_endpoint_id}/test"
+    },
+    "admin.organization.webhooks.update": {
+      "admin": true,
+      "body": {},
+      "method": "POST",
+      "page": "",
+      "path": "/organization/webhook_endpoints/{webhook_endpoint_id}"
     },
     "admin.organization.workload_identity_providers.create": {
       "admin": true,
@@ -1650,9 +1734,7 @@
     "beta.agents.sessions.create": {
       "admin": false,
       "beta": "agents=v1",
-      "body": {
-        "environment": "sample_environment"
-      },
+      "body": {},
       "method": "POST",
       "page": "",
       "path": "/agents/sessions"
@@ -1696,6 +1778,20 @@
       "method": "GET",
       "page": "SyncCursorPage",
       "path": "/agents/sessions"
+    },
+    "beta.agents.sessions.outcome_evaluations.list": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "SyncCursorPage",
+      "path": "/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations"
+    },
+    "beta.agents.sessions.outcome_evaluations.retrieve": {
+      "admin": false,
+      "beta": "agents=v1",
+      "method": "GET",
+      "page": "",
+      "path": "/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id}"
     },
     "beta.agents.sessions.retrieve": {
       "admin": false,

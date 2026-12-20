@@ -181,6 +181,22 @@ class ListAgentSessionItemsQuery(json: JsonObject) : ApiModel(json) {
     val after: String? get() = value("after")?.let { it.jsonPrimitive.content }
 }
 
+class ListAgentSessionOutcomeEvaluationsQuery(json: JsonObject) : ApiModel(json) {
+    constructor(
+        limit: Long? = null,
+        order: String? = null,
+        after: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "limit" to limit,
+        "order" to order,
+        "after" to after
+    ))
+    val limit: Long? get() = value("limit")?.let { it.jsonPrimitive.long }
+    val order: String? get() = value("order")?.let { it.jsonPrimitive.content }
+    val after: String? get() = value("after")?.let { it.jsonPrimitive.content }
+}
+
 class ListAgentSessionSubagentItemsQuery(json: JsonObject) : ApiModel(json) {
     constructor(
         limit: Long? = null,
@@ -1038,6 +1054,22 @@ class ListOrganizationSpendAlertsQuery(json: JsonObject) : ApiModel(json) {
     val before: String? get() = value("before")?.let { it.jsonPrimitive.content }
 }
 
+class ListOrganizationWebhookEndpointsQuery(json: JsonObject) : ApiModel(json) {
+    constructor(
+        limit: Long? = null,
+        after: String? = null,
+        order: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "limit" to limit,
+        "after" to after,
+        "order" to order
+    ))
+    val limit: Long? get() = value("limit")?.let { it.jsonPrimitive.long }
+    val after: String? get() = value("after")?.let { it.jsonPrimitive.content }
+    val order: String? get() = value("order")?.let { it.jsonPrimitive.content }
+}
+
 class ListPaginatedFineTuningJobsQuery(json: JsonObject) : ApiModel(json) {
     constructor(
         after: String? = null,
@@ -1854,6 +1886,7 @@ class LiveCallAcceptSession(json: JsonObject) : ApiModel(json) {
         model: String,
         safetyIdentifier: String? = null,
         instructions: String? = null,
+        speechEagerness: String? = null,
         audio: LiveMediaSessionAudioParam? = null,
         delegation: Delegation? = null,
         triggers: List<LiveDecisionTriggerInputParam>? = null,
@@ -1865,6 +1898,7 @@ class LiveCallAcceptSession(json: JsonObject) : ApiModel(json) {
         "model" to model,
         "safety_identifier" to safetyIdentifier,
         "instructions" to instructions,
+        "speech_eagerness" to speechEagerness,
         "audio" to audio,
         "delegation" to delegation,
         "triggers" to triggers,
@@ -1875,6 +1909,7 @@ class LiveCallAcceptSession(json: JsonObject) : ApiModel(json) {
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
     val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
+    val speechEagerness: String? get() = value("speech_eagerness")?.let { it.jsonPrimitive.content }
     val audio: LiveMediaSessionAudioParam? get() = value("audio")?.let { LiveMediaSessionAudioParam(it.jsonObject) }
     val delegation: Delegation? get() = value("delegation")?.let { Delegation(it.jsonObject) }
     val triggers: List<LiveDecisionTriggerInputParam>? get() = value("triggers")?.let { it.jsonArray.map { LiveDecisionTriggerInputParam(it.jsonObject) } }
@@ -2025,6 +2060,10 @@ class LiveComputerToolInputParam(json: JsonObject) : ApiModel(json) {
 }
 
 class LiveConnectParams(json: JsonObject) : ApiModel(json) {
+    constructor() : this(JsonObject(emptyMap()))
+}
+
+class LiveConnectionApp(json: JsonObject) : ApiModel(json) {
     constructor() : this(JsonObject(emptyMap()))
 }
 
@@ -3236,17 +3275,20 @@ class LiveDelegationItem(json: JsonObject) : ApiModel(json) {
         type: String = "delegation",
         target: String,
         responseId: String? = null,
+        videoFrameCount: Long? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "id" to id,
         "type" to type,
         "target" to target,
-        "response_id" to responseId
+        "response_id" to responseId,
+        "video_frame_count" to videoFrameCount
     ))
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val target: String? get() = value("target")?.let { it.jsonPrimitive.content }
     val responseId: String? get() = value("response_id")?.let { it.jsonPrimitive.content }
+    val videoFrameCount: Long? get() = value("video_frame_count")?.let { it.jsonPrimitive.long }
 }
 
 class LiveDelegationReasoningInputParam(json: JsonObject) : ApiModel(json) {
@@ -3270,6 +3312,43 @@ class LiveDelegationTextInputParam(json: JsonObject) : ApiModel(json) {
         "verbosity" to verbosity
     ))
     val verbosity: String? get() = value("verbosity")?.let { it.jsonPrimitive.content }
+}
+
+class LiveDelegationVideoDelta(json: JsonObject) : ApiModel(json) {
+    constructor(
+        eventId: String,
+        clientEventId: String? = null,
+        type: String = "session.delegation.video.delta",
+        delegationId: String,
+        frameIndex: Long,
+        offsetMs: Long,
+        mimeType: String,
+        chunkIndex: Long,
+        chunkCount: Long,
+        delta: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "event_id" to eventId,
+        "client_event_id" to clientEventId,
+        "type" to type,
+        "delegation_id" to delegationId,
+        "frame_index" to frameIndex,
+        "offset_ms" to offsetMs,
+        "mime_type" to mimeType,
+        "chunk_index" to chunkIndex,
+        "chunk_count" to chunkCount,
+        "delta" to delta
+    ))
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val clientEventId: String? get() = value("client_event_id")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val delegationId: String? get() = value("delegation_id")?.let { it.jsonPrimitive.content }
+    val frameIndex: Long? get() = value("frame_index")?.let { it.jsonPrimitive.long }
+    val offsetMs: Long? get() = value("offset_ms")?.let { it.jsonPrimitive.long }
+    val mimeType: String? get() = value("mime_type")?.let { it.jsonPrimitive.content }
+    val chunkIndex: Long? get() = value("chunk_index")?.let { it.jsonPrimitive.long }
+    val chunkCount: Long? get() = value("chunk_count")?.let { it.jsonPrimitive.long }
+    val delta: String? get() = value("delta")?.let { it.jsonPrimitive.content }
 }
 
 class LiveErrorEvent(json: JsonObject) : ApiModel(json) {
@@ -4068,6 +4147,7 @@ class LiveMediaSessionCreateParams(json: JsonObject) : ApiModel(json) {
         model: String,
         safetyIdentifier: String? = null,
         instructions: String? = null,
+        speechEagerness: String? = null,
         audio: LiveMediaSessionAudioParam? = null,
         delegation: Delegation? = null,
         triggers: List<LiveDecisionTriggerInputParam>? = null,
@@ -4081,6 +4161,7 @@ class LiveMediaSessionCreateParams(json: JsonObject) : ApiModel(json) {
         "model" to model,
         "safety_identifier" to safetyIdentifier,
         "instructions" to instructions,
+        "speech_eagerness" to speechEagerness,
         "audio" to audio,
         "delegation" to delegation,
         "triggers" to triggers,
@@ -4093,6 +4174,7 @@ class LiveMediaSessionCreateParams(json: JsonObject) : ApiModel(json) {
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
     val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
+    val speechEagerness: String? get() = value("speech_eagerness")?.let { it.jsonPrimitive.content }
     val audio: LiveMediaSessionAudioParam? get() = value("audio")?.let { LiveMediaSessionAudioParam(it.jsonObject) }
     val delegation: Delegation? get() = value("delegation")?.let { Delegation(it.jsonObject) }
     val triggers: List<LiveDecisionTriggerInputParam>? get() = value("triggers")?.let { it.jsonArray.map { LiveDecisionTriggerInputParam(it.jsonObject) } }
@@ -4309,6 +4391,7 @@ class LiveResponsesDelegationSettingsInputParam(json: JsonObject) : ApiModel(jso
         tools: List<LiveResponsesDelegationSettingsInputParamToolsItem>? = null,
         toolChoice: LiveResponsesDelegationSettingsInputParamToolChoice? = null,
         parallelToolCalls: Boolean? = null,
+        includeInputAudio: Boolean? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "model" to model,
@@ -4319,7 +4402,8 @@ class LiveResponsesDelegationSettingsInputParam(json: JsonObject) : ApiModel(jso
         "text" to text,
         "tools" to tools,
         "tool_choice" to toolChoice,
-        "parallel_tool_calls" to parallelToolCalls
+        "parallel_tool_calls" to parallelToolCalls,
+        "include_input_audio" to includeInputAudio
     ))
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
@@ -4330,6 +4414,7 @@ class LiveResponsesDelegationSettingsInputParam(json: JsonObject) : ApiModel(jso
     val tools: List<LiveResponsesDelegationSettingsInputParamToolsItem>? get() = value("tools")?.let { it.jsonArray.map { LiveResponsesDelegationSettingsInputParamToolsItem(it.jsonObject) } }
     val toolChoice: LiveResponsesDelegationSettingsInputParamToolChoice? get() = value("tool_choice")?.let { LiveResponsesDelegationSettingsInputParamToolChoice(it) }
     val parallelToolCalls: Boolean? get() = value("parallel_tool_calls")?.let { it.jsonPrimitive.boolean }
+    val includeInputAudio: Boolean? get() = value("include_input_audio")?.let { it.jsonPrimitive.boolean }
 }
 
 class LiveResponsesDelegationSettingsInputParamToolChoice(json: JsonElement) : UnionValue(json) {
@@ -4596,6 +4681,7 @@ class LiveServerEvent(json: JsonObject) : ApiModel(json) {
     constructor(value: LiveInputTranscriptDelta) : this(value.json)
     constructor(value: LiveOutputTranscriptDelta) : this(value.json)
     constructor(value: LiveDelegationCreated) : this(value.json)
+    constructor(value: LiveDelegationVideoDelta) : this(value.json)
     constructor(value: LiveDecisionEvent) : this(value.json)
     constructor(value: LiveDecisionItemCreated) : this(value.json)
     constructor(value: LiveDecisionItemDeleted) : this(value.json)
@@ -4627,6 +4713,7 @@ class LiveServerEvent(json: JsonObject) : ApiModel(json) {
         "session.input_transcript.delta" -> LiveInputTranscriptDelta(json)
         "session.output_transcript.delta" -> LiveOutputTranscriptDelta(json)
         "session.delegation.created" -> LiveDelegationCreated(json)
+        "session.delegation.video.delta" -> LiveDelegationVideoDelta(json)
         "decision.event" -> LiveDecisionEvent(json)
         "decision.item.created" -> LiveDecisionItemCreated(json)
         "decision.item.deleted" -> LiveDecisionItemDeleted(json)
@@ -4661,6 +4748,7 @@ class LiveServerEvent2(json: JsonObject) : ApiModel(json) {
     constructor(value: LiveInputTranscriptDelta) : this(value.json)
     constructor(value: LiveOutputTranscriptDelta) : this(value.json)
     constructor(value: LiveDelegationCreated) : this(value.json)
+    constructor(value: LiveDelegationVideoDelta) : this(value.json)
     constructor(value: LiveDecisionEvent) : this(value.json)
     constructor(value: LiveDecisionItemCreated) : this(value.json)
     constructor(value: LiveDecisionItemDeleted) : this(value.json)
@@ -4692,6 +4780,7 @@ class LiveServerEvent2(json: JsonObject) : ApiModel(json) {
         "session.input_transcript.delta" -> LiveInputTranscriptDelta(json)
         "session.output_transcript.delta" -> LiveOutputTranscriptDelta(json)
         "session.delegation.created" -> LiveDelegationCreated(json)
+        "session.delegation.video.delta" -> LiveDelegationVideoDelta(json)
         "decision.event" -> LiveDecisionEvent(json)
         "decision.item.created" -> LiveDecisionItemCreated(json)
         "decision.item.deleted" -> LiveDecisionItemDeleted(json)
@@ -4791,6 +4880,7 @@ class LiveSessionCreateParams(json: JsonObject) : ApiModel(json) {
         model: String,
         safetyIdentifier: String? = null,
         instructions: String? = null,
+        speechEagerness: String? = null,
         input: List<LiveInitialItem>? = null,
         audio: LiveInitialSessionAudioParam? = null,
         delegation: LiveSessionCreateParamsDelegation? = null,
@@ -4802,6 +4892,7 @@ class LiveSessionCreateParams(json: JsonObject) : ApiModel(json) {
         "model" to model,
         "safety_identifier" to safetyIdentifier,
         "instructions" to instructions,
+        "speech_eagerness" to speechEagerness,
         "input" to input,
         "audio" to audio,
         "delegation" to delegation,
@@ -4812,6 +4903,7 @@ class LiveSessionCreateParams(json: JsonObject) : ApiModel(json) {
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
     val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
+    val speechEagerness: String? get() = value("speech_eagerness")?.let { it.jsonPrimitive.content }
     val input: List<LiveInitialItem>? get() = value("input")?.let { it.jsonArray.map { LiveInitialItem(it.jsonObject) } }
     val audio: LiveInitialSessionAudioParam? get() = value("audio")?.let { LiveInitialSessionAudioParam(it.jsonObject) }
     val delegation: LiveSessionCreateParamsDelegation? get() = value("delegation")?.let { LiveSessionCreateParamsDelegation(it.jsonObject) }
@@ -4912,6 +5004,7 @@ class LiveSessionResourceParam(json: JsonObject) : ApiModel(json) {
         model: String,
         safetyIdentifier: String? = null,
         instructions: String? = null,
+        speechEagerness: String,
         input: List<LiveInitialItem>? = null,
         audio: LiveInitialSessionAudioParam? = null,
         delegation: LiveSessionResourceParamDelegation? = null,
@@ -4926,6 +5019,7 @@ class LiveSessionResourceParam(json: JsonObject) : ApiModel(json) {
         "model" to model,
         "safety_identifier" to safetyIdentifier,
         "instructions" to instructions,
+        "speech_eagerness" to speechEagerness,
         "input" to input,
         "audio" to audio,
         "delegation" to delegation,
@@ -4939,6 +5033,7 @@ class LiveSessionResourceParam(json: JsonObject) : ApiModel(json) {
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
     val safetyIdentifier: String? get() = value("safety_identifier")?.let { it.jsonPrimitive.content }
     val instructions: String? get() = value("instructions")?.let { it.jsonPrimitive.content }
+    val speechEagerness: String? get() = value("speech_eagerness")?.let { it.jsonPrimitive.content }
     val input: List<LiveInitialItem>? get() = value("input")?.let { it.jsonArray.map { LiveInitialItem(it.jsonObject) } }
     val audio: LiveInitialSessionAudioParam? get() = value("audio")?.let { LiveInitialSessionAudioParam(it.jsonObject) }
     val delegation: LiveSessionResourceParamDelegation? get() = value("delegation")?.let { LiveSessionResourceParamDelegation(it.jsonObject) }

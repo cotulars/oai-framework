@@ -46,7 +46,7 @@ class OpenAIClient(
     }
 
     internal val headers: Map<String, String> = TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER).apply {
-        put("User-Agent", "oai-framework-kotlin/0.1")
+        put("User-Agent", "oai-framework-kotlin/0.2")
         if (apiKey.isNotBlank()) put("Authorization", "Bearer $apiKey")
         if (organization != null) put("OpenAI-Organization", organization)
         if (project != null) put("OpenAI-Project", project)
@@ -60,24 +60,7 @@ class OpenAIClient(
         .connectTimeout(5, TimeUnit.SECONDS)
         .build()
 
-    private val http = HttpClient(OkHttp) {
-        followRedirects = false
-        engine {
-            config {
-                retryOnConnectionFailure(false)
-                followRedirects(false)
-                // OkHttp retries 503 + Retry-After: 0 even with connection retries disabled.
-                // Preserve the numeric delay while leaving retries to the SDK policy.
-                addNetworkInterceptor { chain ->
-                    val response = chain.proceed(chain.request())
-                    if (response.code == 503 && response.header("Retry-After")?.toIntOrNull() == 0) {
-                        response.newBuilder().header("Retry-After", "0.0").build()
-                    } else response
-                }
-            }
-        }
-        install(HttpTimeout)
-    }
+    private val http = openAIHttpClient()
 
     override fun close() {
         sockets.close()
@@ -186,6 +169,25 @@ class OpenAIClient(
             attempt++
         }
     }
+}
+
+internal fun openAIHttpClient() = HttpClient(OkHttp) {
+    followRedirects = false
+    engine {
+        config {
+            retryOnConnectionFailure(false)
+            followRedirects(false)
+            // OkHttp retries 503 + Retry-After: 0 even with connection retries disabled.
+            // Preserve the numeric delay while leaving retries to the SDK policy.
+            addNetworkInterceptor { chain ->
+                val response = chain.proceed(chain.request())
+                if (response.code == 503 && response.header("Retry-After")?.toIntOrNull() == 0) {
+                    response.newBuilder().header("Retry-After", "0.0").build()
+                } else response
+            }
+        }
+    }
+    install(HttpTimeout)
 }
 
 private suspend fun HttpResponse.buffered() =

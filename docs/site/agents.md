@@ -1,5 +1,7 @@
 # Running agents on the JVM
 
+For a local app that uses an eligible user's ChatGPT plan, see [ChatGPTResponsesModel](chatgpt.html). For hosted session outcomes and evaluations, see [API updates](updates.html).
+
 Add the `openai-agents` artifact and import `dev.oai.agents.*`. The transport comes from `dev.oai.client`. Agent runs suspend and inherit coroutine cancellation. Apply `kotlin("plugin.serialization") version "2.4.21"` in your Gradle `plugins` block to use generated serializers. The following example uses the Kotlin serialization plugin for the function arguments and the final answer.
 
 ```kotlin
@@ -61,6 +63,8 @@ For [hosted discovery and programmatic calls](https://openai.github.io/openai-ag
 A run pauses before executing local calls in a batch if any needs approval. Inspect each call's arguments, namespace, caller, server label and nested `toolPath`. Supply a decision for every ID, then repeat until the run completes.
 
 ```kotlin
+import dev.oai.agents.*
+
 suspend fun <C, O> resolve(
     runner: Runner,
     initial: RunResult<C, O>,

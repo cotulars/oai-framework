@@ -35,7 +35,10 @@ class EditImageBodyJsonParam(json: JsonObject) : ApiModel(json) {
         frameDurationMs: Long? = null,
         complexity: String? = null,
         model: String? = null,
-        images: List<ImageRefParam>,
+        images: List<ImageRefParam>? = null,
+        previousRequestId: String? = null,
+        store: Boolean? = null,
+        encryptedEditState: String? = null,
         mask: ImageRefParam? = null,
         markup: ImageRefParam? = null,
         prompt: String,
@@ -59,6 +62,9 @@ class EditImageBodyJsonParam(json: JsonObject) : ApiModel(json) {
         "complexity" to complexity,
         "model" to model,
         "images" to images,
+        "previous_request_id" to previousRequestId,
+        "store" to store,
+        "encrypted_edit_state" to encryptedEditState,
         "mask" to mask,
         "markup" to markup,
         "prompt" to prompt,
@@ -81,6 +87,9 @@ class EditImageBodyJsonParam(json: JsonObject) : ApiModel(json) {
     val complexity: String? get() = value("complexity")?.let { it.jsonPrimitive.content }
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
     val images: List<ImageRefParam>? get() = value("images")?.let { it.jsonArray.map { ImageRefParam(it.jsonObject) } }
+    val previousRequestId: String? get() = value("previous_request_id")?.let { it.jsonPrimitive.content }
+    val store: Boolean? get() = value("store")?.let { it.jsonPrimitive.boolean }
+    val encryptedEditState: String? get() = value("encrypted_edit_state")?.let { it.jsonPrimitive.content }
     val mask: ImageRefParam? get() = value("mask")?.let { ImageRefParam(it.jsonObject) }
     val markup: ImageRefParam? get() = value("markup")?.let { ImageRefParam(it.jsonObject) }
     val prompt: String? get() = value("prompt")?.let { it.jsonPrimitive.content }
@@ -97,6 +106,19 @@ class EditImageBodyJsonParam(json: JsonObject) : ApiModel(json) {
     val background: String? get() = value("background")?.let { it.jsonPrimitive.content }
     val stream: Boolean? get() = value("stream")?.let { it.jsonPrimitive.boolean }
     val partialImages: Long? get() = value("partial_images")?.let { it.jsonPrimitive.long }
+}
+
+class EffectiveApiKeyExpiryLimit(json: JsonObject) : ApiModel(json) {
+    constructor(
+        value: Long,
+        source: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "value" to value,
+        "source" to source
+    ))
+    val value: Long? get() = value("value")?.let { it.jsonPrimitive.long }
+    val source: String? get() = value("source")?.let { it.jsonPrimitive.content }
 }
 
 class Email(json: JsonObject) : ApiModel(json) {
@@ -178,6 +200,16 @@ class EmbeddingEmbedding(json: JsonElement) : UnionValue(json) {
 
 class EmptyModelParam(json: JsonObject) : ApiModel(json) {
     constructor() : this(JsonObject(emptyMap()))
+}
+
+class EncodedAudioFormatParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
 }
 
 class EncryptedContentResource(json: JsonObject) : ApiModel(json) {
@@ -1443,6 +1475,19 @@ class EvalTestingCriteriaItem(json: JsonObject) : ApiModel(json) {
     }
 }
 
+class EvaluationErrorResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        code: String,
+        message: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "code" to code,
+        "message" to message
+    ))
+    val code: String? get() = value("code")?.let { it.jsonPrimitive.content }
+    val message: String? get() = value("message")?.let { it.jsonPrimitive.content }
+}
+
 class ExperimentalConfigOverridesParam(json: JsonObject) : ApiModel(json) {
     constructor(
         timeAwareness: Boolean? = null,
@@ -1471,6 +1516,26 @@ class ExperimentalConfigResource(json: JsonObject) : ApiModel(json) {
         "time_awareness" to timeAwareness
     ))
     val timeAwareness: Boolean? get() = value("time_awareness")?.let { it.jsonPrimitive.boolean }
+}
+
+class ExperimentalReasoning(json: JsonObject) : ApiModel(json) {
+    constructor(
+        persistent: PersistentReasoning,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "persistent" to persistent
+    ))
+    val persistent: PersistentReasoning? get() = value("persistent")?.let { PersistentReasoning(it.jsonObject) }
+}
+
+class ExperimentalReasoningParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        persistent: PersistentReasoningParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "persistent" to persistent
+    ))
+    val persistent: PersistentReasoningParam? get() = value("persistent")?.let { PersistentReasoningParam(it.jsonObject) }
 }
 
 class ExpiresAfterParam(json: JsonObject) : ApiModel(json) {

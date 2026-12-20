@@ -546,6 +546,35 @@ class HostedToolPermissionUpdate(json: JsonObject) : ApiModel(json) {
     val enabled: Boolean? get() = value("enabled")?.let { it.jsonPrimitive.boolean }
 }
 
+class HostedToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
+class HostedVideoReferenceParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_video_reference",
+        execution: String = "server",
+        fileId: String,
+        promptCacheBreakpoint: PromptCacheBreakpointParam? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "execution" to execution,
+        "file_id" to fileId,
+        "prompt_cache_breakpoint" to promptCacheBreakpoint
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val execution: String? get() = value("execution")?.let { it.jsonPrimitive.content }
+    val fileId: String? get() = value("file_id")?.let { it.jsonPrimitive.content }
+    val promptCacheBreakpoint: PromptCacheBreakpointParam? get() = value("prompt_cache_breakpoint")?.let { PromptCacheBreakpointParam(it.jsonObject) }
+}
+
 class HybridSearchOptions(json: JsonObject) : ApiModel(json) {
     constructor(
         embeddingWeight: Double,

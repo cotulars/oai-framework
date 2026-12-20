@@ -1,5 +1,7 @@
 # WebSockets and voice
 
+The examples below use an OpenAI project key. For a text conversation on an eligible user's plan, use [ChatGPTResponsesSocket](chatgpt.html). See [API updates](updates.html) for GPT-Live 1.2, delegated video frames and Responses audio buffers.
+
 Own a session inside `use`. Collect `events` from a single coroutine or call `receive()` sequentially. A cancelled event collector closes the connection. Use `event.raw` and `event.variant` to inspect server-specific fields and generated payloads. The transport surfaces server errors and disconnects, and does not replay commands on another connection.
 
 ## Stream a response over WebSocket
@@ -58,11 +60,21 @@ For application-side delegation, set `delegation.type` to `client` at session cr
 ## Transcription and speech synthesis
 
 ```kotlin
-val transcripts = StreamingTranscriber(client).streamVad(
-    microphoneFrames, ServerVad(silenceDurationMillis = 700),
-)
-VoicePipeline(client).streamTranscripts(agent, transcripts, context).collect { event ->
-    if (event is VoiceEvent.Audio) outputStream.write(event.bytes)
+import dev.oai.agents.*
+import dev.oai.client.OpenAIClient
+import java.io.OutputStream
+import kotlinx.coroutines.flow.Flow
+
+suspend fun <C> speak(
+    client: OpenAIClient, agent: Agent<C, String>, context: C,
+    microphoneFrames: Flow<ByteArray>, outputStream: OutputStream,
+) {
+    val transcripts = StreamingTranscriber(client).streamVad(
+        microphoneFrames, ServerVad(silenceDurationMillis = 700),
+    )
+    VoicePipeline(client).streamTranscripts(agent, transcripts, context).collect { event ->
+        if (event is VoiceEvent.Audio) outputStream.write(event.bytes)
+    }
 }
 ```
 

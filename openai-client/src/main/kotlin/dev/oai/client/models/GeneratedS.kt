@@ -412,6 +412,19 @@ class SessionBudgetControlResource(json: JsonObject) : ApiModel(json) {
     val consumed: Long? get() = value("consumed")?.let { it.jsonPrimitive.long }
 }
 
+class SessionBudgetPercentageSpendControlResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        currency: String = "usd",
+        limit: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "currency" to currency,
+        "limit" to limit
+    ))
+    val currency: String? get() = value("currency")?.let { it.jsonPrimitive.content }
+    val limit: Long? get() = value("limit")?.let { it.jsonPrimitive.long }
+}
+
 class SessionEnvironmentErrorResource(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String,
@@ -467,7 +480,15 @@ class SessionErrorResource(json: JsonObject) : ApiModel(json) {
 }
 
 class SessionEvent(json: JsonObject) : ApiModel(json) {
+    constructor(value: SessionEventAgentSessionOutcomeSet) : this(value.json)
+    constructor(value: SessionEventAgentSessionOutcomeCleared) : this(value.json)
+    constructor(value: SessionEventAgentSessionOutcomeEvaluationStarted) : this(value.json)
+    constructor(value: SessionEventAgentSessionOutcomeEvaluationHeartbeat) : this(value.json)
+    constructor(value: SessionEventAgentSessionOutcomeEvaluationCompleted) : this(value.json)
+    constructor(value: SessionEventAgentSessionOutcomeEvaluationFailed) : this(value.json)
+    constructor(value: SessionEventAgentSessionOutcomeEvaluationInterrupted) : this(value.json)
     constructor(value: SessionEventError) : this(value.json)
+    constructor(value: SessionEventAgentSessionBudgetConsumedPercentage) : this(value.json)
     constructor(value: SessionEventAgentSessionEnvironmentReady) : this(value.json)
     constructor(value: SessionEventAgentSessionEnvironmentSuspended) : this(value.json)
     constructor(value: SessionEventAgentSessionEnvironmentExpired) : this(value.json)
@@ -480,6 +501,7 @@ class SessionEvent(json: JsonObject) : ApiModel(json) {
     constructor(value: SessionEventAgentSessionTurnFailed) : this(value.json)
     constructor(value: SessionEventAgentSessionTurnCancelled) : this(value.json)
     constructor(value: SessionEventAgentSessionTurnItemAdded) : this(value.json)
+    constructor(value: SessionEventAgentSessionExpired) : this(value.json)
     constructor(value: SessionEventAgentSessionIdle) : this(value.json)
     constructor(value: SessionEventAgentSessionBudgetReached) : this(value.json)
     constructor(value: SessionEventAgentSessionInProgress) : this(value.json)
@@ -503,7 +525,15 @@ class SessionEvent(json: JsonObject) : ApiModel(json) {
     constructor(value: SessionEventAgentSessionTurnReasoningSummaryTextDone) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
+        "agent.session.outcome.set" -> SessionEventAgentSessionOutcomeSet(json)
+        "agent.session.outcome.cleared" -> SessionEventAgentSessionOutcomeCleared(json)
+        "agent.session.outcome.evaluation.started" -> SessionEventAgentSessionOutcomeEvaluationStarted(json)
+        "agent.session.outcome.evaluation.heartbeat" -> SessionEventAgentSessionOutcomeEvaluationHeartbeat(json)
+        "agent.session.outcome.evaluation.completed" -> SessionEventAgentSessionOutcomeEvaluationCompleted(json)
+        "agent.session.outcome.evaluation.failed" -> SessionEventAgentSessionOutcomeEvaluationFailed(json)
+        "agent.session.outcome.evaluation.interrupted" -> SessionEventAgentSessionOutcomeEvaluationInterrupted(json)
         "error" -> SessionEventError(json)
+        "agent.session.budget_consumed_percentage" -> SessionEventAgentSessionBudgetConsumedPercentage(json)
         "agent.session.environment.ready" -> SessionEventAgentSessionEnvironmentReady(json)
         "agent.session.environment.suspended" -> SessionEventAgentSessionEnvironmentSuspended(json)
         "agent.session.environment.expired" -> SessionEventAgentSessionEnvironmentExpired(json)
@@ -516,6 +546,7 @@ class SessionEvent(json: JsonObject) : ApiModel(json) {
         "agent.session.turn.failed" -> SessionEventAgentSessionTurnFailed(json)
         "agent.session.turn.cancelled" -> SessionEventAgentSessionTurnCancelled(json)
         "agent.session.turn.item.added" -> SessionEventAgentSessionTurnItemAdded(json)
+        "agent.session.expired" -> SessionEventAgentSessionExpired(json)
         "agent.session.idle" -> SessionEventAgentSessionIdle(json)
         "agent.session.budget_reached" -> SessionEventAgentSessionBudgetReached(json)
         "agent.session.in_progress" -> SessionEventAgentSessionInProgress(json)
@@ -569,6 +600,31 @@ class SessionEventAgentOutputCommandExecutionOutputDelta(json: JsonObject) : Api
     val itemId: String? get() = value("item_id")?.let { it.jsonPrimitive.content }
     val outputIndex: Long? get() = value("output_index")?.let { it.jsonPrimitive.long }
     val delta: String? get() = value("delta")?.let { it.jsonPrimitive.content }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
+class SessionEventAgentSessionBudgetConsumedPercentage(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.budget_consumed_percentage",
+        eventId: String,
+        sessionId: String,
+        thresholdPercentage: Long,
+        spendControl: SessionBudgetPercentageSpendControlResource,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session_id" to sessionId,
+        "threshold_percentage" to thresholdPercentage,
+        "spend_control" to spendControl,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val thresholdPercentage: Long? get() = value("threshold_percentage")?.let { it.jsonPrimitive.long }
+    val spendControl: SessionBudgetPercentageSpendControlResource? get() = value("spend_control")?.let { SessionBudgetPercentageSpendControlResource(it.jsonObject) }
     val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
 }
 
@@ -813,6 +869,25 @@ class SessionEventAgentSessionEnvironmentSuspended(json: JsonObject) : ApiModel(
     val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
 }
 
+class SessionEventAgentSessionExpired(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.expired",
+        eventId: String,
+        session: SessionResource,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session" to session,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val session: SessionResource? get() = value("session")?.let { SessionResource(it.jsonObject) }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
 class SessionEventAgentSessionFailed(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "agent.session.failed",
@@ -867,6 +942,175 @@ class SessionEventAgentSessionInProgress(json: JsonObject) : ApiModel(json) {
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
     val session: SessionResource? get() = value("session")?.let { SessionResource(it.jsonObject) }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
+class SessionEventAgentSessionOutcomeCleared(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.outcome.cleared",
+        eventId: String,
+        sessionId: String,
+        outcomeId: String,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session_id" to sessionId,
+        "outcome_id" to outcomeId,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val outcomeId: String? get() = value("outcome_id")?.let { it.jsonPrimitive.content }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
+class SessionEventAgentSessionOutcomeEvaluationCompleted(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.outcome.evaluation.completed",
+        eventId: String,
+        sessionId: String,
+        turnId: String,
+        evaluation: OutcomeEvaluationResource,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session_id" to sessionId,
+        "turn_id" to turnId,
+        "evaluation" to evaluation,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val turnId: String? get() = value("turn_id")?.let { it.jsonPrimitive.content }
+    val evaluation: OutcomeEvaluationResource? get() = value("evaluation")?.let { OutcomeEvaluationResource(it.jsonObject) }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
+class SessionEventAgentSessionOutcomeEvaluationFailed(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.outcome.evaluation.failed",
+        eventId: String,
+        sessionId: String,
+        turnId: String,
+        evaluation: OutcomeEvaluationResource,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session_id" to sessionId,
+        "turn_id" to turnId,
+        "evaluation" to evaluation,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val turnId: String? get() = value("turn_id")?.let { it.jsonPrimitive.content }
+    val evaluation: OutcomeEvaluationResource? get() = value("evaluation")?.let { OutcomeEvaluationResource(it.jsonObject) }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
+class SessionEventAgentSessionOutcomeEvaluationHeartbeat(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.outcome.evaluation.heartbeat",
+        eventId: String,
+        sessionId: String,
+        turnId: String,
+        evaluation: OutcomeEvaluationResource,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session_id" to sessionId,
+        "turn_id" to turnId,
+        "evaluation" to evaluation,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val turnId: String? get() = value("turn_id")?.let { it.jsonPrimitive.content }
+    val evaluation: OutcomeEvaluationResource? get() = value("evaluation")?.let { OutcomeEvaluationResource(it.jsonObject) }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
+class SessionEventAgentSessionOutcomeEvaluationInterrupted(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.outcome.evaluation.interrupted",
+        eventId: String,
+        sessionId: String,
+        turnId: String,
+        evaluation: OutcomeEvaluationResource,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session_id" to sessionId,
+        "turn_id" to turnId,
+        "evaluation" to evaluation,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val turnId: String? get() = value("turn_id")?.let { it.jsonPrimitive.content }
+    val evaluation: OutcomeEvaluationResource? get() = value("evaluation")?.let { OutcomeEvaluationResource(it.jsonObject) }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
+class SessionEventAgentSessionOutcomeEvaluationStarted(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.outcome.evaluation.started",
+        eventId: String,
+        sessionId: String,
+        turnId: String,
+        evaluation: OutcomeEvaluationResource,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session_id" to sessionId,
+        "turn_id" to turnId,
+        "evaluation" to evaluation,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val turnId: String? get() = value("turn_id")?.let { it.jsonPrimitive.content }
+    val evaluation: OutcomeEvaluationResource? get() = value("evaluation")?.let { OutcomeEvaluationResource(it.jsonObject) }
+    val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
+}
+
+class SessionEventAgentSessionOutcomeSet(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.outcome.set",
+        eventId: String,
+        sessionId: String,
+        outcomeId: String,
+        obfuscation: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "event_id" to eventId,
+        "session_id" to sessionId,
+        "outcome_id" to outcomeId,
+        "obfuscation" to obfuscation
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val eventId: String? get() = value("event_id")?.let { it.jsonPrimitive.content }
+    val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val outcomeId: String? get() = value("outcome_id")?.let { it.jsonPrimitive.content }
     val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
 }
 
@@ -1433,7 +1677,70 @@ class SessionEventError(json: JsonObject) : ApiModel(json) {
     val obfuscation: String? get() = value("obfuscation")?.let { it.jsonPrimitive.content }
 }
 
+class SessionExpirationParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        anchor: String = "last_active_at",
+        minutes: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "anchor" to anchor,
+        "minutes" to minutes
+    ))
+    val anchor: String? get() = value("anchor")?.let { it.jsonPrimitive.content }
+    val minutes: Long? get() = value("minutes")?.let { it.jsonPrimitive.long }
+}
+
+class SessionExpirationResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        anchor: String = "last_active_at",
+        minutes: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "anchor" to anchor,
+        "minutes" to minutes
+    ))
+    val anchor: String? get() = value("anchor")?.let { it.jsonPrimitive.content }
+    val minutes: Long? get() = value("minutes")?.let { it.jsonPrimitive.long }
+}
+
+class SessionFunctionParamFunctionCall(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "function_call",
+        callId: String,
+        name: String,
+        arguments: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "call_id" to callId,
+        "name" to name,
+        "arguments" to arguments
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val arguments: String? get() = value("arguments")?.let { it.jsonPrimitive.content }
+}
+
+class SessionFunctionParamFunctionCallOutput(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "function_call_output",
+        callId: String,
+        output: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "call_id" to callId,
+        "output" to output
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val callId: String? get() = value("call_id")?.let { it.jsonPrimitive.content }
+    val output: String? get() = value("output")?.let { it.jsonPrimitive.content }
+}
+
 class SessionInputParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: SessionInputParamAgentSessionInputSetOutcome) : this(value.json)
+    constructor(value: SessionInputParamAgentSessionInputClearOutcome) : this(value.json)
     constructor(value: SessionInputParamAgentSessionInputMcpApprovalRequestResult) : this(value.json)
     constructor(value: SessionInputParamAgentSessionInputComputerUseApprovalRequestResult) : this(value.json)
     constructor(value: SessionInputParamAgentSessionInputMessage) : this(value.json)
@@ -1441,6 +1748,8 @@ class SessionInputParam(json: JsonObject) : ApiModel(json) {
     constructor(value: SessionInputParamAgentSessionInputToolResult) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
+        "agent.session.input.set_outcome" -> SessionInputParamAgentSessionInputSetOutcome(json)
+        "agent.session.input.clear_outcome" -> SessionInputParamAgentSessionInputClearOutcome(json)
         "agent.session.input.mcp_approval_request_result" -> SessionInputParamAgentSessionInputMcpApprovalRequestResult(json)
         "agent.session.input.computer_use_approval_request_result" -> SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(json)
         "agent.session.input.message" -> SessionInputParamAgentSessionInputMessage(json)
@@ -1453,6 +1762,16 @@ class SessionInputParam(json: JsonObject) : ApiModel(json) {
 class SessionInputParamAgentSessionInputCancel(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "agent.session.input.cancel",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+}
+
+class SessionInputParamAgentSessionInputClearOutcome(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.input.clear_outcome",
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "type" to type
@@ -1505,6 +1824,19 @@ class SessionInputParamAgentSessionInputMessage(json: JsonObject) : ApiModel(jso
     val input: List<InputMessageParam>? get() = value("input")?.let { it.jsonArray.map { InputMessageParam(it.jsonObject) } }
 }
 
+class SessionInputParamAgentSessionInputSetOutcome(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "agent.session.input.set_outcome",
+        outcome: OutcomeParams,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "outcome" to outcome
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val outcome: OutcomeParams? get() = value("outcome")?.let { OutcomeParams(it.jsonObject) }
+}
+
 class SessionInputParamAgentSessionInputToolResult(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "agent.session.input.tool_result",
@@ -1528,6 +1860,19 @@ class SessionInputParamAgentSessionInputToolResult(json: JsonObject) : ApiModel(
     val success: Boolean? get() = value("success")?.let { it.jsonPrimitive.boolean }
     val output: FunctionCallOutputParam? get() = value("output")?.let { FunctionCallOutputParam(it) }
     val error: String? get() = value("error")?.let { it.jsonPrimitive.content }
+}
+
+class SessionInputTextParamInputText(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "input_text",
+        text: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "text" to text
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val text: String? get() = value("text")?.let { it.jsonPrimitive.content }
 }
 
 class SessionItemListResource(json: JsonObject) : ApiModel(json) {
@@ -1572,6 +1917,112 @@ class SessionListResource(json: JsonObject) : ApiModel(json) {
     val firstId: String? get() = value("first_id")?.let { it.jsonPrimitive.content }
     val lastId: String? get() = value("last_id")?.let { it.jsonPrimitive.content }
     val hasMore: Boolean? get() = value("has_more")?.let { it.jsonPrimitive.boolean }
+}
+
+class SessionMessageParam(json: JsonObject) : ApiModel(json) {
+    constructor(value: SessionMessageParamUser) : this(value.json)
+    constructor(value: SessionMessageParamDeveloper) : this(value.json)
+    constructor(value: SessionMessageParamAssistant) : this(value.json)
+    val role: String? get() = (value("role") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (role) {
+        "user" -> SessionMessageParamUser(json)
+        "developer" -> SessionMessageParamDeveloper(json)
+        "assistant" -> SessionMessageParamAssistant(json)
+        else -> null
+    }
+}
+
+class SessionMessageParamAssistant(json: JsonObject) : ApiModel(json) {
+    constructor(
+        role: String = "assistant",
+        type: String? = null,
+        content: AssistantTextParam,
+        phase: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "role" to role,
+        "type" to type,
+        "content" to content,
+        "phase" to phase
+    ))
+    val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val content: AssistantTextParam? get() = value("content")?.let { AssistantTextParam(it) }
+    val phase: String? get() = value("phase")?.let { it.jsonPrimitive.content }
+}
+
+class SessionMessageParamDeveloper(json: JsonObject) : ApiModel(json) {
+    constructor(
+        role: String = "developer",
+        type: String? = null,
+        content: SessionTextParam,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "role" to role,
+        "type" to type,
+        "content" to content
+    ))
+    val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val content: SessionTextParam? get() = value("content")?.let { SessionTextParam(it) }
+}
+
+class SessionMessageParamUser(json: JsonObject) : ApiModel(json) {
+    constructor(
+        role: String = "user",
+        type: String? = null,
+        content: SessionMessageParamUserContent,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "role" to role,
+        "type" to type,
+        "content" to content
+    ))
+    val role: String? get() = value("role")?.let { it.jsonPrimitive.content }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val content: SessionMessageParamUserContent? get() = value("content")?.let { SessionMessageParamUserContent(it) }
+}
+
+class SessionMessageParamUserContent(json: JsonElement) : UnionValue(json) {
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<InputContentParam>) : this(encodeValue(value))
+    fun asListOfInputContentParam(): List<InputContentParam> = json.jsonArray.map { InputContentParam(it.jsonObject) }
+}
+
+class SessionOutcomeResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        id: String,
+        model: String,
+        input: OutcomeInputResource,
+        maxIterations: Long,
+        remainingIterations: Long,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "id" to id,
+        "model" to model,
+        "input" to input,
+        "max_iterations" to maxIterations,
+        "remaining_iterations" to remainingIterations
+    ))
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
+    val input: OutcomeInputResource? get() = value("input")?.let { OutcomeInputResource(it) }
+    val maxIterations: Long? get() = value("max_iterations")?.let { it.jsonPrimitive.long }
+    val remainingIterations: Long? get() = value("remaining_iterations")?.let { it.jsonPrimitive.long }
+}
+
+class SessionOutputTextParamOutputText(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "output_text",
+        text: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "text" to text
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val text: String? get() = value("text")?.let { it.jsonPrimitive.content }
 }
 
 class SessionRequiredActionResource(json: JsonObject) : ApiModel(json) {
@@ -1664,6 +2115,7 @@ class SessionRequiredActionResourceMcpApprovalRequest(json: JsonObject) : ApiMod
 
 class SessionResource(json: JsonObject) : ApiModel(json) {
     constructor(
+        outcome: SessionOutcomeResource? = null,
         accessPrograms: AccessProgramsResource? = null,
         promptCacheOptions: PromptCacheOptionsResource? = null,
         review: String? = null,
@@ -1673,6 +2125,7 @@ class SessionResource(json: JsonObject) : ApiModel(json) {
         `object`: String = "agent.session",
         createdAt: Long,
         lastActiveAt: Long,
+        expiresAfter: SessionExpirationResource? = null,
         status: String,
         requiredActions: List<SessionRequiredActionResource>,
         error: String?,
@@ -1682,6 +2135,7 @@ class SessionResource(json: JsonObject) : ApiModel(json) {
         usage: TokenUsageResource?,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
+        "outcome" to outcome,
         "access_programs" to accessPrograms,
         "prompt_cache_options" to promptCacheOptions,
         "review" to review,
@@ -1691,6 +2145,7 @@ class SessionResource(json: JsonObject) : ApiModel(json) {
         "object" to `object`,
         "created_at" to createdAt,
         "last_active_at" to lastActiveAt,
+        "expires_after" to expiresAfter,
         "status" to status,
         "required_actions" to requiredActions,
         "error" to (error ?: JsonNull),
@@ -1699,6 +2154,7 @@ class SessionResource(json: JsonObject) : ApiModel(json) {
         "vault_ids" to vaultIds,
         "usage" to (usage ?: JsonNull)
     ))
+    val outcome: SessionOutcomeResource? get() = value("outcome")?.let { SessionOutcomeResource(it.jsonObject) }
     val accessPrograms: AccessProgramsResource? get() = value("access_programs")?.let { AccessProgramsResource(it.jsonObject) }
     val promptCacheOptions: PromptCacheOptionsResource? get() = value("prompt_cache_options")?.let { PromptCacheOptionsResource(it.jsonObject) }
     val review: String? get() = value("review")?.let { it.jsonPrimitive.content }
@@ -1708,6 +2164,7 @@ class SessionResource(json: JsonObject) : ApiModel(json) {
     val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
     val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
     val lastActiveAt: Long? get() = value("last_active_at")?.let { it.jsonPrimitive.long }
+    val expiresAfter: SessionExpirationResource? get() = value("expires_after")?.let { SessionExpirationResource(it.jsonObject) }
     val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
     val requiredActions: List<SessionRequiredActionResource>? get() = value("required_actions")?.let { it.jsonArray.map { SessionRequiredActionResource(it.jsonObject) } }
     val error: String? get() = value("error")?.let { it.jsonPrimitive.content }
@@ -1725,6 +2182,13 @@ class SessionStreamOptionsParam(json: JsonObject) : ApiModel(json) {
         "include_obfuscation" to includeObfuscation
     ))
     val includeObfuscation: Boolean? get() = value("include_obfuscation")?.let { it.jsonPrimitive.boolean }
+}
+
+class SessionTextParam(json: JsonElement) : UnionValue(json) {
+    constructor(value: String) : this(encodeValue(value))
+    fun asString(): String = json.jsonPrimitive.content
+    constructor(value: List<SessionInputTextParamInputText>) : this(encodeValue(value))
+    fun asListOfSessionInputTextParamInputText(): List<SessionInputTextParamInputText> = json.jsonArray.map { SessionInputTextParamInputText(it.jsonObject) }
 }
 
 class SessionTraceListResource(json: JsonObject) : ApiModel(json) {
@@ -1865,6 +2329,19 @@ class SetupCommandParam(json: JsonObject) : ApiModel(json) {
     ) : this(fields(additionalFields,
         "command" to command,
         "cwd" to cwd
+    ))
+    val command: String? get() = value("command")?.let { it.jsonPrimitive.content }
+    val cwd: String? get() = value("cwd")?.let { it.jsonPrimitive.content }
+}
+
+class SetupCommandResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        command: String,
+        cwd: String?,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "command" to command,
+        "cwd" to (cwd ?: JsonNull)
     ))
     val command: String? get() = value("command")?.let { it.jsonPrimitive.content }
     val cwd: String? get() = value("cwd")?.let { it.jsonPrimitive.content }

@@ -3,6 +3,7 @@ admin-api-keys-create	POST	/organization/admin_api_keys	admin.organization.admin
 admin-api-keys-delete	DELETE	/organization/admin_api_keys/{key_id}	admin.organization.admin_api_keys.delete	admin.organization.adminApiKeys.delete	ResourceParityTest
 admin-api-keys-list	GET	/organization/admin_api_keys	admin.organization.admin_api_keys.list	admin.organization.adminApiKeys.list	ResourceParityTest
 admin-api-keys-get	GET	/organization/admin_api_keys/{key_id}	admin.organization.admin_api_keys.retrieve	admin.organization.adminApiKeys.retrieve	ResourceParityTest
+GetOrganizationApiKeyExpiryPolicy	GET	/organization/api_key_expiry_policy	-	admin.organization.apiKeyExpiryPolicy.retrieve	ResourceParityTest
 RetrieveorganizationAPIkeysettings	GET	/organization/api_key_settings	-	admin.organization.apiKeySettings.retrieve	ResourceParityTest
 UpdateorganizationAPIkeysettings	POST	/organization/api_key_settings	-	admin.organization.apiKeySettings.update	ResourceParityTest
 list-audit-logs	GET	/organization/audit_logs	admin.organization.audit_logs.list	admin.organization.auditLogs.list	ResourceParityTest
@@ -48,6 +49,7 @@ inviteUser	POST	/organization/invites	admin.organization.invites.create	admin.or
 delete-invite	DELETE	/organization/invites/{invite_id}	admin.organization.invites.delete	admin.organization.invites.delete	ResourceParityTest
 list-invites	GET	/organization/invites	admin.organization.invites.list	admin.organization.invites.list	ResourceParityTest
 retrieve-invite	GET	/organization/invites/{invite_id}	admin.organization.invites.retrieve	admin.organization.invites.retrieve	ResourceParityTest
+GetProjectApiKeyExpiryPolicy	GET	/organization/projects/{project_id}/api_key_expiry_policy	-	admin.organization.projects.apiKeyExpiryPolicy.retrieve	ResourceParityTest
 delete-project-api-key	DELETE	/organization/projects/{project_id}/api_keys/{api_key_id}	admin.organization.projects.api_keys.delete	admin.organization.projects.apiKeys.delete	ResourceParityTest
 list-project-api-keys	GET	/organization/projects/{project_id}/api_keys	admin.organization.projects.api_keys.list	admin.organization.projects.apiKeys.list	ResourceParityTest
 retrieve-project-api-key	GET	/organization/projects/{project_id}/api_keys/{api_key_id}	admin.organization.projects.api_keys.retrieve	admin.organization.projects.apiKeys.retrieve	ResourceParityTest
@@ -103,6 +105,8 @@ update-project-spend-alert	POST	/organization/projects/{project_id}/spend_alerts
 Deleteprojectspendlimit	DELETE	/organization/projects/{project_id}/spend_limit	admin.organization.projects.spend_limit.delete	admin.organization.projects.spendLimit.delete	ResourceParityTest
 Getprojectspendlimit	GET	/organization/projects/{project_id}/spend_limit	admin.organization.projects.spend_limit.retrieve	admin.organization.projects.spendLimit.retrieve	ResourceParityTest
 Updateprojectspendlimit	POST	/organization/projects/{project_id}/spend_limit	admin.organization.projects.spend_limit.update	admin.organization.projects.spendLimit.update	ResourceParityTest
+Getprojecttextwatermarkingsettings	GET	/organization/projects/{project_id}/text_watermarking	admin.organization.projects.text_watermarking.retrieve	admin.organization.projects.textWatermarking.retrieve	ResourceParityTest
+Updateprojecttextwatermarkingsettings	POST	/organization/projects/{project_id}/text_watermarking	admin.organization.projects.text_watermarking.update	admin.organization.projects.textWatermarking.update	ResourceParityTest
 modify-project	POST	/organization/projects/{project_id}	admin.organization.projects.update	admin.organization.projects.update	ResourceParityTest
 create-project-user	POST	/organization/projects/{project_id}/users	admin.organization.projects.users.create	admin.organization.projects.users.create	ResourceParityTest
 delete-project-user	DELETE	/organization/projects/{project_id}/users/{user_id}	admin.organization.projects.users.delete	admin.organization.projects.users.delete	ResourceParityTest
@@ -129,6 +133,8 @@ update-organization-spend-alert	POST	/organization/spend_alerts/{alert_id}	admin
 Deleteorganizationspendlimit	DELETE	/organization/spend_limit	admin.organization.spend_limit.delete	admin.organization.spendLimit.delete	ResourceParityTest
 Getorganizationspendlimit	GET	/organization/spend_limit	admin.organization.spend_limit.retrieve	admin.organization.spendLimit.retrieve	ResourceParityTest
 Updateorganizationspendlimit	POST	/organization/spend_limit	admin.organization.spend_limit.update	admin.organization.spendLimit.update	ResourceParityTest
+Getorganizationtextwatermarkingsettings	GET	/organization/text_watermarking	admin.organization.text_watermarking.retrieve	admin.organization.textWatermarking.retrieve	ResourceParityTest
+Updateorganizationtextwatermarkingsettings	POST	/organization/text_watermarking	admin.organization.text_watermarking.update	admin.organization.textWatermarking.update	ResourceParityTest
 UpdateOrganizationProfile	POST	/organization	-	admin.organization.update	ResourceParityTest
 usage-audio-speeches	GET	/organization/usage/audio_speeches	admin.organization.usage.audio_speeches	admin.organization.usage.audioSpeeches	ResourceParityTest
 usage-audio-transcriptions	GET	/organization/usage/audio_transcriptions	admin.organization.usage.audio_transcriptions	admin.organization.usage.audioTranscriptions	ResourceParityTest
@@ -150,6 +156,14 @@ unassign-user-role	DELETE	/organization/users/{user_id}/roles/{role_id}	admin.or
 list-user-role-assignments	GET	/organization/users/{user_id}/roles	admin.organization.users.roles.list	admin.organization.users.roles.list	ResourceParityTest
 retrieve-user-role	GET	/organization/users/{user_id}/roles/{role_id}	admin.organization.users.roles.retrieve	admin.organization.users.roles.retrieve	ResourceParityTest
 modify-user	POST	/organization/users/{user_id}	admin.organization.users.update	admin.organization.users.update	ResourceParityTest
+CreateOrganizationWebhookEndpoint	POST	/organization/webhook_endpoints	admin.organization.webhooks.create	admin.organization.webhooks.create	ResourceParityTest
+DeleteOrganizationWebhookEndpoint	DELETE	/organization/webhook_endpoints/{webhook_endpoint_id}	admin.organization.webhooks.delete	admin.organization.webhooks.delete	ResourceParityTest
+ListOrganizationWebhookEventTypes	GET	/organization/webhook_event_types	admin.organization.webhooks.event_types.list	admin.organization.webhooks.eventTypes.list	ResourceParityTest
+ListOrganizationWebhookEndpoints	GET	/organization/webhook_endpoints	admin.organization.webhooks.list	admin.organization.webhooks.list	ResourceParityTest
+RetrieveOrganizationWebhookEndpoint	GET	/organization/webhook_endpoints/{webhook_endpoint_id}	admin.organization.webhooks.retrieve	admin.organization.webhooks.retrieve	ResourceParityTest
+RotateOrganizationWebhookEndpointSigningSecret	POST	/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret	admin.organization.webhooks.rotate_secret	admin.organization.webhooks.rotateSecret	ResourceParityTest
+TestOrganizationWebhookEndpoint	POST	/organization/webhook_endpoints/{webhook_endpoint_id}/test	admin.organization.webhooks.test	admin.organization.webhooks.test	ResourceParityTest
+UpdateOrganizationWebhookEndpoint	POST	/organization/webhook_endpoints/{webhook_endpoint_id}	admin.organization.webhooks.update	admin.organization.webhooks.update	ResourceParityTest
 CreatePlatformworkloadidentityprovider	POST	/organization/workload_identity_providers	admin.organization.workload_identity_providers.create	admin.organization.workloadIdentityProviders.create	ResourceParityTest
 DeletePlatformworkloadidentityprovider	DELETE	/organization/workload_identity_providers/{workload_identity_provider_id}	admin.organization.workload_identity_providers.delete	admin.organization.workloadIdentityProviders.delete	ResourceParityTest
 CreatePlatformworkloadidentityfederationrule	POST	/organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules	admin.organization.workload_identity_providers.federation_rules.create	admin.organization.workloadIdentityProviders.federationRules.create	ResourceParityTest
@@ -223,6 +237,8 @@ createAgentSessionEvents	POST	/agents/sessions/{session_id}/events	beta.agents.s
 listAgentSessionEvents	GET	/agents/sessions/{session_id}/events	beta.agents.sessions.events.stream	beta.agents.sessions.events.stream	ResourceParityTest
 listAgentSessionItems	GET	/agents/sessions/{session_id}/items	beta.agents.sessions.items.list	beta.agents.sessions.items.list	ResourceParityTest
 listAgentSessions	GET	/agents/sessions	beta.agents.sessions.list	beta.agents.sessions.list	ResourceParityTest
+listAgentSessionOutcomeEvaluations	GET	/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations	beta.agents.sessions.outcome_evaluations.list	beta.agents.sessions.outcomeEvaluations.list	ResourceParityTest
+getAgentSessionOutcomeEvaluation	GET	/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id}	beta.agents.sessions.outcome_evaluations.retrieve	beta.agents.sessions.outcomeEvaluations.retrieve	ResourceParityTest
 retrieveAgentSession	GET	/agents/sessions/{session_id}	beta.agents.sessions.retrieve	beta.agents.sessions.retrieve	ResourceParityTest
 listAgentSessionSubagentItems	GET	/agents/sessions/{session_id}/subagents/{subagent_id}/items	beta.agents.sessions.subagents.items.list	beta.agents.sessions.subagents.items.list	ResourceParityTest
 listAgentSessionSubagents	GET	/agents/sessions/{session_id}/subagents	beta.agents.sessions.subagents.list	beta.agents.sessions.subagents.list	ResourceParityTest

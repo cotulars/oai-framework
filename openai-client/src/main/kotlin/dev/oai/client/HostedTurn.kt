@@ -218,6 +218,7 @@ private suspend fun collectTurn(
             state.accept(event)
             onEvent(event)
             when {
+                event.type == "agent.session.expired" -> throw state.error("expired")
                 event.type == "agent.session.failed" || state.turn?.status == "failed" -> throw state.error("failed")
                 state.turn?.status == "cancelled" -> throw state.error("cancelled")
                 state.actions.any {
@@ -279,7 +280,7 @@ private class TurnState(private var session: String?, private val retainMessages
             }
             "agent.session.requires_action" -> actions = requireNotNull(snapshot).getValue("required_actions").jsonArray
             "agent.session.in_progress" -> actions = emptyList()
-            "agent.session.failed" -> done = true
+            "agent.session.failed", "agent.session.expired" -> done = true
             "agent.session.idle" -> done = ended
             "agent.session.budget_reached" -> done = id != null && (turn == null || ended)
         }

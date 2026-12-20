@@ -59,6 +59,14 @@ def capture():
     responses = ResponsesConnection(frames['responses'])
     responses.response.create(model='m', input='q', previous_response_id='r')
     responses.response.steer(input='q2', previous_response_id='r')
+    responses.content_part_buffer.create(buffer_id='clip', stream_id='lane',
+        content={'type': 'input_audio', 'format': {'type': 'audio/pcm', 'sample_rate': 24000}})
+    responses.content_part_buffer.append(buffer_id='clip', stream_id='lane', data='AQI=')
+    responses.content_part_buffer.delete(buffer_id='clip', stream_id='lane')
+    responses.response.create(model='m', store=False, input=[{'role': 'user', 'content': [
+        {'type': 'input_text', 'text': 'Describe the clip'},
+        {'type': 'content_part_buffer_reference', 'buffer_id': 'tone'},
+    ]}])
     return frames
 
 

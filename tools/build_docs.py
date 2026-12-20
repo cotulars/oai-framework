@@ -23,6 +23,8 @@ MARKDOWN = MarkdownIt("commonmark").enable("table")
 GUIDES = {
     "index": "Overview",
     "start": "Quickstart",
+    "chatgpt": "Sign in with ChatGPT",
+    "updates": "API updates",
     "http": "HTTP client",
     "agents": "Agents",
     "integrations": "MCP and tracing",
@@ -159,6 +161,7 @@ class Website:
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · OpenAI SDK for Kotlin/JVM</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/search.js"></script><script defer src="assets/site.js"></script>
 </head>
@@ -186,9 +189,18 @@ class Website:
     def guides(self):
         for name, title in GUIDES.items():
             markdown = (SOURCE / f"{name}.md").read_text()
-            self.page(name, title, MARKDOWN.render(markdown))
-            headings = " ".join(re.findall(r"^#{1,3} (.+)$", markdown, re.M))
-            self.index(title, f"{name}.html", "Guide", headings)
+            markdown = re.sub(r"(dev\.sphere-ecosystems:openai-(?:client|agents):)\d+\.\d+\.\d+",
+                              lambda match: match[1] + self.version, markdown)
+            tokens = MARKDOWN.parse(markdown)
+            self.index(title, f"{name}.html", "Guide")
+            for i, token in enumerate(tokens):
+                if token.type != "heading_open" or token.tag == "h1":
+                    continue
+                label = tokens[i + 1].content.replace("`", "")
+                anchor = slug(label)
+                token.attrSet("id", anchor)
+                self.index(label, f"{name}.html#{anchor}", title)
+            self.page(name, title, MARKDOWN.renderer.render(tokens, MARKDOWN.options, {}))
 
     def operations(self):
         routes = operations()
@@ -219,6 +231,9 @@ class Website:
                 sample += "\n\n// Other forms shown independently. Collect a Flow to send its request.\n"
                 sample += "\n".join(request_example(row, route, sig, extra) for extra, sig in extras.items())
             auth = "Requires an OpenAI admin key." if route["admin"] else "Uses the client’s project credentials."
+            if row["path"].startswith("/fine_tuning/"):
+                auth += (' <strong>Legacy operation.</strong> OpenAI retired self-serve fine-tuning on '
+                         'December 15, 2026. See the <a href="updates.html">migration notes</a>.')
             families[family].append(
                 f'<section class="entry" id="{anchor}"><h2><code>{escape(kotlin)}</code></h2>'
                 f'<p class="endpoint"><b>{row["method"]}</b> <code>{escape(row["path"])}</code></p>'
@@ -275,15 +290,18 @@ class Website:
                 full = model.group()
                 members = re.findall(r"(?m)^    val (.+?)(?: get\(\).*| = .*)$", full)
                 constructors = re.findall(r"(?m)^    constructor\(.*?(?= : this\()", full, re.S | re.M)
+                methods = re.findall(r"(?m)^    (fun as\w+\(\): .+?) = ", full)
+                factories = re.findall(r"(?m)^        fun (from\w+\(.+?\): \w+) = ", full)
                 source_url = f"{GITHUB}/blob/release/{path.relative_to(ROOT)}"
                 anchor = name.lower()
                 self.index(name, f"{target}.html#{anchor}", "Model", "dev.oai.client.models")
                 example = "val value = " + name + (
                     "(payload.jsonObject)" if arg == "JsonObject" else "(payload)") + "\nprintln(value.json)"
                 entries.append(f'<section class="entry model" id="{anchor}"><h2><code>{name}</code></h2>'
-                               f'{code(example)}<details><summary>Constructors and fields</summary>'
+                               f'{code(example)}<details><summary>Constructors, fields and methods</summary>'
                                + code("\n".join([f"{name}(json: {arg})", *[dedent(c).strip() for c in constructors],
-                                                *["val " + m for m in members]]))
+                                                *[name + "." + f for f in factories], *["val " + m for m in members],
+                                                *methods]))
                                + f'<p><a href="{source_url}">Generated Kotlin source</a></p></details></section>')
             total += len(entries)
             catalog.append(f'<li><a href="{target}.html">{letter}</a> <span>{len(entries)} types</span></li>')
@@ -314,6 +332,7 @@ class Website:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "build/docs-site")
-    parser.add_argument("--version", default="0.1.1")
+    version = re.search(r"^sdkVersion=(.+)$", (ROOT / "gradle.properties").read_text(), re.M)[1]
+    parser.add_argument("--version", default=version)
     arguments = parser.parse_args()
     Website(arguments.output, arguments.version).build()

@@ -33,6 +33,19 @@ class NamespaceToolParamToolsItem(json: JsonObject) : ApiModel(json) {
     }
 }
 
+class NamespaceToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "namespace",
+        name: String,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "name" to name
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+}
+
 class NetworkPolicyParam(json: JsonObject) : ApiModel(json) {
     constructor(
         access: String,

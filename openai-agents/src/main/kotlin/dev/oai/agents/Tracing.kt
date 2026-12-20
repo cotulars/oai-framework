@@ -11,6 +11,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
 import java.time.Instant
 import java.util.UUID
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
@@ -197,7 +198,19 @@ class Tracing(
     harnessId: String? = OpenAIAgentRegistration().resolve()
 ) {
     val harnessId: String? = harnessId?.trim()?.ifEmpty { null }
-    private val processors = processors.toList()
+    private val registered = CopyOnWriteArrayList(processors)
+    /** Snapshot in registration order. Changes affect subsequent callbacks. */
+    val processors: List<TraceProcessor> get() = java.util.List.copyOf(registered)
+
+    fun addProcessor(processor: TraceProcessor) {
+        registered.add(processor)
+    }
+
+    /** Remove all registrations of this instance. The owner remains responsible for flushing it. */
+    fun removeProcessor(processor: TraceProcessor) {
+        registered.removeIf { it === processor }
+    }
+
     private val failures = AtomicLong()
     val callbackFailures: Long get() = failures.get()
 
@@ -221,7 +234,7 @@ class Tracing(
         block: suspend (TraceScope) -> T
     ): T {
         currentTrace()?.let { return block(it) }
-        if (processors.isEmpty()) return block(TraceScope("", name, groupId, metadata))
+        if (registered.isEmpty()) return block(TraceScope("", name, groupId, metadata))
         val attributes = if (harnessId == null || metadata?.containsKey(HARNESS) == true) metadata
             else JsonObject(metadata.orEmpty() + (HARNESS to JsonPrimitive(harnessId)))
         val trace = TraceScope(id ?: traceId(), name, groupId, attributes)
@@ -253,7 +266,7 @@ class Tracing(
 
     /** Sends buffered records. Delivery failures propagate to this explicit call only. */
     suspend fun flush() {
-        processors.forEach { it.flush() }
+        for (processor in registered) processor.flush()
     }
 
     /** Launch in an application coroutine. Cancel and join it, then flush once before shutdown. */
@@ -275,7 +288,7 @@ class Tracing(
     }
 
     private fun notify(block: TraceProcessor.() -> Unit) {
-        for (processor in processors) {
+        for (processor in registered) {
             try {
                 processor.block()
             } catch (_: Exception) {

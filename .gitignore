@@ -12,3 +12,6 @@ __pycache__/
 *.pem
 *.key
 local.properties
+chatgpt.json
+chatgpt.lock
+.chatgpt-*.tmp

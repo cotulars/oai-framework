@@ -213,6 +213,53 @@ class WebSearchCallItemResource(json: JsonObject) : ApiModel(json) {
     val action: WebSearchActionResource? get() = value("action")?.let { WebSearchActionResource(it.jsonObject) }
 }
 
+class WebSearchImageResult(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "image_result",
+        imageUrl: String,
+        thumbnailUrl: String?,
+        sourceWebsiteUrl: String,
+        caption: String?,
+        imageWidth: Long? = null,
+        imageHeight: Long? = null,
+        thumbnailWidth: Long? = null,
+        thumbnailHeight: Long? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "image_url" to imageUrl,
+        "thumbnail_url" to (thumbnailUrl ?: JsonNull),
+        "source_website_url" to sourceWebsiteUrl,
+        "caption" to (caption ?: JsonNull),
+        "image_width" to imageWidth,
+        "image_height" to imageHeight,
+        "thumbnail_width" to thumbnailWidth,
+        "thumbnail_height" to thumbnailHeight
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val imageUrl: String? get() = value("image_url")?.let { it.jsonPrimitive.content }
+    val thumbnailUrl: String? get() = value("thumbnail_url")?.let { it.jsonPrimitive.content }
+    val sourceWebsiteUrl: String? get() = value("source_website_url")?.let { it.jsonPrimitive.content }
+    val caption: String? get() = value("caption")?.let { it.jsonPrimitive.content }
+    val imageWidth: Long? get() = value("image_width")?.let { it.jsonPrimitive.long }
+    val imageHeight: Long? get() = value("image_height")?.let { it.jsonPrimitive.long }
+    val thumbnailWidth: Long? get() = value("thumbnail_width")?.let { it.jsonPrimitive.long }
+    val thumbnailHeight: Long? get() = value("thumbnail_height")?.let { it.jsonPrimitive.long }
+}
+
+class WebSearchImageSettingsParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        maxResults: Long? = null,
+        caption: Boolean? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "max_results" to maxResults,
+        "caption" to caption
+    ))
+    val maxResults: Long? get() = value("max_results")?.let { it.jsonPrimitive.long }
+    val caption: Boolean? get() = value("caption")?.let { it.jsonPrimitive.boolean }
+}
+
 class WebSearchLocation(json: JsonObject) : ApiModel(json) {
     constructor(
         country: String? = null,
@@ -289,6 +336,36 @@ class WebSearchPreviewTool(json: JsonObject) : ApiModel(json) {
     val searchContentTypes: List<String>? get() = value("search_content_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
 }
 
+class WebSearchResult(json: JsonObject) : ApiModel(json) {
+    constructor(value: WebSearchResultOption1) : this(value.json)
+    constructor(value: WebSearchImageResult) : this(value.json)
+    val type: String? get() = (value("type") as? JsonPrimitive)?.content
+    val variant: ApiModel? get() = when (type) {
+        "text_result" -> WebSearchResultOption1(json)
+        "image_result" -> WebSearchImageResult(json)
+        else -> null
+    }
+}
+
+class WebSearchResultOption1(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "text_result",
+        url: String? = null,
+        title: String? = null,
+        snippet: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "url" to url,
+        "title" to title,
+        "snippet" to snippet
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val url: String? get() = value("url")?.let { it.jsonPrimitive.content }
+    val title: String? get() = value("title")?.let { it.jsonPrimitive.content }
+    val snippet: String? get() = value("snippet")?.let { it.jsonPrimitive.content }
+}
+
 class WebSearchTool(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String,
@@ -296,19 +373,25 @@ class WebSearchTool(json: JsonObject) : ApiModel(json) {
         filters: WebSearchToolFilters? = null,
         userLocation: WebSearchApproximateLocation? = null,
         searchContextSize: String? = null,
+        searchContentTypes: List<String>? = null,
+        imageSettings: WebSearchImageSettingsParam? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "type" to type,
         "external_web_access" to externalWebAccess,
         "filters" to filters,
         "user_location" to userLocation,
-        "search_context_size" to searchContextSize
+        "search_context_size" to searchContextSize,
+        "search_content_types" to searchContentTypes,
+        "image_settings" to imageSettings
     ))
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val externalWebAccess: Boolean? get() = value("external_web_access")?.let { it.jsonPrimitive.boolean }
     val filters: WebSearchToolFilters? get() = value("filters")?.let { WebSearchToolFilters(it.jsonObject) }
     val userLocation: WebSearchApproximateLocation? get() = value("user_location")?.let { WebSearchApproximateLocation(it.jsonObject) }
     val searchContextSize: String? get() = value("search_context_size")?.let { it.jsonPrimitive.content }
+    val searchContentTypes: List<String>? get() = value("search_content_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+    val imageSettings: WebSearchImageSettingsParam? get() = value("image_settings")?.let { WebSearchImageSettingsParam(it.jsonObject) }
 }
 
 class WebSearchToolCall(json: JsonObject) : ApiModel(json) {
@@ -317,17 +400,20 @@ class WebSearchToolCall(json: JsonObject) : ApiModel(json) {
         type: String = "web_search_call",
         status: String,
         action: WebSearchToolCallAction? = null,
+        results: List<WebSearchResult>? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "id" to id,
         "type" to type,
         "status" to status,
-        "action" to action
+        "action" to action,
+        "results" to results
     ))
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val status: String? get() = value("status")?.let { it.jsonPrimitive.content }
     val action: WebSearchToolCallAction? get() = value("action")?.let { WebSearchToolCallAction(it.jsonObject) }
+    val results: List<WebSearchResult>? get() = value("results")?.let { it.jsonArray.map { WebSearchResult(it.jsonObject) } }
 }
 
 class WebSearchToolCallAction(json: JsonObject) : ApiModel(json) {
@@ -481,6 +567,28 @@ class WebhookAgentSessionActionRequired(json: JsonObject) : ApiModel(json) {
     val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val data: AgentSessionActionRequiredPayloadResource? get() = value("data")?.let { AgentSessionActionRequiredPayloadResource(it.jsonObject) }
+}
+
+class WebhookAgentSessionAsyncActionRequested(json: JsonObject) : ApiModel(json) {
+    constructor(
+        id: String,
+        `object`: String = "event",
+        createdAt: Long,
+        type: String = "agent.session.async_action_requested",
+        data: AgentSessionAsyncActionRequestedPayloadResource,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "id" to id,
+        "object" to `object`,
+        "created_at" to createdAt,
+        "type" to type,
+        "data" to data
+    ))
+    val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val data: AgentSessionAsyncActionRequestedPayloadResource? get() = value("data")?.let { AgentSessionAsyncActionRequestedPayloadResource(it.jsonObject) }
 }
 
 class WebhookAgentSessionCreated(json: JsonObject) : ApiModel(json) {
@@ -720,30 +828,30 @@ class WebhookEndpointBody(json: JsonObject) : ApiModel(json) {
         id: String,
         `object`: String = "webhook_endpoint",
         createdAt: Long,
-        updatedAt: Long? = null,
         name: String,
         url: String,
         eventTypes: List<String>,
         signingSecretHint: String?,
+        updatedAt: Long? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "id" to id,
         "object" to `object`,
         "created_at" to createdAt,
-        "updated_at" to updatedAt,
         "name" to name,
         "url" to url,
         "event_types" to eventTypes,
-        "signing_secret_hint" to (signingSecretHint ?: JsonNull)
+        "signing_secret_hint" to (signingSecretHint ?: JsonNull),
+        "updated_at" to updatedAt
     ))
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
     val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
-    val updatedAt: Long? get() = value("updated_at")?.let { it.jsonPrimitive.long }
     val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
     val url: String? get() = value("url")?.let { it.jsonPrimitive.content }
     val eventTypes: List<String>? get() = value("event_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
     val signingSecretHint: String? get() = value("signing_secret_hint")?.let { it.jsonPrimitive.content }
+    val updatedAt: Long? get() = value("updated_at")?.let { it.jsonPrimitive.long }
 }
 
 class WebhookEndpointListResource(json: JsonObject) : ApiModel(json) {
@@ -795,32 +903,32 @@ class WebhookEndpointWithSecretResource(json: JsonObject) : ApiModel(json) {
         id: String,
         `object`: String = "webhook_endpoint",
         createdAt: Long,
-        updatedAt: Long? = null,
         name: String,
         url: String,
         eventTypes: List<String>,
         signingSecretHint: String?,
+        updatedAt: Long? = null,
         signingSecret: String,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "id" to id,
         "object" to `object`,
         "created_at" to createdAt,
-        "updated_at" to updatedAt,
         "name" to name,
         "url" to url,
         "event_types" to eventTypes,
         "signing_secret_hint" to (signingSecretHint ?: JsonNull),
+        "updated_at" to updatedAt,
         "signing_secret" to signingSecret
     ))
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
     val createdAt: Long? get() = value("created_at")?.let { it.jsonPrimitive.long }
-    val updatedAt: Long? get() = value("updated_at")?.let { it.jsonPrimitive.long }
     val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
     val url: String? get() = value("url")?.let { it.jsonPrimitive.content }
     val eventTypes: List<String>? get() = value("event_types")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
     val signingSecretHint: String? get() = value("signing_secret_hint")?.let { it.jsonPrimitive.content }
+    val updatedAt: Long? get() = value("updated_at")?.let { it.jsonPrimitive.long }
     val signingSecret: String? get() = value("signing_secret")?.let { it.jsonPrimitive.content }
 }
 
@@ -926,6 +1034,7 @@ class WebhookEvent(json: JsonObject) : ApiModel(json) {
     constructor(value: WebhookAgentEnvironmentReady) : this(value.json)
     constructor(value: WebhookAgentEnvironmentSuspended) : this(value.json)
     constructor(value: WebhookAgentSessionActionRequired) : this(value.json)
+    constructor(value: WebhookAgentSessionAsyncActionRequested) : this(value.json)
     constructor(value: WebhookAgentSessionCreated) : this(value.json)
     constructor(value: WebhookAgentSessionFailed) : this(value.json)
     constructor(value: WebhookAgentSessionIdle) : this(value.json)
@@ -961,6 +1070,7 @@ class WebhookEvent(json: JsonObject) : ApiModel(json) {
         "agent.environment.ready" -> WebhookAgentEnvironmentReady(json)
         "agent.environment.suspended" -> WebhookAgentEnvironmentSuspended(json)
         "agent.session.action_required" -> WebhookAgentSessionActionRequired(json)
+        "agent.session.async_action_requested" -> WebhookAgentSessionAsyncActionRequested(json)
         "agent.session.created" -> WebhookAgentSessionCreated(json)
         "agent.session.failed" -> WebhookAgentSessionFailed(json)
         "agent.session.idle" -> WebhookAgentSessionIdle(json)
@@ -1243,13 +1353,16 @@ class WebhookLiveTransportConnectedData(json: JsonObject) : ApiModel(json) {
     constructor(
         type: String = "webrtc",
         sessionId: String,
+        app: LiveConnectionApp? = null,
         additionalFields: JsonObject? = null
     ) : this(fields(additionalFields,
         "type" to type,
-        "session_id" to sessionId
+        "session_id" to sessionId,
+        "app" to app
     ))
     val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
     val sessionId: String? get() = value("session_id")?.let { it.jsonPrimitive.content }
+    val app: LiveConnectionApp? get() = value("app")?.let { LiveConnectionApp(it.jsonObject) }
 }
 
 class WebhookLiveTransportIncoming(json: JsonObject) : ApiModel(json) {

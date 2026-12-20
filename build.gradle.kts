@@ -81,11 +81,11 @@ tasks.register<Zip>("sdkArchive") {
     into("oai-framework") {
         from(rootDir) {
             include(".gitattributes", ".gitignore", ".github/workflows/*.yml", "LICENSE", "README.md", "*.gradle.kts", "gradle.properties")
-            include("gradlew.bat", "gradle/wrapper/*", "docs/*.md", "spec/*", "tools/*.py", "tools/requirements.txt")
+            include("gradlew.bat", "gradle/wrapper/*", "docs/*.md", "docs/site/**", "spec/*", "tools/*.py", "tools/requirements.txt")
             for (module in subprojects) {
                 include("${module.name}/build.gradle.kts", "${module.name}/api/*.api", "${module.name}/src/**")
             }
-            exclude("**/.env*", "**/.DS_Store")
+            exclude("**/.env*", "**/.DS_Store", "**/chatgpt.json", "**/chatgpt.lock", "**/.chatgpt-*.tmp")
         }
         from("gradlew") { filePermissions { unix("rwxr-xr-x") } }
         from(layout.buildDirectory.dir("maven")) {

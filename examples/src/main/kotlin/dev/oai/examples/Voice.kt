@@ -19,7 +19,7 @@ fun main() = runBlocking {
         tool("utc_time", "Get the current date and time in UTC") { _, _ -> Instant.now().toString() }
     }
     val configuration = buildJsonObject {
-        put("model", System.getenv("OPENAI_LIVE_MODEL") ?: "gpt-live-1.1")
+        put("model", System.getenv("OPENAI_LIVE_MODEL") ?: "gpt-live-1.2")
         put("instructions", "Be brief. Delegate requests for the current time or date to the backend.")
         putJsonObject("delegation") { put("type", "client") }
         putJsonObject("audio") {

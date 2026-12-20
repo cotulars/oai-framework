@@ -477,6 +477,26 @@ class PersistedMcpTransportResourceStdio(json: JsonObject) : ApiModel(json) {
     val envVars: List<String>? get() = value("env_vars")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
 }
 
+class PersistentReasoning(json: JsonObject) : ApiModel(json) {
+    constructor(
+        deadline: String = "24h",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "deadline" to deadline
+    ))
+    val deadline: String? get() = value("deadline")?.let { it.jsonPrimitive.content }
+}
+
+class PersistentReasoningParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        deadline: String = "24h",
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "deadline" to deadline
+    ))
+    val deadline: String? get() = value("deadline")?.let { it.jsonPrimitive.content }
+}
+
 class PlatformFederationRule(json: JsonObject) : ApiModel(json) {
     constructor(
         `object`: String = "organization.workload_identity_federation_rule",
@@ -893,6 +913,22 @@ class ProjectApiKeyDeleteResponse(json: JsonObject) : ApiModel(json) {
     val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
     val id: String? get() = value("id")?.let { it.jsonPrimitive.content }
     val deleted: Boolean? get() = value("deleted")?.let { it.jsonPrimitive.boolean }
+}
+
+class ProjectApiKeyExpiryPolicyResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        `object`: String = "project.api_key_expiry_policy",
+        maxExpirySeconds: Long?,
+        effectiveMaxExpirySeconds: EffectiveApiKeyExpiryLimit?,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "object" to `object`,
+        "max_expiry_seconds" to (maxExpirySeconds ?: JsonNull),
+        "effective_max_expiry_seconds" to (effectiveMaxExpirySeconds ?: JsonNull)
+    ))
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val maxExpirySeconds: Long? get() = value("max_expiry_seconds")?.let { it.jsonPrimitive.long }
+    val effectiveMaxExpirySeconds: EffectiveApiKeyExpiryLimit? get() = value("effective_max_expiry_seconds")?.let { EffectiveApiKeyExpiryLimit(it.jsonObject) }
 }
 
 class ProjectApiKeyListResponse(json: JsonObject) : ApiModel(json) {
@@ -1508,6 +1544,22 @@ class ProjectSpendLimitResource(json: JsonObject) : ApiModel(json) {
     val notificationChannel: EmailNotificationChannel? get() = value("notification_channel")?.let { EmailNotificationChannel(it.jsonObject) }
 }
 
+class ProjectTextWatermarkingResource(json: JsonObject) : ApiModel(json) {
+    constructor(
+        `object`: String = "project.text_watermarking",
+        source: String,
+        enabledModelIds: List<String>,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "object" to `object`,
+        "source" to source,
+        "enabled_model_ids" to enabledModelIds
+    ))
+    val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
+    val source: String? get() = value("source")?.let { it.jsonPrimitive.content }
+    val enabledModelIds: List<String>? get() = value("enabled_model_ids")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
 class ProjectUpdateRequest(json: JsonObject) : ApiModel(json) {
     constructor(
         name: String? = null,
@@ -1958,8 +2010,10 @@ class PublicOrganizationCostResultModel(json: JsonObject) : ApiModel(json) {
         `object`: String = "organization.costs.result",
         amount: OrganizationCostAmountModel,
         lineItem: String?,
+        listAmount: OrganizationCostAmountModel? = null,
         model: String? = null,
         tokenType: String? = null,
+        modelFamily: String? = null,
         projectId: String?,
         userId: String? = null,
         apiKeyId: String? = null,
@@ -1972,8 +2026,10 @@ class PublicOrganizationCostResultModel(json: JsonObject) : ApiModel(json) {
         "object" to `object`,
         "amount" to amount,
         "line_item" to (lineItem ?: JsonNull),
+        "list_amount" to listAmount,
         "model" to model,
         "token_type" to tokenType,
+        "model_family" to modelFamily,
         "project_id" to (projectId ?: JsonNull),
         "user_id" to userId,
         "api_key_id" to apiKeyId,
@@ -1985,8 +2041,10 @@ class PublicOrganizationCostResultModel(json: JsonObject) : ApiModel(json) {
     val `object`: String? get() = value("object")?.let { it.jsonPrimitive.content }
     val amount: OrganizationCostAmountModel? get() = value("amount")?.let { OrganizationCostAmountModel(it.jsonObject) }
     val lineItem: String? get() = value("line_item")?.let { it.jsonPrimitive.content }
+    val listAmount: OrganizationCostAmountModel? get() = value("list_amount")?.let { OrganizationCostAmountModel(it.jsonObject) }
     val model: String? get() = value("model")?.let { it.jsonPrimitive.content }
     val tokenType: String? get() = value("token_type")?.let { it.jsonPrimitive.content }
+    val modelFamily: String? get() = value("model_family")?.let { it.jsonPrimitive.content }
     val projectId: String? get() = value("project_id")?.let { it.jsonPrimitive.content }
     val userId: String? get() = value("user_id")?.let { it.jsonPrimitive.content }
     val apiKeyId: String? get() = value("api_key_id")?.let { it.jsonPrimitive.content }

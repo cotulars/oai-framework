@@ -8,6 +8,25 @@ import okhttp3.mockwebserver.MockWebServer
 import kotlin.test.*
 
 class TracingTest {
+    @Test fun processorSnapshotsAndRemoval() = runBlocking {
+        data class Observer(val name: String) : TraceProcessor {
+            var traces = 0
+            override fun onTraceStart(trace: TraceScope) { traces++ }
+        }
+        val first = Observer("test")
+        val second = Observer("test")
+        val tracing = Tracing(first, second)
+        tracing.addProcessor(first)
+        val snapshot = tracing.processors
+        tracing.removeProcessor(first)
+        tracing.removeProcessor(first)
+        assertEquals(3, snapshot.size)
+        assertSame(second, tracing.processors.single())
+        tracing.trace("demo") {}
+        assertEquals(0, first.traces)
+        assertEquals(1, second.traces)
+    }
+
     @Test fun harnessConfigPrecedenceAndOptOut() = runBlocking<Unit> {
         val defaults = OpenAIAgentRegistration(" shared ")
         assertEquals("override", defaults.resolve(" override ", "env"))

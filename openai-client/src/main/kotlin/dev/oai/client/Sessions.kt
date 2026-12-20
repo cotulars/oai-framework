@@ -1,6 +1,20 @@
 package dev.oai.client
 
 import dev.oai.client.models.ApiModel
+import dev.oai.client.models.ContentPartBufferAudio
+import dev.oai.client.models.ContentPartBufferReference
+import dev.oai.client.models.InputAudioFormat
+import dev.oai.client.models.InputTextContentParam
+import dev.oai.client.models.ResponseContentPartBufferAppendEvent
+import dev.oai.client.models.ResponseContentPartBufferCreateEvent
+import dev.oai.client.models.ResponseContentPartBufferDeleteEvent
+import dev.oai.client.models.ResponsesClientEventResponseCreate
+import dev.oai.client.models.ResponsesUserInputContent
+import dev.oai.client.models.ResponsesWebSocketInput
+import dev.oai.client.models.ResponsesWebSocketInputItem
+import dev.oai.client.models.ResponsesWebSocketUserMessage
+import dev.oai.client.models.ResponsesWebSocketUserMessageContent
+import dev.oai.client.models.ResponsesWebSocketUserMessageContentOption2Item
 import dev.oai.client.models.LiveSessionCreateParams
 import dev.oai.client.models.LiveForkSessionConfigParam
 import java.util.Base64
@@ -117,8 +131,46 @@ class RealtimeSession internal constructor(transport: SocketTransport) :
         }, command("response.create"))
 }
 
+/** Build the user input for one response consuming a buffer on the same socket and lane. */
+fun bufferedAudioInput(bufferId: String, text: String): ResponsesWebSocketInput {
+    require(bufferId.length in 1..32)
+    val content = ResponsesWebSocketUserMessageContent(listOf(
+        ResponsesWebSocketUserMessageContentOption2Item(ResponsesUserInputContent(InputTextContentParam(text = text))),
+        ResponsesWebSocketUserMessageContentOption2Item(ContentPartBufferReference(bufferId = bufferId)),
+    ))
+    val message = ResponsesWebSocketUserMessage(content = content)
+    return ResponsesWebSocketInput.fromListOfResponsesWebSocketInputItem(listOf(ResponsesWebSocketInputItem(message)))
+}
+
 class ResponsesSession internal constructor(transport: SocketTransport) :
     SocketSession<ResponsesEvent>(transport, ResponsesEvent::parse) {
+
+    /** Wait for content_part_buffer.created on the same lane before appending audio. */
+    suspend fun createAudioBuffer(bufferId: String, format: InputAudioFormat, streamId: String? = null) {
+        checkBuffer(bufferId, streamId)
+        send(ResponseContentPartBufferCreateEvent(
+            bufferId = bufferId, content = ContentPartBufferAudio(format = format), streamId = streamId,
+        ))
+    }
+
+    /** One independent base64 chunk. Wait for content_part_buffer.appended before the next write. */
+    suspend fun appendAudioBuffer(bufferId: String, data: ByteArray, streamId: String? = null) {
+        checkBuffer(bufferId, streamId)
+        require(data.size in 1..256 * 1024) { "Audio chunks must contain 1 to 262144 bytes" }
+        send(ResponseContentPartBufferAppendEvent(bufferId = bufferId, data = data.encoded(), streamId = streamId))
+    }
+
+    suspend fun deleteAudioBuffer(bufferId: String, streamId: String? = null) {
+        checkBuffer(bufferId, streamId)
+        send(ResponseContentPartBufferDeleteEvent(bufferId = bufferId, streamId = streamId))
+    }
+
+    private fun checkBuffer(bufferId: String, streamId: String?) {
+        require(bufferId.length in 1..32)
+        require(streamId == null || streamId.matches(Regex("[A-Za-z0-9_.-]{1,256}")))
+    }
+
+    suspend fun create(request: ResponsesClientEventResponseCreate) = create(request.json)
 
     suspend fun create(request: JsonObject) {
         require("stream" !in request && "background" !in request) {

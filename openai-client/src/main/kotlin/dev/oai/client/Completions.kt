@@ -2,12 +2,25 @@ package dev.oai.client
 
 import dev.oai.client.models.CreateChatCompletionResponse
 import dev.oai.client.models.CreateChatCompletionStreamResponse
+import dev.oai.client.models.EditImageBodyJsonParam
+import dev.oai.client.models.ImagesResponse
 import dev.oai.client.models.Response
 import dev.oai.client.models.ResponseStreamEvent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.*
+
+/** The request ID can be passed to the next JSON edit when the project supports stored edits. */
+class ImageEditResult(val response: ImagesResponse, val requestId: String?)
+
+suspend fun ImagesResource.editWithRequestId(
+    body: EditImageBodyJsonParam, options: RequestOptions = RequestOptions(),
+): ImageEditResult {
+    require(body.stream != true) { "Use editStream for streamed edits" }
+    val response = client.request("POST", "/images/edits", body.json, options = options)
+    return ImageEditResult(ImagesResponse(response.json().jsonObject), response.requestId)
+}
 
 private fun textRequest(model: String, input: String) = buildJsonObject {
     put("model", model)

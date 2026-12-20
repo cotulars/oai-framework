@@ -754,11 +754,13 @@ class FunctionAndCustomToolCallOutput(json: JsonObject) : ApiModel(json) {
     constructor(value: InputTextContent) : this(value.json)
     constructor(value: InputImageContent) : this(value.json)
     constructor(value: InputFileContent) : this(value.json)
+    constructor(value: ToolAudioContent) : this(value.json)
     val type: String? get() = (value("type") as? JsonPrimitive)?.content
     val variant: ApiModel? get() = when (type) {
         "input_text" -> InputTextContent(json)
         "input_image" -> InputImageContent(json)
         "input_file" -> InputFileContent(json)
+        "input_audio" -> ToolAudioContent(json)
         else -> null
     }
 }
@@ -1427,4 +1429,20 @@ class FunctionToolParam(json: JsonObject) : ApiModel(json) {
     val outputSchema: JsonObject? get() = value("output_schema")?.let { it.jsonObject }
     val deferLoading: Boolean? get() = value("defer_loading")?.let { it.jsonPrimitive.boolean }
     val allowedCallers: List<String>? get() = value("allowed_callers")?.let { it.jsonArray.map { it.jsonPrimitive.content } }
+}
+
+class FunctionToolRefParam(json: JsonObject) : ApiModel(json) {
+    constructor(
+        type: String = "function",
+        name: String,
+        namespace: String? = null,
+        additionalFields: JsonObject? = null
+    ) : this(fields(additionalFields,
+        "type" to type,
+        "name" to name,
+        "namespace" to namespace
+    ))
+    val type: String? get() = value("type")?.let { it.jsonPrimitive.content }
+    val name: String? get() = value("name")?.let { it.jsonPrimitive.content }
+    val namespace: String? get() = value("namespace")?.let { it.jsonPrimitive.content }
 }
